@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="en"> 
+ <head> 
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <link rel="icon" href="/OES-CLIENTWeb/resources/images/favicon.ico"> 
+  <title>Exam Page</title> <!-- CSS --> 
+  <link href="css/bootstrap.min.css" rel="stylesheet"> 
+  <link rel="stylesheet" href="css/template.css" type="text/css"> 
+  <link rel="stylesheet" href="css/selectFix.css" type="text/css"> 
+  <link rel="stylesheet" href="css/calclayout.css" type="text/css"> 
+  <link rel="stylesheet" href="css/custom.css" type="text/css"> 
+  <link rel="stylesheet" href="css/materialdesignicons.min.css" type="text/css"> <!-- Scripts --> 
+  <script src="js/jquery-3.7.1.min.js"></script> 
+  <script src="js/bootstrap.min.js"></script> 
+  <script src="js/WIRISplugins.js"></script> 
+  <script src="js/EvidenceTimer.js"></script> 
+  <script src="js/selectFix.js"></script> 
+  <script src="js/darkModeTheme.js"></script> 
+  <link rel="stylesheet" href="css/template_darkmode.css" type="text/css"> 
+  <style>
+#loaderOverlay {
+/*     display: none; */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 20px;
+    font-family: Arial, sans-serif;
+}
+.spinner {
+    border: 6px solid #f3f3f3;
+    border-top: 6px solid #3498db;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 10px;
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+</style> <!--
+<script type="module">
+
+ import SpeedTest from 'https://cdn.skypack.dev/@cloudflare/speedtest';
+
+    const engine = new SpeedTest({
+        autoStart: false,
+        measurements: [ 
+            { type: 'download', bytes: 1e5, count: 1, bypassMinDuration: true }, // initial download estimation  
+            { type: 'download', bytes: 1e5, count: 5 }
+        ]
+    });
+
+    let checkDownloadSpeedInterval;
+	let isOffline = false; // Track network status
+    function checkDownloadSpeed() {
+      
+       if (navigator.connection && navigator.connection.downlink) {
+	        var connectionSpeed = navigator.connection.downlink;
+	        $("#speedDisplay").text(connectionSpeed + ' Mbps');
+      		offlineOnlineStyle(isOffline);
+	    } else {
+	    	if(!isOffline){
+ 				engine.restart();
+			}
+	    }
+    }
+
+    engine.onFinish = results => {
+        setResult(results.getDownloadBandwidth());
+        console.log(results.getSummary());
+        console.log(results.getScores());
+    };
+
+    function setResult(obj) {  
+        var downloadSpeed = JSON.stringify(obj, null, 2);
+        downloadSpeed = downloadSpeed / 1000000;
+        downloadSpeed = downloadSpeed.toFixed(2); 
+		if (!isOffline && downloadSpeed!=0.00) {
+			if(downloadSpeed>10.00){
+				$("#speedDisplay").text(10 + ' Mbps');
+			}else{
+				$("#speedDisplay").text(downloadSpeed + ' Mbps');
+			}
+      		offlineOnlineStyle(isOffline);
+    	}else{
+			offlineOnlineStyle(isOffline);
+		}
+    }	
+
+    function startSpeedTest() {
+        checkDownloadSpeed();
+        checkDownloadSpeedInterval = setInterval(checkDownloadSpeed, 30000);
+    }
+
+    window.addEventListener("online", (event) => {
+  		isOffline = false;
+		startSpeedTest(); // Start the test immediately when back online
+    });
+    
+    window.addEventListener("offline", (event) => {
+ 		isOffline = true;
+        offlineOnlineStyle(isOffline);
+    });
+
+	 function offlineOnlineStyle(isOffline) {
+       if(isOffline){
+		    $("#speedDisplay").text('Offline');
+ 			$("#speedDisplayDiv").css('background-color', '#ffcccc');
+ 			$("#speedDisplayDiv .icon-signal").removeClass("icon-signal").addClass("icon-screenshot");        
+	   }else{
+			$("#speedDisplayDiv").css('background-color', '#abf3f3e8');
+      		$("#speedDisplayDiv .icon-screenshot").removeClass("icon-screenshot").addClass("icon-signal");
+	   }
+    }
+	
+    startSpeedTest(); // Start the first test immediately
+
+</script> --> 
+  <script>
+
+	$(document).ready(function() {
+
+		 if(navigator.userAgent.search('MOSB') >= 0){
+	    	$('select').each(function(){
+	    		$(this).fixCEFSelect();
+	    	});
+		} 
+
+		var isDarkModeOn=$('#isDarkModeOn').val();
+		if(isDarkModeOn=="true"){
+			var isBodyDark =$(document.body).hasClass("dark-mode");
+			$("#darkModeSlider").attr("checked",true);
+			if(!isBodyDark){
+				$(document.body).addClass("dark-mode");
+			}
+		}
+		
+		$("#darkmodebtn").on('change',function(e) {
+			darkModeFunction();
+		});
+   });
+function darkModeFunction(){
+	var element = document.body;
+    element.classList.toggle("dark-mode");
+    isDarkModeOn=$(element).hasClass("dark-mode");
+    $("#isDarkModeOn").val(isDarkModeOn);
+    darkModeCheck();
+}
+
+</script> 
+ </head> 
+ <body class="page-exam-instructions"> 
+  <div class="main-holder bg-main-img"> 
+   <div id="header-top-inner"> 
+    <input type="hidden" id="serverDateTime" value="Tue Aug 26 12:08:31 IST 2025"> 
+    <div class="col-auto "> 
+     <img class="oes-logo" src="images/261_inner-mkcloeslogo.png" alt=""> 
+    </div> 
+    <div class="col "> 
+     <div class="page-title text-center">
+      MixQues
+     </div> 
+    </div> 
+    <div class="col-auto mspace-tr1"> 
+     <div class="toggle-switch pull-right mr-2 "> <label id="darkmodebtn"> <input type="checkbox" id="darkModeSlider"> <span class="slider"></span> </label> 
+     </div> 
+    </div> <!-- <div class="page-info col-auto mspace-tr2 ">
+	 			<div class="box-network mspace-tr3" >
+	 				<svg class="bn-icon" viewBox="0 0 640 512"><path d="M27.3 184.4C102.4 110 205.8 64 320 64s217.6 46 292.7 120.4c6.3 6.2 16.4 6.2 22.6-.1s6.2-16.4-.1-22.6C554.3 81.5 442.9 32 320 32S85.7 81.5 4.7 161.7c-6.3 6.2-6.3 16.3-.1 22.6s16.3 6.3 22.6 .1zM320 224c70.5 0 134.4 28.5 180.7 74.7c6.3 6.2 16.4 6.2 22.6 0s6.2-16.4 0-22.6c-52.1-51.9-123.9-84-203.3-84s-151.2 32.1-203.3 84c-6.3 6.2-6.3 16.4 0 22.6s16.4 6.3 22.6 0C185.6 252.5 249.5 224 320 224zm0 160a32 32 0 1 1 0 64 32 32 0 1 1 0-64zm0 96a64 64 0 1 0 0-128 64 64 0 1 0 0 128z"/></svg>
+	 				<div class="bn-text" id="speedDisplay"></div>
+	 			</div>
+	 		</div> --> 
+    <div class="col-auto mspace-tr4"> 
+     <img class="mkcl-logo" src="images/261_companylogo.png" alt=" ">
+    </div> 
+   </div> <!-- TO GET AN EXACT/STATIC VERSION (RECOMMENDED) --> 
+   <script src="js/tf.min.js" integrity="sha256-J9iK/e7dz7abCBHQvsXk9N47NKMDpSb+d/pnOpF3DsA=" crossorigin="anonymous"></script> 
+   <script src="js/tf-backend-wasm.min.js" integrity="sha256-p3xSYmQa5utn/f7we2s/lNE348lF3fonR7p0V+gfVw4=" crossorigin="anonymous"></script> 
+   <script src="js/blazeface.min.js" integrity="sha256-+A2N5er2W+y5eq5LwiwA6KCQNp4Tf0IUfPNwyYtvm+o=" crossorigin="anonymous"></script> 
+   <script src="js/coco-ssd.min.js" integrity="sha256-37b6iXyjQMu0EPoWyZUb5jgAirPcOddX0kPWjxBEMFs=" crossorigin="anonymous"></script> 
+   <script src="item/user.js"></script> 
+   <script src="js/md5_encrypt.js"></script> 
+   <script src="js/piexif.js"></script> 
+   <script src="js/Timer.js"></script> 
+   <script src="js/exam.js"></script> 
+   <script src="js/RestrictActions.js"></script> 
+   <script src="js/scientificCalc.js"></script> 
+   <script src="js/DraggableCalculator.js"></script> 
+   <script src="js/sockjs.min.js"></script> 
+   <script src="js/stomp.min.js"></script> 
+   <script src="js/ws_cand.js"></script> 
+   <input type="hidden" id="isPRTItem" name="isPRTItem"> 
+   <input type="hidden" id="testType" value="solo"> 
+   <input type="hidden" id="anscnt" name="anscnt" value="0"> 
+   <input type="hidden" id="langflag" name="langflag" value="en"> <!--	<div id="quesChangeModal" class="modal hide fade in examModal" style="display: none;" data-keyboard="true" data-backdrop="static">
+		<div class="modal-body">
+			<p id="quesChangeModalText"></p>
+		</div>
+		<div class="modal-footer">
+			<a id="quesChangeModalYes" data-item="0" data-subitem="0" class="btn btn-red">Proceed without saving</a> 
+			<a class="btn btn-success" data-dismiss="modal">Go back</a>
+		</div>
+	</div> --> 
+   <div class="modal fade" id="quesChangeModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true"> 
+    <div class="modal-dialog"> 
+     <div class="modal-content"> 
+      <div class="modal-body"> 
+       <p id="quesChangeModalText"></p> 
+      </div> 
+      <div class="modal-footer"> <button id="quesChangeModalYes" type="button" data-item="0" data-subitem="0" class="btn btn-danger">Proceed without saving</button> <button type="button" class="btn btn-success" data-bs-dismiss="modal">Go back</button> 
+      </div> 
+     </div> 
+    </div> 
+   </div> 
+   <input type="hidden" id="ins_confirmlan" value="Please confirm that you have read and agreed to the exam rules and instructions."> 
+   <input type="hidden" id="AttemptWithoutSaving" value="You are trying to attempt another question without saving your selected answer(s) of current question. Are you sure to proceed without saving?"> 
+   <input type="hidden" id="EndTestWithoutSaving" value="You are trying to end test without saving your selected answer(s) of current question. Are you sure to proceed without saving?"> 
+   <input type="hidden" id="SoloEndConfirm" value="You have attempted ^value1^ question(s) out of ^value2^. Once the Test ends, you will not be able to solve it again. Do you really want to end the Test?"> 
+   <input type="hidden" id="GroupEndTest" value="Congratulations!! You have successfully completed your Group Test."> 
+   <input type="hidden" id="NotAnswered" value="Not Answered"> 
+   <input type="hidden" id="Marked" value="For Review"> 
+   <input type="hidden" id="Answered" value="Answered"> 
+   <input type="hidden" id="PartiallyAnswered" value="Partially Answered"> 
+   <input type="hidden" id="SelectOption" value="Please select the option you want to save!"> 
+   <input type="hidden" id="inputLimit" value="Text input limit reached."> 
+   <input type="hidden" id="SelectMTC_SQ" value="Please complete the sentence"> 
+   <input type="hidden" id="SelectEC_EW" value="Answer cannot be blank"> 
+   <input type="hidden" id="SelectEC_EW_File" value="Please upload a file."> 
+   <input type="hidden" id="SelectEW_File_OR_Type" value="Please type an answer or upload a file or both."> 
+   <input type="hidden" id="EW_FileTypeNotAllowed" value="File type not allowed"> 
+   <input type="hidden" id="EW_FileSizeExceed" value="File size exceeds the max allowed file size"> 
+   <input type="hidden" id="EW_FileUploadingFailed" value="File uploading failed"> 
+   <input type="hidden" id="SelectHS" value="Please select point(s) on image."> 
+   <input type="hidden" id="SelectConfLevel" value="Please select confidence level!!"> 
+   <input type="hidden" id="resetConfirmMsg" value="Are you sure you want to reset your answer to this question?"> 
+   <input type="hidden" id="resetYesButton" value="Yes-reset my answer"> 
+   <input type="hidden" id="resetNoButton" value="No"> 
+   <input type="hidden" id="AllowAnswerUpdate" value="true"> 
+   <input type="hidden" id="includesSubItems" value="true"> 
+   <input type="hidden" id="autoSaveItem" name="autoSaveItem" value="true"> 
+   <input type="hidden" id="mediaRepeatCount" name="mediaRepeatCount" value="10"> 
+   <input type="hidden" id="palletFwdOnly" name="palletFwdOnly" value="false"> 
+   <input type="hidden" id="replaceNotAttemptedQ" name="replaceNotAttemptedQ" value="false"> 
+   <input type="hidden" id="showWatermark" name="showWatermark" value="true"> 
+   <input type="hidden" id="stayOnSameQ" value="Stay on the same question"> 
+   <input type="hidden" id="ProceedToNextQ" value="Save and Proceed to next question"> 
+   <input type="hidden" id="Partialsolve" value="You have not answered all sub questions."> 
+   <input type="hidden" id="SectionCmplt" value="You have answered all questions in this Section. You may switch to another section by clicking on section name."> 
+   <input type="hidden" id="sectionRequired" name="sectionRequired" value="false"> 
+   <input type="hidden" id="hidRecordedFileName" name="hidRecordedFileName" value="ckeditor14_MixQues"> 
+   <input type="hidden" id="PartialsolveFIB" value="You have not answered all the blank fields."> 
+   <input type="hidden" id="EW_exceededAllowedLimit" value="You are allowed to upload only  5 files"> 
+   <input type="hidden" id="vc" value="oesv11"> 
+   <input type="hidden" id="vi" value="3"> 
+   <input type="hidden" id="cc" value="ckeditor14"> 
+   <input type="hidden" id="ci" value="4207615"> 
+   <input type="hidden" id="pi" value="1741"> 
+   <input type="hidden" id="ei" value="12084"> 
+   <input type="hidden" id="evurl" value="https://v11stg.examlive.org/FileUploaderWeb/"> 
+   <input type="hidden" id="uploadedFilePath" value=""> 
+   <input type="hidden" id="ceid" value="3297383"> 
+   <input type="hidden" id="screenShotCaptureInterval" value="0"> 
+   <input type="hidden" id="cameraCompulsory" value="false"> 
+   <input type="hidden" id="captureScreenShot" name="captureScreenShot" value="false"> 
+   <input type="hidden" id="captureCameraImage" name="captureCameraImage" value="false"> 
+   <input type="hidden" id="deviceId" name="deviceId" value=""> 
+   <input type="hidden" id="cameraImageCaptureInterval" name="cameraImageCaptureInterval" value="0"> 
+   <input type="hidden" id="isProctored" name="isProctored" value="false"> 
+   <input type="hidden" id="isVoiceRecordingEnabled" name="isVoiceRecordingEnabled" value="false"> 
+   <input type="hidden" id="isIDCardRequired" name="isIDCardRequired" value="false"> 
+   <input type="hidden" id="audioRecordingTimeInterval" value="300000"> 
+   <input type="hidden" id="evidencePackageType" value="0"> 
+   <input type="hidden" id="uid" value="E38%2FGxFgcKlrHaZe1VBLkqEIDz4X8%2FUN9MMSS%2By1LkY%3D"> 
+   <input type="hidden" id="room" value="571443575"> 
+   <input type="hidden" id="wspoint" value="https://v11stg.examlive.org/WS/"> 
+   <input type="hidden" id="longAnswerAllowedFileTypes" value=".pdf,.jpg,.png,.jpeg,.xlsx,.mp3,.mp4,.zip,.docx"> 
+   <input type="hidden" id="longAnswerMaxFileSize" value="25"> 
+   <input type="hidden" id="longAnswerMaxNoOfFilesAllowed" value="5"> <!-- Piyusha --> 
+   <input type="hidden" id="csresolution" value=""> 
+   <input type="hidden" id="ssresolution" value="100"> 
+   <input type="hidden" id="showMultiFaceNoFacePopup" value="true"> 
+   <input type="hidden" id="onSkipWarningMsg" value="Are you sure you want to skip this question?"> 
+   <input type="hidden" id="NoFaceWarningMsg" value="No face detected in the live streaming. Kindly adjust the camera and continue the test."> 
+   <input type="hidden" id="MultiFaceWarningMsg" value="Multiple faces detected in the live streaming. Kindly adjust the camera and continue the test."> 
+   <input type="hidden" id="isDarkModeOn" value=""> <!-- RahulP --> 
+   <input type="hidden" id="cameraAndPosition" value="Please select the camera and position yourself"> 
+   <input type="hidden" id="holdId" value="Hold your ID card in front of the Camera Steadily"> 
+   <input type="hidden" id="screenSharing" value="Screen sharing is Mandatory. You cannot start the exam without screen sharing. Please allow screen sharing and start the exam"> 
+   <input type="hidden" id="examEnvironment" value="Please wait, while we initialize the exam environment"> 
+   <input type="hidden" id="evidenceURL" value="Evidence URL cannot be blank"> 
+   <input type="hidden" id="webCamMust" value="Web camera is Mandatory. You cannot start the exam without a web camera"> 
+   <input type="hidden" id="webCamReconnect" value="It looks like the web camera is disconnected from the system; if so, please reconnect the camera and start the exam again."> 
+   <input type="hidden" id="browserAllowToCamera" value="Please allow the browser to use the web camera"> 
+   <input type="hidden" id="webCamDisconnectedDuetoHalted" value="It looks like the web camera is disconnected from the system, due to which exam is halted. Close the browser, check the web camera is working and start the exam again."> 
+   <input type="hidden" id="internalBrowserError" value="Internal Browser Error: Application is facing some issue in evidence capturing due to which exam is halted."> 
+   <input type="hidden" id="staticImageShows" value="It seems selected webcam shows static image. This may be due to a malfunction or third-party application (virtual camera/antivirus) that &quot;mutes/blocks&quot; the video stream. You cannot proceed to give exam. <br><br> Please check following things: <li>Check if you have selected correct camera.</li><li>Check if camera is working properly.</li><li>Check if antivirus/camera application is not blocking the use of web camera."> 
+   <input type="hidden" id="awayFromExam" value="Dear User, you were away from the exam system. It could be because the exam window was minimized / your device was locked.
+You will be logged out of the system now, please re-login to continue."> 
+   <input type="hidden" id="ifScreenSharingStop" value="It looks like the screen sharing has stopped. If so, please start the exam again and allow screen sharing."> 
+   <input type="hidden" id="screenSharingStop" value="It looks like the screen sharing is stopped. If so, please start the exam again and allow screen sharing."> 
+   <input type="hidden" id="noFaceDetected" value="No face detected"> 
+   <input type="hidden" id="candAndSupervisorImageTogether" value="Please take both, candidate and supervisor image at the same time"> 
+   <input type="hidden" id="moreThanTwoFaceDetected" value="More than two faces detected"> 
+   <input type="hidden" id="candCapturedImg" value="Candidate’s Captured image"> 
+   <input type="hidden" id="imgCapturedSuccessfully" value="Image captured successfully"> 
+   <input type="hidden" id="candIdCaptured" value="Candidate’s Captured ID Card"> 
+   <input type="hidden" id="idCardCapturedSuccessfully" value="ID Card captured successfully"> 
+   <input type="hidden" id="retakeId" value="Retake ID"> 
+   <input type="hidden" id="allowScreenSharing" value="Allow screen sharing?"> 
+   <input type="hidden" id="reCaptureImg" value="Please re-capture image"> 
+   <input type="hidden" id="imgCaptured" value="Capture Image"> 
+   <input type="hidden" id="microphoneCompulsory" value="Microphone is Compulsory. You cannot start exam without microphone. Please start the exam again and allow microphone."> 
+   <input type="hidden" id="isViolationCountEnable" value="false"> 
+   <input type="hidden" id="violationCount" value="0"> 
+   <input type="hidden" id="isofflineMode" value="true"> <!-- RahulP --> 
+   <input type="hidden" id="partnerId" value="0"> 
+   <input type="hidden" id="refKey1" value=""> 
+   <input type="hidden" id="refKey2" value=""> 
+   <input type="hidden" id="refKey3" value=""> 
+   <input type="hidden" id="refKey4" value=""> 
+   <input type="hidden" id="refKey5" value=""> 
+   <input type="hidden" id="refKey6" value=""> 
+   <input type="hidden" id="refKey7" value=""> 
+   <input type="hidden" id="refKey8" value=""> 
+   <input type="hidden" id="refKey9" value=""> 
+   <input type="hidden" id="refKey10" value=""> <span id="waterMarkTxt" style="font: 20px arial;display: none;">ckeditor14</span> 
+   <div id="endTestConfirmModal" class="modal hide fade in examModal" style="display: none;" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true"> 
+    <div class="modal-dialog modal-dialog-centered"> 
+     <div class="modal-content"> 
+      <div class="modal-header"> <!-- 					<a class="close" data-bs-dismiss="modal">x</a> --> 
+       <h3>Confirm End Test</h3> <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button> 
+      </div> 
+      <div class="modal-body bg-white"> 
+       <p id="endTestConfirmTest"></p> <label id="pleasewaiteld" style="display: none;">Please wait while processing...</label> <iframe src="" style="display: none;margin: 0 0 0 0;width: 100%;border: none;height: 140px !important;" id="verifypswIframe"></iframe> 
+      </div> 
+      <div class="modal-footer"> <a class="btn btn-success btn-sm" id="askforpswGet">Yes</a> <a class="btn btn-success btn-sm" id="askforpswPost" style="display: none;">Yes</a> <a id="submitTestBeforetimesUp" href="../endexam/FrmendTestGet"></a> <button type="button" class="btn btn-danger btn-sm endTestConfirmModalClose" data-bs-dismiss="modal">No</button> 
+      </div> 
+     </div> 
+    </div> 
+   </div> 
+   <form id="frmendTest" action="../endexam/FrmendTest" method="post"> 
+    <div class="main-exam-instructions" id="camPage" style=" display: none;"> 
+     <div class="container"> 
+      <div class="row"> 
+       <div class="col-md-12"> 
+        <div class="box-instructions-inner"> 
+         <div class="bi-content"> 
+          <div class="box-candidate-inner"> 
+           <div class="bc-media"> 
+            <img style="max-height: 140px;max-width:150px;" src="images/defaultCandidate.jpg"> 
+           </div> 
+           <div class="bc-text border-start"> 
+            <div class="bc-item ms-3"> 
+             <h5> ckeditor14&nbsp;MH&nbsp;MKCL</h5> 
+             <div class="bc-label">
+               User Name : <span class="bc-value fw-bold">ckeditor14</span> 
+             </div> 
+             <div class="bc-label">
+               Event Name : <span class="bc-value fw-bold">Offline_Exam_Server_Restricted </span> 
+             </div> 
+            </div> 
+           </div> 
+          </div> 
+         </div> 
+        </div> 
+       </div> 
+       <p id="CamDis1"> Dear examinee, During this exam we will collect screenshots and images from web camera and upload those files to our server. We may use these images for proctoring/evaluation purpose. We will not share/publish these images with any third party for any purpose other than proctoring/evaluation. </p> 
+       <div id="agreeEvDiv" class="text-danger"> 
+        <input type="checkbox" id="cbCam"> As explained above, I understand and agree to capture screenshot and images from the selected camera during this exam and upload these images to server. I hereby give my consent to use these images for proctoring/evaluation purpose. 
+        <br> 
+        <p id="CamDis2"> To proceed please select appropriate camera and position yourself to make sure you are visible. </p> 
+       </div> 
+      </div> 
+     </div> 
+     <div class="container "> <!-- id="agreeEvDiv" --> 
+      <div class="row justify-content-center mt-3"> 
+       <div class="col"> 
+        <div class="web-photo-section "> 
+         <div class="text-center d-flex justify-content-center" id="CamSrcDiv"> <!-- class="select-area" --> <select id="videoSource" class="aw-22 form-select" aria-label="Default select example"> </select> 
+         </div> 
+         <div id="vidDiv" class="candidate-image mt-2">
+          <!-- class="CamVideo-area" --> 
+          <video autoplay muted playsinline id="previewCam" class="sx" onplaying="onPreviewStreamStarted()"></video><!--	class="video-area" --> 
+          <div class="img1n2" id="faceMaskOverlay"> 
+          </div> <!-- class="faceMaskOverlay" --> 
+         </div> 
+        </div> 
+       </div> 
+       <div class="col"> 
+        <div class="web-photo-section"> 
+         <h5 class="fs-6" id="caphold">Candidate’s Captured image</h5> 
+         <div id="capImg" class=" candidate-image mt-4"> 
+          <img src="images/TakeTest" style="display: none;" class="candidate-image"> 
+         </div> 
+        </div> 
+        <p id="cmsg" style="display: none;" class="fw-medium text-success text-center mt-2"> Image captured successfully</p> 
+       </div> 
+       <div id="loaderOverlay" style="display: none;"> 
+        <div> 
+         <div class="spinner"></div> Image Uploading... Please wait 
+        </div> 
+       </div> 
+       <div class="text-center mt-4"> <button type="button" class="btn btn-main btn-sm" name="takeCE" id="takeCE">Capture Image</button> <button type="button" class="btn btn-main btn-sm" name="takeID" id="takeID" style="display:none">Retake ID</button> <button id="camPrcd" disabled class="btn btn-second btn-sm" href="">Proceed</button> 
+       </div> 
+      </div> 
+     </div> 
+    </div> <!-- code for exam pallet --> 
+    <div id="examPage" style="display: none;"> 
+     <div class="container-fluid"> 
+      <div class="row"> 
+       <div class="left-area iframe-data one"> 
+        <div class="holder"> 
+         <div id="HdrInfoDiv" class="totalq row mx-1"> 
+          <div class="col-md-8 d-flex flex-nowrap"> 
+           <div>
+            Total questions in exam: <strong id="Hdrttlcount">0</strong>
+           </div> 
+           <div>
+            | Answered: <strong id="HdrttlAnscount">0</strong>
+           </div> 
+          </div> <!-- 	 											<div class="col-md-4" > --> <!-- 	 												<div id="sct"></div> --> <!-- 	 											</div> --> 
+         </div> 
+         <div class="nosections">
+          &nbsp;
+         </div> 
+         <div class="sections" style="display: none;"> <a class="btn btn-lblue" data-lk="0" data-sq="1" data-active="1" id="secNM1832" data-id="1832" data-restrict="true" data-time="10800">Default 
+           <svg class="time1 ms-1 me-1" viewbox="0 0 512 512">
+            <path d="M480 256A224 224 0 1 1 32 256a224 224 0 1 1 448 0zM0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM240 112V256c0 8.8 7.2 16 16 16H368c8.8 0 16-7.2 16-16s-7.2-16-16-16H272V112c0-8.8-7.2-16-16-16s-16 7.2-16 16z" />
+           </svg> </a> 
+         </div> <iframe src="" id="hidOperations"> </iframe> <iframe src="" id="hidOperations_TimeUp"> </iframe> 
+         <div class="questions-area"> <label class="alert-error" id="error"></label> <label class="alert-success" id="lblmessage"></label> 
+          <input type="hidden" id="frmLink" value="../exam/QuestionContainer?selectedLang=ec0f0fd4-dbe6-446b-be59-a6edea276479&amp;secID=1832"> <iframe src="" id="QuestionContainer" name="QuestionContainer"></iframe> 
+          <div id="instruction" class="scrollable"> 
+           <div class="question m-2"> <b>Please read the following instructions carefully</b> 
+           </div> 
+           <div class="qanswer mt-4 h-auto"> 
+            <p data-start="307" data-end="343"><strong data-start="307" data-end="343">Step 1: Prepare Your Environment</strong></p> 
+            <ol data-start="344" data-end="542"> 
+             <li data-start="344" data-end="409"> <p data-start="347" data-end="409">Choose a quiet, well-lit room with no background disturbances.</p> </li> 
+             <li data-start="410" data-end="459"> <p data-start="413" data-end="459">Ensure no one else is present during the exam.</p> </li> 
+             <li data-start="460" data-end="542"> <p data-start="463" data-end="542">Remove any study material, electronic gadgets, or written notes from your desk.</p> </li> 
+            </ol> 
+            <p data-start="544" data-end="778"><strong data-start="544" data-end="568">Step 2: System Check</strong><br> 4. Use a desktop or laptop with a working webcam and microphone.<br> 5. Connect to a stable internet connection (minimum 2 Mbps recommended).<br> 6. Close all unnecessary applications and browser tabs before starting.</p> 
+            <p data-start="780" data-end="1007"><strong data-start="780" data-end="802">Step 3: Logging In</strong><br> 7. Access the exam portal at the scheduled time using your registered credentials.<br> 8. Verify your identity with a valid photo ID if prompted.<br> 9. Read all on-screen instructions carefully before beginning.</p> 
+            <p data-start="1009" data-end="1399"><strong data-start="1009" data-end="1036">Step 4: During the Exam</strong><br> 10. Do not navigate away from the exam window or switch browser tabs.<br> 11. Do not minimize or refresh your browser during the test.<br> 12. Webcam and screen activity may be monitored or recorded for security.<br> 13. The exam timer will begin as soon as you start and cannot be paused.<br> 14. Avoid any suspicious behavior, including talking, looking away, or seeking help.</p> 
+            <p data-start="1401" data-end="1620"><strong data-start="1401" data-end="1432">Step 5: Submitting the Exam</strong><br> 15. Review your answers before final submission.<br> 16. Once the exam time is over, your answers will be auto-submitted.<br> 17. If you finish early, click the <strong data-start="1586" data-end="1596">Submit</strong> button to end the exam.</p> 
+            <br> 
+            <br> 
+            <br> <b>Other important instructions :</b> 
+            <ul> 
+             <li data-start="212" data-end="384"> <p data-start="215" data-end="240"><strong data-start="215" data-end="240">Identity Verification</strong></p> 
+              <ul data-start="244" data-end="384"> 
+               <li data-start="244" data-end="314"> <p data-start="246" data-end="314">You may be asked to display a valid photo ID before the test begins.</p> </li> 
+               <li data-start="318" data-end="384"> <p data-start="320" data-end="384">Make sure your name on the ID matches your registration details.</p> </li> 
+              </ul> </li> 
+             <li data-start="386" data-end="670"> <p data-start="389" data-end="432"><strong data-start="389" data-end="432">Camera &amp; Screen Monitoring (If Enabled)</strong></p> 
+              <ul data-start="436" data-end="670"> 
+               <li data-start="436" data-end="510"> <p data-start="438" data-end="510">Your webcam and screen may be monitored or recorded throughout the test.</p> </li> 
+               <li data-start="514" data-end="578"> <p data-start="516" data-end="578">Avoid looking away from the screen or leaving the exam window.</p> </li> 
+               <li data-start="582" data-end="670"> <p data-start="584" data-end="670">Any attempt to switch tabs, use secondary screens, or take screenshots may be flagged.</p> </li> 
+              </ul> </li> 
+             <li data-start="672" data-end="844"> <p data-start="675" data-end="685"><strong data-start="675" data-end="685">Breaks</strong></p> 
+              <ul data-start="689" data-end="844"> 
+               <li data-start="689" data-end="764"> <p data-start="691" data-end="764">No breaks are allowed during the examination unless explicitly permitted.</p> </li> 
+               <li data-start="768" data-end="844"> <p data-start="770" data-end="844">Leaving the seat during the exam may result in termination of the session.</p> </li> 
+              </ul> </li> 
+             <li data-start="846" data-end="1053"> <p data-start="849" data-end="870"><strong data-start="849" data-end="870">Answer Submission</strong></p> 
+              <ul data-start="874" data-end="1053"> 
+               <li data-start="874" data-end="918"> <p data-start="876" data-end="918">Once submitted, answers cannot be changed.</p> </li> 
+               <li data-start="922" data-end="974"> <p data-start="924" data-end="974">Double-check your answers before final submission.</p> </li> 
+               <li data-start="978" data-end="1053"> <p data-start="980" data-end="1053">Partial submissions may still be evaluated if the exam ends unexpectedly.</p> </li> 
+              </ul> </li> 
+             <li data-start="1055" data-end="1262"> <p data-start="1058" data-end="1083"><strong data-start="1058" data-end="1083">Timing and Time Zones</strong></p> 
+              <ul data-start="1087" data-end="1262"> 
+               <li data-start="1087" data-end="1189"> <p data-start="1089" data-end="1189">All timings are in [IST / UTC / your specific timezone]. Please ensure you join at the correct time.</p> </li> 
+               <li data-start="1193" data-end="1262"> <p data-start="1195" data-end="1262">Late login may result in reduced exam duration or denial of access.</p> </li> 
+              </ul> </li> 
+            </ul> 
+            <br> 
+            <div class="title d-flex justify-content-center"> <a href="" class="BackBtn btn btn-main btn-sm">Back</a> 
+            </div> 
+           </div> 
+          </div> 
+          <div id="question" class="scrollable"> 
+           <div class="question"> 
+            <div class="row"> 
+             <div class="col-md-10 m-2">
+              <b>Question Paper</b>
+             </div> 
+             <div class="col pull-right d-flex justify-content-end"> <a href="" class="BackBtn btn btn-main btn-sm ">Back</a>
+             </div> 
+            </div> 
+           </div> 
+           <div class="qanswer h-auto"> 
+            <div class="tabbable"> 
+             <ul class="nav nav-tabs"> 
+              <li class="active"><a class="filterQp btn" data-status="all" data-toggle="tab">All</a></li> 
+              <li><a class="filterQp btn" data-status="ans" data-toggle="tab">Answered</a></li> 
+              <li><a class="filterQp btn" data-status="noans" data-toggle="tab">Not Answered</a></li> 
+              <li><a class="filterQp btn" data-status="marked" data-toggle="tab">For Review</a></li> 
+              <li><a class="filterQp btn" data-status="nostatus" data-toggle="tab">Not Visited</a></li> 
+              <li><a class="filterQp btn" data-status="parans" data-toggle="tab">Partially Answered</a></li> 
+             </ul> 
+             <div id="QP1564932"> <b><a id="frmQP1564932" data-qpqid="1564932" href=""></a><label id="qpStatus1564932"></label> :</b> 
+              <div class="question-wrap">
+               <p>Does a triangle have four sides?</p>
+              </div> 
+              <br> 
+              <div class="seperator"></div> 
+             </div> <label id="filterMsg"></label> 
+             <div id="QP1564926"> <b><a id="frmQP1564926" data-qpqid="1564926" href=""></a><label id="qpStatus1564926"></label> :</b> 
+              <div class="question-wrap">
+               <p>Which gas is essential for human respiration?</p>
+              </div> 
+              <br> 
+              <div class="seperator"></div> 
+             </div> <label id="filterMsg"></label> 
+             <div id="QP1564927"> <b><a id="frmQP1564927" data-qpqid="1564927" href=""></a><label id="qpStatus1564927"></label> :</b> 
+              <div class="question-wrap">
+               <p>Which of the following are programming languages?</p>
+              </div> 
+              <br> 
+              <div class="seperator"></div> 
+             </div> <label id="filterMsg"></label> 
+             <div id="QP1564929"> <b><a id="frmQP1564929" data-qpqid="1564929" href=""></a><label id="qpStatus1564929"></label> :</b> 
+              <div class="question-wrap">
+               <p>The Sun is a star.</p>
+              </div> 
+              <br> 
+              <div class="seperator"></div> 
+             </div> <label id="filterMsg"></label> 
+             <div id="QP1564930"> <b><a id="frmQP1564930" data-qpqid="1564930" href=""></a><label id="qpStatus1564930"></label> :</b> 
+              <div class="question-wrap">
+               <p>Water boils at 50°C at sea level.</p>
+              </div> 
+              <br> 
+              <div class="seperator"></div> 
+             </div> <label id="filterMsg"></label> 
+             <div id="QP1564938"> <b><a id="frmQP1564938" data-qpqid="1564938" href=""></a><label id="qpStatus1564938"></label> :</b> 
+              <div class="question-wrap">
+               <p>Video communication has transformed the way we interact in both personal and professional settings. With platforms like Zoom, Google Meet, and Microsoft Teams, real-time video calls have become a standard mode of communication. This technology allows people to not only hear but also see one another, adding a human touch to remote interaction. Video conferencing is extensively used in education, business meetings, virtual healthcare (telemedicine), and even online court hearings. However, it requires a stable internet connection and compatible hardware like webcams and microphones. Despite its benefits, challenges such as bandwidth issues and screen fatigue have raised concerns about its overuse.</p>
+              </div> 
+              <img src="images/5e4aece2-5da1-4ead-a388-1b1628afc865"> 
+              <br> 
+              <div class="seperator"></div> 
+             </div> <label id="filterMsg"></label> 
+             <div id="QP1564933"> <b><a id="frmQP1564933" data-qpqid="1564933" href=""></a><label id="qpStatus1564933"></label> :</b> 
+              <div class="question-wrap">
+               <p>Photosynthesis is a process by which green plants use sunlight to make their own food. This process involves the absorption of carbon dioxide from the air and water from the soil, which are converted into glucose and oxygen in the presence of sunlight and chlorophyll.</p>
+              </div> 
+              <br> 
+              <div class="seperator"></div> 
+             </div> <label id="filterMsg"></label> 
+             <div id="QP1564931"> <b><a id="frmQP1564931" data-qpqid="1564931" href=""></a><label id="qpStatus1564931"></label> :</b> 
+              <div class="question-wrap">
+               <p>Is Mars known as the Red Planet?</p>
+              </div> 
+              <br> 
+              <div class="seperator"></div> 
+             </div> <label id="filterMsg"></label> 
+             <div id="QP1564928"> <b><a id="frmQP1564928" data-qpqid="1564928" href=""></a><label id="qpStatus1564928"></label> :</b> 
+              <div class="question-wrap">
+               <p>Select all prime numbers below.</p>
+              </div> 
+              <br> 
+              <div class="seperator"></div> 
+             </div> <label id="filterMsg"></label> 
+             <div id="QP1564943"> <b><a id="frmQP1564943" data-qpqid="1564943" href=""></a><label id="qpStatus1564943"></label> :</b> 
+              <div class="question-wrap">
+               <p>Audio communication remains a vital form of interaction, particularly in situations where visual contact is not possible or required. It is widely used in podcasts, voice messages, customer support calls, and audio books. One of the major advantages of audio is its convenience—it allows multitasking and does not require the listener’s full visual attention. Many educational platforms also offer audio lectures for flexible learning. However, audio-only communication can sometimes lead to misunderstandings due to the lack of visual cues like facial expressions and gestures. Despite this, it continues to be a powerful tool in information dissemination.</p>
+              </div> 
+              <img src="images/3a3ae405-6085-4960-9491-8abebd6384f3"> 
+              <br> 
+              <div class="seperator"></div> 
+             </div> <label id="filterMsg"></label> 
+             <div id="QP1564948"> <b><a id="frmQP1564948" data-qpqid="1564948" href=""></a><label id="qpStatus1564948"></label> :</b> 
+              <div class="question-wrap">
+               <p>Match the following scientists with their discoveries:</p>
+              </div> 
+              <br>
+              <br> 
+              <div> <span class="QPsubitem1564948" style="color: #338d93;font-weight: bold;">Q @.1</span> 
+               <div class="question-wrap">
+                <p>Isaac Newton</p>
+               </div> 
+               <br> 
+              </div> 
+              <div> <span class="QPsubitem1564948" style="color: #338d93;font-weight: bold;">Q @.2</span> 
+               <div class="question-wrap">
+                <p>Albert Einstein</p>
+               </div> 
+               <br> 
+              </div> 
+              <div> <span class="QPsubitem1564948" style="color: #338d93;font-weight: bold;">Q @.3</span> 
+               <div class="question-wrap">
+                <p>Charles Darwin</p>
+               </div> 
+               <br> 
+              </div> 
+              <br> 
+              <div class="seperator"></div> 
+             </div> <label id="filterMsg"></label> 
+             <div id="QP1564925"> <b><a id="frmQP1564925" data-qpqid="1564925" href=""></a><label id="qpStatus1564925"></label> :</b> 
+              <div class="question-wrap">
+               <p>What is the capital of France?</p>
+              </div> 
+              <br> 
+              <div class="seperator"></div> 
+             </div> <label id="filterMsg"></label> 
+            </div> 
+            <div class="pull-right d-flex justify-content-end"> <a href="" class="BackBtn btn btn-main btn-sm">Back</a> 
+            </div> 
+           </div> 
+          </div> 
+          <div id="profile" style="display: none;"> 
+           <div class="question m-2"> <b>Candidate Profile</b> 
+           </div> 
+           <div class="qanswer"> 
+            <div class="text-center mt-5"> 
+             <table class="table table-bordered table-striped "> 
+              <tbody>
+               <tr> 
+                <td> Name </td> 
+                <td> ckeditor14 MKCL </td> 
+               </tr> 
+               <tr> 
+                <td> User : </td> 
+                <td> ckeditor14 </td> 
+               </tr> 
+               <tr> 
+                <td> Email </td> 
+                <td> Not Available </td> 
+               </tr> 
+               <tr> 
+                <td> Contact </td> 
+                <td> Not Available </td> 
+               </tr> 
+              </tbody>
+             </table> 
+             <div class="title d-flex justify-content-center"> <a href="" class="BackBtn btn btn-main btn-sm">Back</a> 
+             </div> 
+            </div> 
+           </div> 
+          </div> 
+         </div> 
+        </div> 
+       </div> 
+       <div class="right-area exam-que-area two"> 
+        <div class="holder"> 
+         <div class="profile-timer"> 
+          <div class="dp"> 
+           <img class="dp" src="images/defaultCandidate.jpg"> 
+          </div> 
+          <div id="evidencePreview" class="dpv"> 
+           <video class="dpv" autoplay muted playsinline id="livecam" style="visibility: hidden;" onplaying="onCamAndScreenStream('cam')"></video> 
+           <div id="upldArea" style="display: none;"> 
+           </div> 
+          </div> 
+          <video id="videoScreen" style="display:none;" autoplay onplaying="onCamAndScreenStream('screen')"></video> 
+          <div id="upldAreaScreenShot" style="display:none;"> 
+          </div> 
+          <div class="row"> 
+           <div class="col-md-12">
+             Time Remaining 
+           </div> 
+           <div class="col-md-12 h-35px"> <span id="time-text"></span> 
+           </div> 
+          </div> <!-- Start by harshadd --> 
+          <input type="hidden" id="endExamEnablePercentage" name="endExamEnablePercentage" value="100"> <!-- End by Harshadd--> 
+          <input type="hidden" id="hidTtlDuration" value="7200"> 
+          <input type="hidden" id="hidelapsedTimeDuration" value="0"> 
+          <input type="hidden" id="timeLeft" value="120:0"> 
+          <input type="hidden" id="updateElapsedTime" value="60"> <span></span> 
+         </div> 
+         <div class="totalq userN">
+           User : <b>ckeditor14</b> 
+          <div class="cap-ic-area" style="display:none;" data-bs-toggle="tooltip" tabindex="0" data-bs-placement="bottom" title="Camera Violations Count">
+           <img src="images/icon-1b.jpg"> <span id="vCount"></span>
+          </div> 
+         </div> 
+         <div class="totalq quesStatus">
+           Number of main questions : <strong id="ttlcount">12</strong> 
+          <br> Number of questions : <strong id="ttlSubcount">12</strong> 
+          <div class="legend border-top mt-1"> <span class="attempted"><span id="Cntans" class="btn btn-greener"></span> Answered</span> <span class="current"><span id="CntNans" class="btn btn-red "></span> Not Answered</span> <span class="unattempted"><span id="Cntntvisited" class="btn btn-noStatus"></span> Not Visited</span> <span class="current"><span id="CntPattempt" class="btn btn-dblue"></span> Partially Answered</span> 
+          </div> 
+         </div> 
+         <div class="palette"> 
+          <div class="quick-ques palleteOverflow ms-2"> <a data-qid="1564932" data-type="YN" data-fwdlk="0" data-section="1832" data-status="nostatus" data-subcnt="0" class="btn btn-noStatus " id="lnk1564932" href="">1</a> <a data-qid="1564926" data-type="MCSC" data-fwdlk="0" data-section="1832" data-status="nostatus" data-subcnt="0" class="btn btn-noStatus " id="lnk1564926" href="">2</a> <a data-qid="1564927" data-type="MCMC" data-fwdlk="0" data-section="1832" data-status="nostatus" data-subcnt="0" class="btn btn-noStatus " id="lnk1564927" href="">3</a> <a data-qid="1564929" data-type="TRUEFALSE" data-fwdlk="0" data-section="1832" data-status="nostatus" data-subcnt="0" class="btn btn-noStatus " id="lnk1564929" href="">4</a> <a data-qid="1564930" data-type="TRUEFALSE" data-fwdlk="0" data-section="1832" data-status="nostatus" data-subcnt="0" class="btn btn-noStatus " id="lnk1564930" href="">5</a> <a data-qid="1564938" data-type="CMPSMQT" data-fwdlk="0" data-section="1832" data-status="nostatus" data-subcnt="4" class="btn btn-noStatus round " id="lnk1564938" href="">6</a> <a data-qid="1564933" data-type="CMPSMQT" data-fwdlk="0" data-section="1832" data-status="nostatus" data-subcnt="4" class="btn btn-noStatus round " id="lnk1564933" href="">7</a> <a data-qid="1564931" data-type="YN" data-fwdlk="0" data-section="1832" data-status="nostatus" data-subcnt="0" class="btn btn-noStatus " id="lnk1564931" href="">8</a> <a data-qid="1564928" data-type="MCMC" data-fwdlk="0" data-section="1832" data-status="nostatus" data-subcnt="0" class="btn btn-noStatus " id="lnk1564928" href="">9</a> <a data-qid="1564943" data-type="CMPSMQT" data-fwdlk="0" data-section="1832" data-status="nostatus" data-subcnt="4" class="btn btn-noStatus round " id="lnk1564943" href="">10</a> <a data-qid="1564948" data-type="MP" data-fwdlk="0" data-section="1832" data-status="nostatus" data-subcnt="3" class="btn btn-noStatus round " id="lnk1564948" href="">11</a> <a data-qid="1564925" data-type="MCSC" data-fwdlk="0" data-section="1832" data-status="nostatus" data-subcnt="0" class="btn btn-noStatus " id="lnk1564925" href="">12</a> 
+          </div> 
+          <div class="actions"> <button class="btn btn-green" type="button" onclick="return showProfile(event)">Profile</button> <button class="btn btn-green" type="button" data-bs-toggle="modal" data-bs-target="#scientificCalc" data-bs-backdrop="true">Calculator</button> <button class="btn btn-green" type="button" onclick="return showInstruction(event)">Instructions</button> <button class="btn btn-green" type="button" onclick="return showNotepad(event)">Notepad</button> <button class="btn disabled btn-red" type="button" id="endTest" name="endTest">End Test</button> <!-- <button class="btn btn-green" type="button" id="toggledarkmode" onclick="myFunction()">Toggle dark mode</button> --> <!-- Added by Piyusha --> <!-- <div>
+											    <input type="checkbox" class="checkbox" id="checkbox">
+											  <label for="checkbox" class="label">
+											    <i class="fas fa-moon"></i>
+											    <i class='fas fa-sun'></i>
+											    <div class='ball'>
+											  </label>
+											</div> --> 
+          </div> 
+         </div> 
+        </div> 
+       </div> 
+      </div> 
+     </div> 
+    </div> 
+   </form> 
+   <div id="modalEndTest" class="modal hide fade in examModal" style="display: none;" data-bs-keyboard="false" data-bs-backdrop="static" tabindex="-1" aria-hidden="true"> 
+    <div class="modal-dialog modal-dialog-centered"> 
+     <div class="modal-content"> 
+      <div class="modal-header"></div> 
+      <div class="modal-body"> <span id="TimeUpplzWait">Your time is up!! Please wait while we finish your exam.</span> <span id="TimeUpproceed">Your time is up!! Click on `OK` to proceed.</span> 
+      </div> 
+      <div class="modal-footer"> <a id="closemodal" type="button" class="btn btn-success btn-sm" href="dashboard.html" aria-hidden="true"> OK </a> 
+      </div> 
+     </div> 
+    </div> 
+   </div> <!-- Modal --> 
+   <div id="calculatorWrapper"> 
+    <div id="calculatorWrapperHeader"> 
+     <div class="modal hide fade custommodal" id="scientificCalc" tabindex="-1" role="dialog" aria-hidden="true" data-keyboard="false" data-backdrop="false"> 
+      <div class="modal-dialog modal-dialog-centered" role="document"> 
+       <div class="modal-content"> 
+        <div class="modal-body"> 
+        </div> 
+       </div> 
+      </div> 
+     </div> 
+    </div> 
+   </div> 
+   <div id="notepad" style="display: none;"> 
+    <div id="notepadHeader">
+     <div class="m-1">
+      Space for notes
+     </div>
+    </div> 
+    <div id="notepadText" contenteditable="true"></div> 
+   </div> 
+   <div style="display:none;">
+    <a id="BtnmodalEndTest" href="#modalEndTest" data-bs-target="#modalEndTest" data-bs-toggle="modal" data-backdrop="static"></a>
+   </div> <!-- Simulation ItemType Only --> 
+   <div class="overlayS flashContentOverleyDiv" style="display: none;"></div> <!-- content part --> 
+   <div class="mainFlashContentDiv" style="display: none;position: fixed;top: 0.5%;left: 0.5%;z-index: 15;background-color: white;width: 99%;height: 99%;"> 
+    <div id="simbuttons" style="float: right;padding-top: 1px;padding-right: 1px;padding-bottom: 5px;"> <button class="btn btn-lblue" name="Next" id="SimNext" type="button" onclick="$('#QuestionContainer').get(0).contentWindow.closeModel()">Cancel</button> <button class="btn btn-dblue" name="Save" id="SimSave" style="" type="button" onclick="$('#QuestionContainer').get(0).contentWindow.closewithsave()">Save &amp; Next</button> 
+    </div> 
+    <div id="replaceObjectTag"></div> <b style="font-size: 15pt;">Question :</b>
+    <div style="background-color: white;padding: 2px;display: inline;font-size: 14pt;" id="SimqText"></div> 
+   </div> <!-- Simulation ItemType Only --> 
+   <div id="modal-examclientallowed" class="modal hide fade in" style="display: none;" data-keyboard="false" data-backdrop="static"> <!-- <div class="modal-header">					
+		</div> --> 
+    <div class="modal-body">
+      Exam Client Required to give this type of test. 
+    </div> 
+    <div class="modal-footer"> <a id="closemodal" href="#" class="btn" data-dismiss="modal" aria-hidden="true"> OK </a> 
+    </div> 
+   </div> 
+   <div id="msgModal" class="modal hide fade in" style="display: none;"> <!-- <div class="modal-header">
+		<a class="close" data-dismiss="modal">ï¿½</a>
+		<h3 id="msgModalHeaderText"></h3>
+	</div> --> 
+    <div class="modal-body"> <label id="msgModalBodyText"></label> 
+    </div> 
+    <div class="modal-footer"> <a class="btn btn-main" id="MsgModalbtn1" style="display: none"></a> <a class="btn btn-secondary" id="MsgModalbtn2" style="display: none"></a> 
+    </div> 
+   </div> <a id="msgModalLoader" data-msgmodalbodytext="" data-footerbtn1class="" data-footerbtn2class="" data-footerbtn1text="Yes" data-footerbtn2text="No" data-displaymodal="off"></a> 
+   <div style="display:none;">
+    <a id="examclientallowedBtn" href="#modal-examclientallowed" data-toggle="modal" data-backdrop="static"></a>
+   </div> <!-- Added by RahulP --> 
+   <div id="baasBackground"> 
+    <div id="baasModel" class="baas-model" style="display: none;"> 
+     <div id="baasModelContent"> <!-- Default content goes here --> 
+      <p id="baasModelMessage">Default Message</p> 
+      <hr> 
+      <div class="baas-model-footer flex-row-reverse"> <button id="baasModelBtn1" style="display: none;">Button 1</button> <button id="baasModelBtn2" style="display: none;">Button 2</button> 
+      </div> 
+     </div> 
+    </div> 
+   </div> <!-- <div id="baasModel" class="modal modal-backdrop baas-model" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true" style="display: none;">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-body">
+        <p id="baasModelMessage"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="baasModelBtn1" class="btn btn-main" data-bs-dismiss="modal"></button>
+        <button type="button" id="baasModelBtn2" class="btn btn-secondary"></button>
+      </div>
+    </div>
+  </div>
+</div> --> 
+   <div id="msgModalScreenShare" class="modal hide fade in" style="display: none;" data-backdrop="static" data-keyboard="false"> 
+    <div class="modal-body"> <label id="msgModalScreenShareBodyText">Allow screen sharing?</label> 
+    </div> 
+    <div class="modal-footer"> <!-- 		<a class="btn" onclick="acceptScreenSharing();">Yes</a> --> <button type="button" class="btn" onclick="this.disabled=true; acceptScreenSharing();">Yes</button> <a class="btn" onclick="denyScreenSharing();">No</a> 
+    </div> 
+   </div> 
+   <div id="proctorMsgModel" class="modal fade" tabindex="-1" aria-labelledby="proctorMsgModelLabel" aria-hidden="true"> 
+    <div class="modal-dialog modal-dialog-centered"> 
+     <div class="modal-content"> 
+      <div class="modal-body"> <label id="proctorMsgModelBodyText"></label> 
+      </div> 
+      <div class="modal-footer"> <button type="button" id="proctorMsgModelbtn1" class="btn btn-primary" data-bs-dismiss="modal">OK</button> 
+      </div> 
+     </div> 
+    </div> 
+   </div> 
+   <script src="item/questionOperations.js" defer>
+</script> 
+   <script src="item/items.js" defer></script> 
+   <script src="item/login-script.js" defer></script> 
+   <script src="js/evidence.js" defer></script> 
+   <script src="js/voiceRecorder.js" defer></script> 
+   <script src="js/initializeBAAS.js" defer></script> 
+   <script>
+dragElement(document.getElementById(("calculatorWrapper")));
+dragElement(document.getElementById(("notepad")));
+
+$(document).ready(function() {
+	
+	//$('#loaderOverlay').hide();
+	//Added By Apoorv for Calculator Modal Background Problem
+	    var modal = document.getElementById('scientificCalc');
+
+	    modal.addEventListener('show.bs.modal', function () {
+	        document.querySelector('.modal-backdrop').classList.remove('modal-backdrop');
+	    });
+
+	
+	//Added By Apoorv for QuestionView Tabs
+	$('.nav-tabs li').on('click', function() {
+	   
+	    $('.nav-tabs li').removeClass('active');
+	    
+	    $(this).addClass('active');
+	});
+	$('#scientificCalc').modal({
+		  backdrop: false
+		});
+
+});
+</script> 
+   <script src="js/screenshot.js" defer></script> 
+   <script src="js/cam.js" defer></script> 
+   <script defer>
+    // Trigger checkConfig after all scripts are loaded
+    window.addEventListener('DOMContentLoaded', function() {
+        checkConfig();
+    });
+</script> 
+   <footer id="footer"> 
+    <div class="row g-0"> 
+     <div class="col-lg">
+       Copyright ©2024 Maharashtra Knowledge Corporation Limited. All Rights Reserved. 
+     </div> 
+     <div class="col-lg-auto"> <a href="#"><button type="button" class="btn btn-up"> 
+        <svg viewbox="0 0 512 512">
+         <path d="M244.7 116.7c6.2-6.2 16.4-6.2 22.6 0l192 192c6.2 6.2 6.2 16.4 0 22.6s-16.4 6.2-22.6 0L256 150.6 75.3 331.3c-6.2 6.2-16.4 6.2-22.6 0s-6.2-16.4 0-22.6l192-192z" />
+        </svg> </button> </a> 
+     </div> 
+    </div> 
+   </footer> 
+  </div>  
+ </body>
+</html>

@@ -1,0 +1,60 @@
+/* Dropdown Styles */
+.cef-dropdown-offset-fix {
+  z-index: 2;
+  border: 1px solid #ced4da; /* Bootstrap 5's default border color */
+  display: none;
+  cursor: default;
+  -webkit-user-select: none;
+  background-color: #fff; /* Bootstrap 5's default background color */
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075); /* Bootstrap 5's default shadow */
+  border-radius: 0.375rem; /* Bootstrap 5's default border-radius */
+  position: absolute; /* Ensures dropdown does not affect table layout */
+  top: 100%; /* Adjust based on your design */
+  left: 0;
+  max-width: 100%; /* Prevent the dropdown from exceeding the cell width */
+  box-sizing: border-box;
+}
+
+.cef-select-offset-fix.cef-select-offset-fix-focused {
+  outline: 0; /* Remove custom outline for focused select */
+}
+
+.cef-dropdown-offset-fix p {
+  margin: 0;
+  padding: 0.375rem 1rem; /* Adjusted padding to match Bootstrap 5's dropdown items */
+  font: 400 1rem/1.5 "Segoe UI", Arial, sans-serif; /* Bootstrap 5's default font settings */
+  color: #212529; /* Bootstrap 5's default text color */
+}
+
+.cef-dropdown-offset-fix p.cef-optionhover-offset-fix {
+  background-color: #0d6efd;
+  color: white;
+}
+
+.table-match-pairs .cef-dropdown-offset-fix {
+	position: inherit !important;; 
+}
+
+/* Table Styles */
+.table-match-pairs {
+  table-layout: fixed;
+  width: 100%;
+}
+
+.table-match-pairs th, .table-match-pairs td {
+ 	overflow: hidden;
+  	text-overflow: ellipsis;
+  	white-space: nowrap;
+  	vertical-align: middle; /* Vertically align content to the middle */
+}
+
+/* Set width of the first td in each row to 10% */
+.table-match-pairs td:first-child {
+  width: 5%;
+  text-align: center; 
+}
+
+/* Set the width for other columns as needed */
+.table-match-pairs td:not(:first-child) {
+  width: calc((100% - 10%) / (total_columns - 1));
+}

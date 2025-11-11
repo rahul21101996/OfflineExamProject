@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="en"> 
+ <head> 
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>Exam Page</title> 
+  <link href="css/bootstrap.min.css" rel="stylesheet"> 
+  <link rel="stylesheet" href="css/template.css" type="text/css"> 
+  <link rel="stylesheet" href="css/selectFix.css" type="text/css"> <!--[if IE 7]>
+<style>
+.exam-info .exam-ins .span5 {margin-left:0}
+.exam-info .exam-ins .span7 .btn {margin-top: 4px; padding-top: 0; height:5px}
+.quick-ques > .btn {border:1px solid #ccc}
+</style>
+<![endif]--> <!-- FontAwesome for icons --> 
+  <link rel="stylesheet" href="css/all.min.css" type="text/css"> 
+  <script src="js/jquery-3.7.1.min.js"></script> 
+  <script src="js/bootstrap.bundle.js"></script> 
+  <script src="js/RestrictActions.js"></script> 
+  <script src="js/ckeditor.js"></script> 
+  <script src="js/Legends.js"></script> 
+  <script src="js/QuestionRender.js"></script> 
+  <script src="js/recorder.js"></script> 
+  <script src="js/longAnswer.js"></script> 
+  <script src="js/darkModeTheme.js"></script> 
+  <script>
+darkModeCheck();
+$(document).ready(function() {
+    const answerFileName = $('#answerFileName').val();
+    if (answerFileName) {
+    	$('#startVideoButton').prop('disabled', true);
+    	$('#startAudioButton').prop('disabled', true);
+    }
+});
+
+</script> 
+  <style>
+body {
+  -webkit-user-select: none;  /* Chrome all / Safari all */
+  -moz-user-select: none;     /* Firefox all */
+  -ms-user-select: none;      /* IE 10+ */
+ 
+  /* No support for these yet, use at own risk */
+  -o-user-select: none;
+  user-select: none;
+}
+
+#myFileModal .modal-header .close {
+    margin-top: -31px !important;
+ }
+ 
+.modal.fade.in {
+	top: 10%;
+}
+
+.btn-fl-unst{
+	float:unset; 
+	opacity:0.5;
+}
+
+.action-div-position-yn{
+	position:fixed;
+	width: 90%;
+}
+.modal-margin-auto{
+	margin: auto;
+}
+
+.fileContent-items{
+	display: none; 
+	justify-content: center; 
+	align-items: center;
+}
+.mt-n31px{
+	margin-top: -31px !important;
+}
+/* Apply blur to the entire page during countdown */
+.blur {
+    filter: blur(8px);
+}
+
+/* Style for countdown overlay */
+#countdownOverlay {
+    display: none; /* Default hidden */
+}
+
+/* Timer for recording duration */
+#timerDisplay {
+    display: none; /* Hidden by default, shown during recording */
+    font-size: 20px;
+    color: red;
+    text-align: center;
+}
+.recorder-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#videoPreview {
+    width: 100%;
+    max-width: 500px;
+    margin-bottom: 10px;
+     border: 3px solid black; /* Black Border */
+/*     border-radius: 10px; /* Optional for rounded corners */ */
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.8); /* Optional shadow like Google Meet */
+}
+
+#startVideoButton, #stopVideoButton {
+    margin: 5px;
+}
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+.blinking {
+    animation: blink 0.5s infinite;
+}
+
+#recordingIndicator {
+   display: none; 
+   position: absolute; 
+   top: 106px; 
+   left: 63%; 
+   transform: translateX(-50%); 
+   z-index: 1000; 
+   color: white; 
+   font-size: 24px;
+}
+#blinkingLight{
+		display: none; 
+		position: absolute; 
+		top: 10px; 
+		left: 200px; 
+		width: 20px; 
+		height: 20px; 
+		background-color: red; 
+		border-radius: 50%; 
+		top: 109px;
+		left: calc(50% + 183px);
+}
+#videoRecorder{
+	position: fixed;
+    bottom: 1px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 2;
+}
+.recording-text {
+    font-size: 20px;
+    font-weight: bold;
+    color: red;
+    text-align: center;
+    margin-top: 10px;
+    display: none; /* Initially hidden */
+}
+
+.blinking-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background-color: red;
+    border-radius: 50%;
+    margin-left: 5px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+    100% { opacity: 1; }
+}
+/* Style for the recording overlay */
+/* Recording Overlay */
+.recording-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Prevents interaction with the overlay */
+}
+
+/* Corner Styling */
+.corner {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border: 3px solid black;
+}
+
+/* Top Left */
+.top-left {
+    top: 5px;
+    left: 5px;
+    border-right: none;
+    border-bottom: none;
+}
+
+/* Top Right */
+.top-right {
+    top: 5px;
+    right: 5px;
+    border-left: none;
+    border-bottom: none;
+}
+
+/* Bottom Left */
+.bottom-left {
+    bottom: 86px;
+    left: 5px;
+    border-right: none;
+    border-top: none;
+}
+
+/* Bottom Right */
+.bottom-right {
+    bottom: 86px;
+    right: 5px;
+    border-left: none;
+    border-top: none;
+}
+
+.record-controls {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 24px;
+    text-align:center
+}
+
+.record-controls-audio {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+   /*  margin-top: 30px; */
+    text-align:center;
+    position: fixed;
+    bottom: 0px;
+    left:44%; 
+    z-index: 2;
+}
+
+
+
+/*** */ 
+.audio-record-control-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: -3px;
+}
+
+
+.record-btn1{
+	
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: -3px;
+    margin-top:7px;
+}
+
+/* Icon container for uniform alignment */
+.icon-container {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.red-circle {
+    width: 33px;
+    height: 33px;
+    border: 2px solid black;
+   /*  border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center; */
+}
+
+/* Smaller inner red circle */
+.red-circle::before {
+    content: "";
+    width: 23px; /* Adjust size of the inner red circle */
+    height: 23px;
+    background-color: red;
+    border-radius: 50%;
+    display: block;
+}
+
+.mtt-2 {
+    margin-top: 11px;
+}
+/* Other buttons without a black border */
+.yellow-icon,
+.blue-icon,
+.red-icon,
+.gray-icon {
+    font-size: 30px;
+}
+
+/* Icon Colors */
+.yellow-icon i {
+    color: #ffcc00;
+}
+
+.blue-icon i {
+    color: #007bff;
+}
+
+.red-icon i {
+    color: red;
+}
+
+.gray-icon i {
+    color: gray;
+}
+
+/* Properly align the text label */
+.record-btn span {
+    margin-top: 0px;
+    font-size: 14px;
+    text-align: center;
+    display: block;
+    width: 100%;
+}
+
+/* Change to rounded square when recording */
+.recording .red-circle::before {
+    border-radius: 4px; /* Rounded square */
+    width: 16px;
+    height: 16px;
+}
+/* Ensure modal is hidden by default */
+.modal {
+    display: none;  /* Keep it hidden initially */
+    position: fixed;
+    z-index: 1050;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Dark overlay */
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;  /* Prevent blocking clicks when hidden */
+}
+
+/* Show modal when active */
+.modal.show {
+    display: flex;
+    pointer-events: auto; /* Enable interactions */
+}
+
+/* Modal content styling */
+.modal-dialog {
+    animation: popUp 0.3s ease-out;
+    background: white;
+    border-radius: 5px;
+}
+
+/* Pop-up animation */
+@keyframes popUp {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Ensure backdrop does not block other elements */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1049;
+    pointer-events: none; /* Ensure it doesnât block interactions */
+}
+ body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #1e1e1e;
+        }
+       .audio-container {
+		    background: #3a3a3a; 
+		    padding: 6px 10px; /* Reduced Padding */
+		    border-radius: 10px;
+		    display: flex;
+		    align-items: center;
+		    gap: 10px;
+		    color: white;
+		    
+		    /* Fixed Position */
+		    position: fixed;
+		    bottom: 80px; 
+		    left: 50%;
+		    transform: translateX(-50%);
+		    padding-right: 50px; /* Smaller Width */
+		    width: 250px; /* Set Smaller Width */
+		    height: 25px; /* Smaller Height */
+		    box-shadow: 0 0 8px rgba(0, 0, 0, 0.6); /* Optional Shadow */
+		}
+		
+		canvas {
+		    border-radius: 10px; /* Smaller Radius */
+		    background: #222; 
+		    width: 150px; /* Smaller Wave Size */
+		    height: 25px; /* Smaller Height */
+		}
+
+		 /*  canvas {
+            width: 150px;
+            height: 30px;
+            background: #222;
+            border-radius: 5px;
+        } */
+
+        .record-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 3px solid white; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: 0.3s;
+            
+        }
+        .record-btn span {
+            width: 15px;
+            height: 15px;
+/*             background: white; */
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+        #audioPlayer {
+		    display: block; 
+		    position: fixed;
+		    bottom: 80px;
+		    left: 50%;
+		    transform: translateX(-50%);
+		    background: #000; /* Black background */
+		    border-radius: 10px; /* Rounded corners */
+		    padding: 3px; /* Padding inside border */
+		    width: 235px; /* Smaller width */
+		    height: 50px; /* Smaller height */
+		    box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.8); /* Optional shadow for better look */
+		    overflow: hidden; /* Prevent overflow content */
+}
+        
+
+.pta {
+
+ 
+}
+.pta span {
+margin-top:1px !important;
+display: block; /* This makes span a block element */
+    text-align: center; /* Align text in center */
+    margin-top: 5px; /* Add spacing between icon and text */
+    width: 100%; /* Make sure it takes full width */
+}
+
+.record-btn span {
+ margin: 0 auto; 
+}
+
+.record-btn span {
+    display: block; 
+    text-align: center;
+    margin-top: 5px;
+    width: 100%; 
+}
+
+.test1 {
+
+ .recorder-box  {
+            width: 100%;
+            max-width: 350px;
+            height: 180px;
+            border: 3px solid black;
+            position: relative;
+            background: #fff;
+        }
+
+        /* Creating 4 Corner Borders */
+        .recorder-box::before,
+        .recorder-box::after,
+        .recorder-box .corner-top-right,
+        .recorder-box .corner-bottom-left {
+            content: "";
+            position: absolute;
+            width: 38px;
+            height: 38px;
+            border: 3px solid black;
+        }
+
+        /* Top-Left Corner */
+        .recorder-box::before {
+            top: 5px;
+            left: 5px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        /* Bottom-Right Corner */
+        .recorder-box::after {
+            bottom: 5px;
+            right: 5px;
+            border-left: none;
+            border-top: none;
+        }
+
+        /* Top-Right Corner (Fixed Spacing) */
+        .recorder-box .corner-top-right {
+            top: 5px;
+            right: 5px;
+            border-left: none;
+            border-bottom: none;
+            position: absolute;
+        }
+
+        /* Bottom-Left Corner (Fixed Spacing) */
+        .recorder-box .corner-bottom-left {
+            bottom: 5px;
+            left: 5px;
+            border-right: none;
+            border-top: none;
+            position: absolute;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        button {
+            border: none;
+            background: none;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            color: white;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+				.record .icon {
+    width: 45px; /* Slightly larger for better visibility */
+    height: 45px;
+    background: red;
+    border: 4px solid black; /* Thicker border to match the image */
+    border-radius: 50%; /* Ensures a perfect circle */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+    /*     .record .icon {
+            background: red;
+            border: 3px solid black;
+        } */
+
+        .pause .icon {
+            background: gold;
+        }
+
+        .stop .icon {
+            background: pink;
+        }
+
+        .cancel .icon {
+            background: lightgray;
+        }
+
+        .disabled {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 480px) {
+            .recorder-box {
+                max-width: 280px;
+                height: 150px;
+            }
+
+            .controls {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            button {
+                font-size: 12px;
+            }
+
+            .icon {
+                width: 35px;
+                height: 35px;
+            }
+        }
+}
+       
+.pause-btn1 {
+margin-top:5px; 
+}
+.cancel-btn1 {
+margin-top:5px; 
+}
+
+
+</style> 
+ </head> 
+ <body class="exampage exampage-hgt"> 
+  <div class="main container-fluid bg1" style=" background-image: none;"> 
+   <input type="hidden" id="dbanscnt" name="dbanscnt" value="0"> 
+   <form id="frmQues" action="ProcessQuestion" method="POST" enctype="multipart/form-data"> 
+    <div class="inner-questions-area"> 
+     <input type="hidden" id="hidExt" name="hidExt" value="-1"> 
+     <input type="hidden" id="mode" name="mode" value="off"> 
+     <input type="hidden" id="itemStatus" name="itemStatus" value="NotAnswered"> 
+     <input type="hidden" id="curitemID" name="curitemID" value="1565098"> 
+     <input type="hidden" id="selectedLang" name="selectedLang" value="ec0f0fd4-dbe6-446b-be59-a6edea276479"> 
+     <input type="hidden" id="itemBankGroupID" name="itemBankGroupID" value="1"> 
+     <input type="hidden" id="difficultyLevel" name="difficultyLevel" value="Medium"> 
+     <input id="candidateExamItemID" name="candidateExamItemID" type="hidden" value="44810"> 
+     <input id="itype" name="item.Itemtype" value="EW" type="hidden" value=""> 
+     <input id="fkItemID" name="fkItemID" type="hidden" value="1565098"> 
+     <input id="candidateExam.candidatePaperLanguage" name="candidateExam.candidatePaperLanguage" value="ec0f0fd4-dbe6-446b-be59-a6edea276479" type="hidden" value=""> 
+     <input type="hidden" id="sectionID" name="sectionID" value="0"> 
+     <input type="hidden" id="isLastItem" value="false"> 
+     <input type="hidden" id="saveEW" name="saveEW" value="0"> 
+     <input type="hidden" id="candidateExamID" name="candidateExamID" value="3298103"> 
+     <input type="hidden" id="answerfilename" name="answerfilename"> 
+     <div class="question"> 
+      <div class="row"> 
+       <div class="col"> 
+        <div class="fw-medium"> <strong id="quesnoText">Question No. </strong> 
+        </div> 
+       </div> 
+       <div class="col d-flex justify-content-end"> 
+        <div class="pull-right"> <a id="btn-decrease" class="btn btn-mini btn-info btn-default2" href="#">A<sup>-</sup></a> <a id="btn-orig" class="btn btn-mini btn-info btn-default2" href="#">A</a> <a id="btn-increase" class="btn btn-mini btn-info btn-default2" href="#">A<sup>+</sup></a> 
+        </div> 
+       </div> 
+      </div> <!-- 		          <div class="pull-left"> --> <!-- 		          </div> --> <!-- 		          <div class="pull-right"> --> <!-- 		          	<a id="btn-decrease" class="btn btn-mini btn-info btn-default2" href="#">A<sup>-</sup></a> --> <!-- 				    <a id="btn-orig" class="btn btn-mini btn-info btn-default2" href="#">A</a> --> <!-- 				    <a id="btn-increase" class="btn btn-mini btn-info btn-default2" href="#">A<sup>+</sup></a> --> <!-- 		          </div> --> 
+     </div> 
+     <div class="questiondiv scrollbar-outer"> 
+      <div id="ec0f0fd4-dbe6-446b-be59-a6edea276479" class="qdiv"> 
+       <p class="question-wrap"></p>
+       <p>Explain how plants make their food.</p>
+       <p></p> 
+       <input id="answeringMode" name="answeringMode" style="display: none;" value="Text"> <!-- Audio or Video Recorder based on answeringMode --> 
+       <div class="modal" tabindex="-1" id="cancelRecordingConfirmation" style="display:none"> 
+        <div class="modal-dialog"> 
+         <div class="modal-content"> <!-- <div class="modal-header">
+				        <h5 class="modal-title">Modal title</h5>
+				        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				      </div> --> 
+          <div class="modal-body"> <strong id="confirmationMessage">Are you sure you want to cancel this recording?</strong> 
+          </div> 
+          <div class="modal-footer" style="border-top-color: #ffff;"> <button type="button" id="closeModal" class="btn btn-secondary" data-bs-dismiss="modal">No</button> <button type="button" id="confirmCanel" class="btn btn-success">Yes</button> 
+          </div> 
+         </div> 
+        </div> 
+       </div> 
+       <input type="hidden" id="answerFileName" value=""> 
+       <input type="hidden" id="audioVideoDuration" value="0"> 
+       <br> 
+       <div id="longtextanswer"> <!-- <span><span id="charText">Total word count:</span>&nbsp;<span id="charCount">0</span></span> --> <textarea id="optionsAns" name="candidateAnswers[0].typedText" autocomplete="off" onselectstart="return false" spellcheck="false" autocapitalize="off" class="form-control answerdata markdown" required autocorrect="off">
+</textarea> 
+       </div> 
+       <br> 
+       <input id="candidateAnswers0.candidateExamItemID" name="candidateAnswers[0].candidateExamItemID" type="hidden" value="44810"> 
+       <input id="candidateAnswers0.fkcandidateID" name="candidateAnswers[0].fkcandidateID" type="hidden" value="4207615"> 
+       <input id="candidateAnswers0.fkItemID" name="candidateAnswers[0].fkItemID" type="hidden" value="1565098"> 
+       <input id="candidateAnswers0.candidateAnswerID" name="candidateAnswers[0].candidateAnswerID" type="hidden" value="0"> 
+       <input id="candidateAnswers0.fkCandidateExamID" name="candidateAnswers[0].fkCandidateExamID" type="hidden" value="3298103"> 
+       <input id="candidateAnswers0.fkExamEventID" name="candidateAnswers[0].fkExamEventID" type="hidden" value="12084"> 
+      </div> 
+     </div> 
+     <div class="action action-div-position-yn"> 
+      <div class="row"> 
+       <div class="col"> <button class="btn btn-lblue pull-left" name="Save" id="Save" type="submit">Save &amp; Next</button> <button id="markr" class="markr-sp" type="button"> <span class="btn markreview-btn "> <input id="cbReview" name="isMarkedForReview" type="checkbox" value="true"><input type="hidden" name="_isMarkedForReview" value="on"> <label for="cbReview">Mark for Review</label> </span> </button> 
+       </div> 
+       <div class="col d-flex justify-content-end mx-4"> 
+       </div> 
+      </div> <!-- 		     		<div id="markr"> --> <!-- 		     			<span class="btn markreview-btn "> --> <!-- 		       			</span> --> <!-- 		       		</div> --> 
+     </div> 
+    </div> 
+   </form> 
+  </div> <!-- modal --> 
+  <div class="modal fade bd-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true" id="myFileModal"> 
+   <div class="modal-dialog modal-dialog-centered modal-lg" role="document" style="min-height: fit-content;"> 
+    <div class="modal-content"> 
+     <div class="modal-header"> 
+      <h5 class="modal-title" id="exampleModalLabel"><strong>Recorded Answer</strong></h5> <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"> </button> 
+     </div> 
+     <div class="modal-body"> 
+      <div class="form-group"> 
+       <div id="fileContent" class="fileContent-items"></div> 
+      </div> 
+     </div> 
+     <div class="modal-footer"> <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button> 
+     </div> 
+    </div> 
+   </div> 
+  </div> 
+  <div class="modal fade bd-example-modal-sm" id="confirmationModal" tabindex="-1" role="dialog" aria-labelledby="mySmallModalLabel" aria-hidden="true"> 
+   <div class="modal-dialog modal-sm" role="document"> 
+    <div class="modal-content"> 
+     <div class="modal-header"> 
+      <h5 class="modal-title" id="exampleModalLabel">Confirm Overwrite</h5> <button type="button" class="close mt-n31px" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">×</span> </button> 
+     </div> 
+     <div class="modal-body">
+       Do you want to overwrite the file? 
+     </div> 
+     <div class="modal-footer"> <button type="button" class="btn btn-secondary btn-yes">No</button> <button type="button" class="btn btn-secondary" data-dismiss="modal">Yes</button> 
+     </div> 
+    </div> 
+   </div> 
+  </div>  
+ </body>
+</html>

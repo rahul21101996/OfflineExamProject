@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"> 
+ <head> 
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>Exam Page</title> 
+  <link href="css/bootstrap.min.css" rel="stylesheet"> 
+  <link rel="stylesheet" href="css/template.css" type="text/css"> 
+  <link rel="stylesheet" href="css/video-js.min.css" type="text/css"> 
+  <link rel="stylesheet" href="css/selectFix.css" type="text/css"> <!--[if IE 7]>
+<style>
+.exam-info .exam-ins .span5 {margin-left:0}
+.exam-info .exam-ins .span7 .btn {margin-top: 4px; padding-top: 0; height:5px}
+.quick-ques > .btn {border:1px solid #ccc}
+</style>
+<![endif]--> 
+  <script src="js/bootstrap.bundle.js"></script> 
+  <script src="js/jquery-3.7.1.min.js"></script> 
+  <script src="js/video.min.js"></script> 
+  <script src="js/RestrictActions.js"></script> 
+  <script src="js/Legends.js"></script> 
+  <script src="js/QuestionRender.js"></script> 
+  <script src="js/oesplayer.js"></script> 
+  <script src="js/darkModeTheme.js"></script> 
+  <script>
+darkModeCheck();
+</script> 
+  <style>
+body {
+  -webkit-user-select: none;  /* Chrome all / Safari all */
+  -moz-user-select: none;     /* Firefox all */
+  -ms-user-select: none;      /* IE 10+ */
+ 
+  /* No support for these yet, use at own risk */
+  -o-user-select: none;
+  user-select: none;
+}
+
+.action-div-position-yn{
+	position:fixed;
+	width: 90%;
+}
+
+.video-js .custom-title-component{
+    background-color: #ddd;
+	color: #666;
+	font-family: Verdana, Arial, sans-serif;
+	line-height: 1.6;
+}	
+
+.custom-title-component .title-text {
+    font-weight: bold;
+    padding: 2px;
+}
+
+.mediapAudiolayer .video-js {
+  position: relative;
+  width: 100%;
+  height: 0;
+  min-height: 88px;
+  border: 1px solid #009be3;
+  background-color: #eee;
+}
+
+.mediapAudiolayer .video-js .vjs-control-bar {
+	display: flex;
+}
+
+.mediapAudiolayer .video-js .vjs-control-bar:active {
+    display: flex;
+}
+
+.mediapAudiolayer .video-js .vjs-big-play-button {
+	display: none;
+}
+
+.always-visible-controls .vjs-control-bar {
+    opacity: 1 !important;
+    visibility: visible !important;
+   	transition: none !important;
+}
+
+.mediapAudiolayer .video-js{
+	min-height:52px !important;
+
+
+}
+</style> 
+ </head> 
+ <body class="exampage exampage-hgt"> 
+  <div class="main container-fluid bg1" style=" background-image: none;"> 
+   <input type="hidden" id="dbanscnt" name="dbanscnt" value="0"> 
+   <form id="frmQues" action="ProcessQuestion" method="POST"> 
+    <div class="inner-questions-area"> 
+     <input type="hidden" id="hidExt" name="hidExt" value="-1"> 
+     <input type="hidden" id="mode" name="mode" value="off"> 
+     <input type="hidden" id="itemStatus" name="itemStatus" value="NotAnswered"> 
+     <input type="hidden" id="curitemID" name="curitemID" value="1565045"> 
+     <input type="hidden" id="selectedLang" name="selectedLang" value="ec0f0fd4-dbe6-446b-be59-a6edea276479"> 
+     <input type="hidden" id="itemBankID" name="itemBankID" value="1883"> 
+     <input type="hidden" id="difficultyLevel" name="difficultyLevel" value="High"> 
+     <input id="candidateExamItemID" name="candidateExamItemID" type="hidden" value="44806"> 
+     <input id="itype" name="item.Itemtype" value="SCS" type="hidden" value=""> 
+     <input id="fkItemID" name="fkItemID" type="hidden" value="1565045"> 
+     <input type="hidden" value="0" id="mpc"> 
+     <input type="hidden" id="sectionID" name="sectionID" value="0"> 
+     <input type="hidden" id="isLastItem" value="false"> 
+     <div class="question"> 
+      <div class="pull-left"> <strong id="quesnoText">Question No. </strong> 
+      </div> 
+      <div class="pull-right"> <a id="btn-decrease" class="btn btn-mini btn-info btn-default2" href="#">A<sup>-</sup></a> <a id="btn-orig" class="btn btn-mini btn-info btn-default2" href="#">A</a> <a id="btn-increase" class="btn btn-mini btn-info btn-default2" href="#">A<sup>+</sup></a> 
+      </div> 
+      <div class="pull-right" style="display: none">
+        View In <select id="viewLang"> <option selected value="ec0f0fd4-dbe6-446b-be59-a6edea276479">English</option> </select> 
+      </div> 
+     </div> 
+     <div class="questiondiv scrollbar-outer scs"> 
+      <div id="ec0f0fd4-dbe6-446b-be59-a6edea276479" class="qdiv"> 
+       <input type="hidden" id="ansmode" value="NONE"> 
+       <input type="hidden" id="mulmode" value="VIDEO"> 
+       <div class="left-holder col-sm-6"> 
+        <div class="comprehension scrollbar-outer"> 
+         <div class="qVideo-holder"> 
+          <p class="question-wrap caption"></p>
+          <p>Watch the video and choose the correct yoga pose being demonstrated.</p>
+          <p></p> 
+          <div id="MMplayer_1" class="mediaplayer" data-mediamode="exam" data-mediatype="video" data-mediaurl="media/63db1a2f-0f29-4026-a627-39dd015626bc.mp4" data-mediaext="mp4" data-medialoadonready="true" data-mediatitle=""></div> 
+         </div> 
+        </div> 
+       </div> 
+       <div class="mt-2 mb-2"> <strong>Options :</strong> 
+       </div> 
+       <div class="controls mt-2"> 
+        <input id="candidateAnswers0.candidateExamItemID" name="candidateAnswers[0].candidateExamItemID" type="hidden" value="44806"> 
+        <input id="candidateAnswers0.fkcandidateID" name="candidateAnswers[0].fkcandidateID" type="hidden" value="4207615"> 
+        <input id="candidateAnswers0.fkItemID" name="candidateAnswers[0].fkItemID" type="hidden" value="1565045"> 
+        <input id="candidateAnswers0.candidateAnswerID" name="candidateAnswers[0].candidateAnswerID" type="hidden" value="0"> 
+        <input id="candidateAnswers0.fkCandidateExamID" name="candidateAnswers[0].fkCandidateExamID" type="hidden" value="3297747"> 
+        <input id="candidateAnswers0.fkExamEventID" name="candidateAnswers[0].fkExamEventID" type="hidden" value="12084"> <label class="radio"> <input id="optionsAns2" name="candidateAnswers[0].optionID" class="2" type="radio" value="72456"> 
+         <div class="question-wrap">
+          <p>Tree Pose</p>
+         </div> </label> 
+       </div> 
+       <div class="controls mt-2"> 
+        <input id="candidateAnswers1.candidateExamItemID" name="candidateAnswers[1].candidateExamItemID" type="hidden" value="44806"> 
+        <input id="candidateAnswers1.fkcandidateID" name="candidateAnswers[1].fkcandidateID" type="hidden" value="4207615"> 
+        <input id="candidateAnswers1.fkItemID" name="candidateAnswers[1].fkItemID" type="hidden" value="1565045"> 
+        <input id="candidateAnswers1.candidateAnswerID" name="candidateAnswers[1].candidateAnswerID" type="hidden" value="0"> 
+        <input id="candidateAnswers1.fkCandidateExamID" name="candidateAnswers[1].fkCandidateExamID" type="hidden" value="3297747"> 
+        <input id="candidateAnswers1.fkExamEventID" name="candidateAnswers[1].fkExamEventID" type="hidden" value="12084"> <label class="radio"> <input id="optionsAns1" name="candidateAnswers[0].optionID" class="1" type="radio" value="72455"> 
+         <div class="question-wrap">
+          <p>Cobra Pose</p>
+         </div> </label> 
+       </div> 
+       <div class="controls mt-2"> 
+        <input id="candidateAnswers2.candidateExamItemID" name="candidateAnswers[2].candidateExamItemID" type="hidden" value="44806"> 
+        <input id="candidateAnswers2.fkcandidateID" name="candidateAnswers[2].fkcandidateID" type="hidden" value="4207615"> 
+        <input id="candidateAnswers2.fkItemID" name="candidateAnswers[2].fkItemID" type="hidden" value="1565045"> 
+        <input id="candidateAnswers2.candidateAnswerID" name="candidateAnswers[2].candidateAnswerID" type="hidden" value="0"> 
+        <input id="candidateAnswers2.fkCandidateExamID" name="candidateAnswers[2].fkCandidateExamID" type="hidden" value="3297747"> 
+        <input id="candidateAnswers2.fkExamEventID" name="candidateAnswers[2].fkExamEventID" type="hidden" value="12084"> <label class="radio"> <input id="optionsAns4" name="candidateAnswers[0].optionID" class="4" type="radio" value="72458"> 
+         <div class="question-wrap">
+          <p>Lotus Pose</p>
+         </div> </label> 
+       </div> 
+       <div class="controls mt-2"> 
+        <input id="candidateAnswers3.candidateExamItemID" name="candidateAnswers[3].candidateExamItemID" type="hidden" value="44806"> 
+        <input id="candidateAnswers3.fkcandidateID" name="candidateAnswers[3].fkcandidateID" type="hidden" value="4207615"> 
+        <input id="candidateAnswers3.fkItemID" name="candidateAnswers[3].fkItemID" type="hidden" value="1565045"> 
+        <input id="candidateAnswers3.candidateAnswerID" name="candidateAnswers[3].candidateAnswerID" type="hidden" value="0"> 
+        <input id="candidateAnswers3.fkCandidateExamID" name="candidateAnswers[3].fkCandidateExamID" type="hidden" value="3297747"> 
+        <input id="candidateAnswers3.fkExamEventID" name="candidateAnswers[3].fkExamEventID" type="hidden" value="12084"> <label class="radio"> <input id="optionsAns3" name="candidateAnswers[0].optionID" class="3" type="radio" value="72457"> 
+         <div class="question-wrap">
+          <p>Warrior Pose</p>
+         </div> </label> 
+       </div> 
+      </div> 
+     </div> 
+     <div class="action action-div-position-yn"> 
+      <div class="row"> 
+       <div class="col"> <button class="btn btn-lblue pull-left" name="Save" id="Save" type="submit">Save &amp; Next</button> 
+       </div> 
+       <div class="col d-flex justify-content-end mx-4"> 
+       </div> 
+      </div> 
+     </div>  
+    </div>
+   </form> 
+  </div>  
+ </body>
+</html>

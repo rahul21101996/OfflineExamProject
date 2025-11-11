@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en"> 
+ <head> 
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>Exam Page</title> 
+  <link href="css/bootstrap.min.css" rel="stylesheet"> 
+  <link rel="stylesheet" href="css/template.css" type="text/css"> 
+  <link rel="stylesheet" href="css/selectFix.css" type="text/css"> <!--[if IE 7]>
+<style>
+.exam-info .exam-ins .span5 {margin-left:0}
+.exam-info .exam-ins .span7 .btn {margin-top: 4px; padding-top: 0; height:5px}
+.quick-ques > .btn {border:1px solid #ccc}
+</style>
+<![endif]--> 
+  <script src="js/jquery-3.7.1.min.js"></script> 
+  <script src="js/bootstrap.bundle.js"></script> 
+  <script src="js/RestrictActions.js"></script> 
+  <script src="js/Legends.js"></script> 
+  <script src="js/QuestionRender.js"></script> 
+  <script src="js/darkModeTheme.js"></script> 
+  <script>
+darkModeCheck();
+</script> 
+  <style>
+body {
+  -webkit-user-select: none;  /* Chrome all / Safari all */
+  -moz-user-select: none;     /* Firefox all */
+  -ms-user-select: none;      /* IE 10+ */
+ 
+  /* No support for these yet, use at own risk */
+  -o-user-select: none;
+  user-select: none;
+}
+/* .modal-backdrop {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1040;
+  background-color: #000000;
+}
+
+.modal-backdrop, .modal-backdrop.fade.in {
+  opacity: 0.8;
+  filter: alpha(opacity=80);
+} */
+
+.p-l1 {
+margin-top:4px;
+}
+
+.dropdown-item1 {
+    display: block;                                                                                                                                                                                                                                                                   ;
+    padding:6px 0px 6px 0px !important;                                                                            
+    clear: both;
+    font-weight: 400;
+    color: #212529;
+    text-align: inherit;
+    white-space: nowrap;
+    background-color: transparent;
+    border: 0;
+}
+
+.action .dropdown-menu {
+	top: -115px !important;
+}
+.action-div-position-yn{
+	position:fixed;
+	width: 90%;
+}
+
+</style> 
+ </head> 
+ <body class="exampage exampage-hgt"> 
+  <div class="main container-fluid bg1" style=" background-image: none;"> 
+   <input type="hidden" id="dbanscnt" name="dbanscnt" value="0"> 
+   <form id="frmQues" action="ProcessQuestion" method="POST"> 
+    <div class="inner-questions-area"> 
+     <input type="hidden" id="hidExt" name="hidExt" value="-1"> 
+     <input type="hidden" id="mode" name="mode" value="off"> 
+     <input type="hidden" id="itemStatus" name="itemStatus" value="NotAnswered"> 
+     <input type="hidden" id="curitemID" name="curitemID" value="1564926"> 
+     <input type="hidden" id="selectedLang" name="selectedLang" value="ec0f0fd4-dbe6-446b-be59-a6edea276479"> 
+     <input type="hidden" id="itemBankGroupID" name="itemBankGroupID" value="1"> 
+     <input type="hidden" id="difficultyLevel" name="difficultyLevel" value="Medium"> 
+     <input id="candidateExamItemID" name="candidateExamItemID" type="hidden" value="44751"> 
+     <input id="itype" name="item.Itemtype" value="MCSC" type="hidden" value=""> 
+     <input id="fkItemID" name="fkItemID" type="hidden" value="1564926"> 
+     <input type="hidden" id="sectionID" name="sectionID" value="0"> 
+     <input type="hidden" id="isLastItem" value="false"> 
+     <div class="question"> 
+      <div class="row"> 
+       <div class="col"> 
+        <div class="fw-medium"> <strong id="quesnoText">Question No. </strong> &nbsp; 
+         <div id="divRIIcon" class="btn-group btn-ar " role="group"> <button id="btnGroupDrop1" type="button" class="p-1 pe-0 btn btn-mini btn-red dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" title="Report this Question"> 
+           <svg class="cde" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 512 512">
+            <path fill="#fff" d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z" />
+           </svg> <!-- 				  <i class="icon-white icon-exclamation-sign Dropdown p-l1"> </i>  --> <span id="spanSelectedClaimText"></span><input type="hidden" id="inpSelectedClaimKey" name="inpSelectedClaimKey"> </button> 
+          <div class="dropdown-menu " aria-labelledby="btnGroupDrop1"> <span class="style-1">Report this Question as : </span> <!-- Decide which options to be shown for reporting a question based on question type --> <a class="dropdown-item1 " href="#" onclick="window.parent.saveReportedItem('QUESTIONINCORRECT','INCORRECT QUESTION')"> <span class="pd-4">INCORRECT QUESTION </span></a> <a class="dropdown-item1 " href="#" onclick="window.parent.saveReportedItem('OPTIONSINCORRECT','INCORRECT OPTION')"> <span class="pd-4">INCORRECT OPTION </span></a> <a class="dropdown-item1 " href="#" onclick="window.parent.saveReportedItem('OUTOFSYLLABUS','OUT OF SYLLABUS')"> <span class="pd-4">OUT OF SYLLABUS </span></a> 
+          </div> 
+         </div> <span id="spanReportingQuestion" style="display: none;" class="report-text">Reporting this Question...</span> <span id="spanReportingQuestionError" style="display: none;" class="report-text-error">Some error occurred while reporting this Question.</span> <span id="spanReportedItemSuccess" style="display: none;" class="report-text">Reported this Question as :</span> <span id="spanReportedItemSuccessValue" style="display: none;" class="report-text-value"></span> 
+        </div> 
+       </div> 
+       <div class="col d-flex justify-content-end"> 
+        <div class="pull-right"> <a id="btn-decrease" class="btn btn-mini btn-info btn-default2" href="#">A<sup>-</sup></a> <a id="btn-orig" class="btn btn-mini btn-info btn-default2" href="#">A</a> <a id="btn-increase" class="btn btn-mini btn-info btn-default2" href="#">A<sup>+</sup></a> 
+        </div> 
+       </div> 
+      </div> <!-- 	          <div class="pull-left"> --> <!-- 	          </div> --> <!-- 	          <div class="pull-right"> --> <!-- 	          	<a id="btn-decrease" class="btn btn-mini btn-info btn-default2" href="#">A<sup>-</sup></a> --> <!-- 			    <a id="btn-orig" class="btn btn-mini btn-info btn-default2" href="#">A</a> --> <!-- 			    <a id="btn-increase" class="btn btn-mini btn-info btn-default2" href="#">A<sup>+</sup></a> --> <!-- 	          </div> --> 
+     </div> 
+     <div class="questiondiv scrollbar-outer"> 
+      <div id="ec0f0fd4-dbe6-446b-be59-a6edea276479" class="qdiv"> 
+       <div class="question-wrap">
+        <p class="question-wrap"></p>
+        <p>Which gas is essential for human respiration?</p>
+        <p></p>
+       </div> 
+       <div class="controls mt-2"> 
+        <input id="candidateAnswers0.candidateExamItemID" name="candidateAnswers[0].candidateExamItemID" type="hidden" value="44751"> 
+        <input id="candidateAnswers0.fkcandidateID" name="candidateAnswers[0].fkcandidateID" type="hidden" value="4207615"> 
+        <input id="candidateAnswers0.fkItemID" name="candidateAnswers[0].fkItemID" type="hidden" value="1564926"> 
+        <input id="candidateAnswers0.candidateAnswerID" name="candidateAnswers[0].candidateAnswerID" type="hidden" value="0"> 
+        <input id="candidateAnswers0.fkCandidateExamID" name="candidateAnswers[0].fkCandidateExamID" type="hidden" value="3297383"> 
+        <input id="candidateAnswers0.fkExamEventID" name="candidateAnswers[0].fkExamEventID" type="hidden" value="12084"> <label class="radio" style="display:flex; align-items:flex-start; gap:0.5rem"> <input id="optionsAns4" name="candidateAnswers[0].optionID" class="4" type="radio" value="72313"> 
+         <div style="white-space: pre-line;display: inline-block;" class="question-wrap">
+          <p>Hydrogen</p>
+         </div> </label> 
+       </div> 
+       <div class="controls mt-2"> 
+        <input id="candidateAnswers1.candidateExamItemID" name="candidateAnswers[1].candidateExamItemID" type="hidden" value="44751"> 
+        <input id="candidateAnswers1.fkcandidateID" name="candidateAnswers[1].fkcandidateID" type="hidden" value="4207615"> 
+        <input id="candidateAnswers1.fkItemID" name="candidateAnswers[1].fkItemID" type="hidden" value="1564926"> 
+        <input id="candidateAnswers1.candidateAnswerID" name="candidateAnswers[1].candidateAnswerID" type="hidden" value="0"> 
+        <input id="candidateAnswers1.fkCandidateExamID" name="candidateAnswers[1].fkCandidateExamID" type="hidden" value="3297383"> 
+        <input id="candidateAnswers1.fkExamEventID" name="candidateAnswers[1].fkExamEventID" type="hidden" value="12084"> <label class="radio" style="display:flex; align-items:flex-start; gap:0.5rem"> <input id="optionsAns2" name="candidateAnswers[0].optionID" class="2" type="radio" value="72311"> 
+         <div style="white-space: pre-line;display: inline-block;" class="question-wrap">
+          <p>Oxygen</p>
+         </div> </label> 
+       </div> 
+       <div class="controls mt-2"> 
+        <input id="candidateAnswers2.candidateExamItemID" name="candidateAnswers[2].candidateExamItemID" type="hidden" value="44751"> 
+        <input id="candidateAnswers2.fkcandidateID" name="candidateAnswers[2].fkcandidateID" type="hidden" value="4207615"> 
+        <input id="candidateAnswers2.fkItemID" name="candidateAnswers[2].fkItemID" type="hidden" value="1564926"> 
+        <input id="candidateAnswers2.candidateAnswerID" name="candidateAnswers[2].candidateAnswerID" type="hidden" value="0"> 
+        <input id="candidateAnswers2.fkCandidateExamID" name="candidateAnswers[2].fkCandidateExamID" type="hidden" value="3297383"> 
+        <input id="candidateAnswers2.fkExamEventID" name="candidateAnswers[2].fkExamEventID" type="hidden" value="12084"> <label class="radio" style="display:flex; align-items:flex-start; gap:0.5rem"> <input id="optionsAns3" name="candidateAnswers[0].optionID" class="3" type="radio" value="72312"> 
+         <div style="white-space: pre-line;display: inline-block;" class="question-wrap">
+          <p>Carbon Dioxide</p>
+         </div> </label> 
+       </div> 
+       <div class="controls mt-2"> 
+        <input id="candidateAnswers3.candidateExamItemID" name="candidateAnswers[3].candidateExamItemID" type="hidden" value="44751"> 
+        <input id="candidateAnswers3.fkcandidateID" name="candidateAnswers[3].fkcandidateID" type="hidden" value="4207615"> 
+        <input id="candidateAnswers3.fkItemID" name="candidateAnswers[3].fkItemID" type="hidden" value="1564926"> 
+        <input id="candidateAnswers3.candidateAnswerID" name="candidateAnswers[3].candidateAnswerID" type="hidden" value="0"> 
+        <input id="candidateAnswers3.fkCandidateExamID" name="candidateAnswers[3].fkCandidateExamID" type="hidden" value="3297383"> 
+        <input id="candidateAnswers3.fkExamEventID" name="candidateAnswers[3].fkExamEventID" type="hidden" value="12084"> <label class="radio" style="display:flex; align-items:flex-start; gap:0.5rem"> <input id="optionsAns1" name="candidateAnswers[0].optionID" class="1" type="radio" value="72310"> 
+         <div style="white-space: pre-line;display: inline-block;" class="question-wrap">
+          <p>Nitrogen</p>
+         </div> </label> 
+       </div> 
+      </div> 
+     </div> 
+     <div class="action action-div-position-yn"> 
+      <div class="row"> 
+       <div class="col"> <button class="btn btn-lblue pull-left" name="Save" id="Save" type="submit">Save &amp; Next</button> <button id="markr" class="markr-sp" type="button"> <span class="btn markreview-btn "> <input id="cbReview" name="isMarkedForReview" type="checkbox" value="true"><input type="hidden" name="_isMarkedForReview" value="on"> <label for="cbReview">Mark for Review</label> </span> </button> 
+       </div> 
+       <div class="col d-flex justify-content-end mx-4"> <button class="btn btn-lblue pull-right" name="Reset" id="Reset" type="submit">Reset</button> <button class="ms-2 btn btn-lblue pull-right" name="Skip" id="Skip" type="button" onclick="window.parent.skipThis()">Skip</button> 
+       </div> 
+      </div> <!-- 	     		<div id="markr"> --> <!-- 	     			<span class="btn markreview-btn "> --> <!-- 	       			</span> --> <!-- 	       		</div> --> 
+     </div> 
+    </div> 
+   </form> 
+  </div>  
+ </body>
+</html>

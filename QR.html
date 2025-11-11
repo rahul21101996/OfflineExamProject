@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>QR Code Display</title>
+  <script src="qrcode.min.js"></script>
+  <script src="pako.min.js"></script>
+  <script src="item/user.js"></script>
+  <style>
+    body { font-family: Arial; padding: 0px; }
+    #qr-code { margin-top: 10px; }
+  </style>
+</head>
+<body>
+ <div style="display: flex; flex-direction: column; align-items: center;">
+  <h2 style="margin-bottom:5px;" >Download QR Code</h2>
+
+  <div id="qr-code" style="margin-top:5px;"></div>
+  <div id="qrImageLink"></div>
+ </div>
+  <script>
+
+    function getQueryParams() {
+  const params = new URLSearchParams(window.location.search);
+  return {
+    ceid: params.get("ceid"),
+    pid: params.get("paperID"),
+    eid: params.get("examEventID"),
+    attemptNo: params.get("attemptNo")
+  };
+}
+
+window.onload = function() {
+  const query = getQueryParams();
+  console.log("QR Page Params:", query);
+
+  // Now use query.ceid, query.pid, etc. in your logic
+  fetchDataIfEts1(query.ceid, query.pid);
+};
+
+
+
+    // window.onload = function() {
+    //   fetchDataIfEts1();
+    // };
+  </script>
+</body>
+</html>

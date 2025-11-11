@@ -1,0 +1,420 @@
+<html> 
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+  <link rel="icon" href="/OES-CLIENTWeb/resources/images/favicon.ico"> <!-- CSS --> 
+  <link href="css/bootstrap.min.css" rel="stylesheet"> 
+  <link rel="stylesheet" href="css/template.css" type="text/css"> 
+  <link rel="stylesheet" href="css/selectFix.css" type="text/css"> 
+  <link rel="stylesheet" href="css/calclayout.css" type="text/css"> 
+  <link rel="stylesheet" href="css/custom.css" type="text/css"> 
+  <link rel="stylesheet" href="css/materialdesignicons.min.css" type="text/css"> <!-- Scripts --> 
+  <script src="js/jquery-3.7.1.min.js"></script> 
+  <script src="js/bootstrap.min.js"></script> 
+  <script src="js/WIRISplugins.js"></script> 
+  <script src="item/user.js"></script> 
+  <script src="js/EvidenceTimer.js"></script> 
+  <script src="js/selectFix.js"></script> 
+  <script src="js/darkModeTheme.js"></script> <!-- css --> 
+  <link rel="stylesheet" href="css/video-js.min.css" type="text/css"> 
+  <link rel="stylesheet" href="css/template_darkmode.css" type="text/css"> <!-- script --> 
+  <script src="js/video.min.js"></script> 
+  <script src="js/oesplayer.js"></script> 
+  <script src="js/inspage.js"></script> 
+  <script type="text/javascript">
+			var isRIFORMItem = $('#isRIFORMItem').val() == 'true' ? true : false; 
+		</script> 
+  <style>
+   .oes_MMplayer_1-dimensions {
+    width: 100%;
+    height: 80px;
+}
+
+.video-js .vjs-big-play-button {
+    font-size: 1.5em;
+    line-height: 1.5em;
+    height: 1.5em;
+    width: 2.5em;
+    top: 60px;
+    left: 30px;
+}
+
+.video-js .custom-title-component{
+	width: 100%;
+    background-color: #ddd;
+	cursor: default;
+    text-align: left;
+	font-weight: bold;
+	border-top: none;
+	color: #666;
+	font-family: Verdana, Arial, sans-serif;
+	line-height: 1.6;
+}	
+
+ .video-js {
+    border: 1px solid #009be3;
+    background-color: #eee;
+}
+.custom-title-component .title-text {
+    font-weight: bold;
+    margin: 0;
+    padding: 2px;
+    
+}
+.jp-audio, .jp-audio-stream, .jp-video {
+    font-size: 16px;
+    font-family: Verdana, Arial, sans-serif;
+    line-height: 1.6;
+    color: #666;
+    border: 1px solid #009be3;
+    background-color: #eee;
+}
+
+.always-visible-controls .vjs-control-bar {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transition: none !important;
+}
+
+.always-visible-controls .vjs-control-bar:hover {
+    opacity: 1 !important;
+}
+
+  </style> 
+  <title>OES | Forms</title> 
+ </head> 
+ <body class="page-exam-instructions"> 
+  <div class="main-holder bg-main-img"> 
+   <div id="header-top-inner"> 
+    <input type="hidden" id="serverDateTime" value=""> 
+    <div class="col-auto "> 
+     <img class="oes-logo" src="images/261_inner-mkcloeslogo.png" alt=""> 
+    </div> 
+    <div class="col "> 
+     <div class="page-title text-center">
+      AK_Testing_0107004
+     </div> 
+    </div> 
+    <div class="col-auto mspace-tr1"> 
+     <div class="toggle-switch pull-right mr-2 "> <label id="darkmodebtn"> <input type="checkbox" id="darkModeSlider"> <span class="slider"></span> </label> 
+     </div> 
+    </div> 
+    <div class="col-auto mspace-tr4"> 
+     <img class="mkcl-logo" src="images/261_companylogo.png" alt=" ">
+    </div> 
+   </div> 
+   <input type="hidden" id="eventId" value="12084"> 
+   <input type="hidden" id="paperType" value="ChapterWise"> 
+   <input type="hidden" id="clientId" value="261"> 
+   <input type="hidden" id="paperId" value="1721"> 
+   <input type="hidden" id="candidateCode" value="ckeditor14"> 
+   <input type="hidden" id="candidateId" value="4207615"> 
+   <input type="hidden" id="vc" value="oesv11"> 
+   <input type="hidden" id="vi" value="3"> 
+   <input type="hidden" id="ins_confirmlan" value="Please confirm that you have read and agreed to the exam rules and instructions."> 
+   <input type="hidden" id="ins_chooselang" value="Please choose your default language."> 
+   <input type="hidden" id="isRIFORMItem" value="false"> 
+   <input type="hidden" id="evurl" value="https://v11stg.examlive.org/FileUploaderWeb/"> 
+   <input type="hidden" id="isVoiceRecordingEnabled" name="isVoiceRecordingEnabled" value="false"> 
+   <input type="hidden" id="ins_confirmMicrophone" value="Please make sure that you have allowed Microphone permission  "> 
+   <div class="main-exam-instructions pt-2 bg-main-img"> 
+    <div class="container-fluid"> 
+     <div class="section-header fs-4 fw-bold"> 
+      <div class="section-title">
+       Instructions
+      </div> 
+     </div> 
+     <div class="row"> 
+      <div class="col-md-8 one"> 
+       <div id="firstPage" style="display: none;"> 
+        <div class="questions-area"> 
+         <div class="question m-1"> 
+          <div class="ms-1 fw-bolder">
+           Please read the following instructions carefully.
+          </div> 
+         </div> 
+         <div class="qanswer mt-4"> 
+          <div class="pt-2">
+           <ul> 
+            <li data-start="161" data-end="324"> <p data-start="164" data-end="187"><strong data-start="164" data-end="185">Login Credentials</strong></p> 
+             <ul data-start="191" data-end="324"> 
+              <li data-start="191" data-end="272"> <p data-start="193" data-end="272">Use your registered email/username and password to log in to the exam portal.</p> </li> 
+              <li data-start="276" data-end="324"> <p data-start="278" data-end="324">Ensure your credentials are kept confidential.</p> </li> 
+             </ul> </li> 
+            <li data-start="326" data-end="602"> <p data-start="329" data-end="354"><strong data-start="329" data-end="352">System Requirements</strong></p> 
+             <ul data-start="358" data-end="602"> 
+              <li data-start="358" data-end="419"> <p data-start="360" data-end="419">A stable internet connection (minimum 2 Mbps recommended)</p> </li> 
+              <li data-start="423" data-end="481"> <p data-start="425" data-end="481">Desktop or laptop with a working webcam and microphone</p> </li> 
+              <li data-start="485" data-end="539"> <p data-start="487" data-end="539">Latest version of Chrome, Firefox, or Edge browser</p> </li> 
+              <li data-start="543" data-end="602"> <p data-start="545" data-end="602">Disable pop-up blockers and notifications before starting</p> </li> 
+             </ul> </li> 
+            <li data-start="604" data-end="823"> <p data-start="607" data-end="629"><strong data-start="607" data-end="627">Exam Environment</strong></p> 
+             <ul data-start="633" data-end="823"> 
+              <li data-start="633" data-end="689"> <p data-start="635" data-end="689">Choose a quiet, well-lit room free from disturbances</p> </li> 
+              <li data-start="693" data-end="742"> <p data-start="695" data-end="742">No one else should be present during the exam</p> </li> 
+              <li data-start="746" data-end="823"> <p data-start="748" data-end="823">Keep your face clearly visible throughout (if webcam proctoring is enabled)</p> </li> 
+             </ul> </li> 
+            <li data-start="825" data-end="1090"> <p data-start="828" data-end="850"><strong data-start="828" data-end="848">Prohibited Items</strong></p> 
+             <ul data-start="854" data-end="1090"> 
+              <li data-start="854" data-end="950"> <p data-start="856" data-end="950">Use of mobile phones, headphones, calculators, or any external device is strictly prohibited</p> </li> 
+              <li data-start="954" data-end="1022"> <p data-start="956" data-end="1022">Do not open other tabs, windows, or applications during the exam</p> </li> 
+              <li data-start="1026" data-end="1090"> <p data-start="1028" data-end="1090">Any suspicious activity may lead to immediate disqualification</p> </li> 
+             </ul> </li> 
+            <li data-start="1092" data-end="1373"> <p data-start="1095" data-end="1115"><strong data-start="1095" data-end="1113">Exam Interface</strong></p> 
+             <ul data-start="1119" data-end="1373"> 
+              <li data-start="1119" data-end="1171"> <p data-start="1121" data-end="1171">Read all instructions carefully before beginning</p> </li> 
+              <li data-start="1175" data-end="1240"> <p data-start="1177" data-end="1240">Timer will start once you begin the test and cannot be paused</p> </li> 
+              <li data-start="1244" data-end="1293"> <p data-start="1246" data-end="1293">You can navigate between questions if allowed</p> </li> 
+              <li data-start="1297" data-end="1373"> <p data-start="1299" data-end="1373">Click "Submit" once you have completed the test or when the timer runs out</p> </li> 
+             </ul> </li> 
+            <li data-start="1375" data-end="1606"> <p data-start="1378" data-end="1402"><strong data-start="1378" data-end="1400">Auto-Submit Policy</strong></p> 
+             <ul data-start="1406" data-end="1606"> 
+              <li data-start="1406" data-end="1455"> <p data-start="1408" data-end="1455">The test will auto-submit when the timer ends</p> </li> 
+              <li data-start="1459" data-end="1538"> <p data-start="1461" data-end="1538">In case of network disconnection, the system will attempt auto-reconnection</p> </li> 
+              <li data-start="1542" data-end="1606"> <p data-start="1544" data-end="1606">Do not refresh the browser or close the window during the test</p> </li> 
+             </ul> </li> 
+            <li data-start="1608" data-end="1805"> <p data-start="1611" data-end="1645"><strong data-start="1611" data-end="1643">Violation &amp; Disqualification</strong></p> 
+             <ul data-start="1649" data-end="1805"> 
+              <li data-start="1649" data-end="1735"> <p data-start="1651" data-end="1735">Plagiarism, impersonation, or use of unfair means will lead to immediate rejection</p> </li> 
+              <li data-start="1739" data-end="1805"> <p data-start="1741" data-end="1805">The session may be recorded and reviewed for any policy breaches</p> </li> 
+             </ul> </li> 
+           </ul>
+          </div> 
+         </div> 
+        </div> 
+        <div class="box-instructions-action"> <a id="instNext" class="btn btn-main btn-sm btn-prev" href=""> Next &gt;&gt;</a> 
+        </div> 
+       </div> 
+       <div id="secondPage" style="display: none;"> 
+        <div class="questions-area"> 
+         <div class="question m-1 fw-bolder">
+           Other Important Instructions 
+         </div> 
+         <div class="qanswer mt-4"> 
+          <ul> 
+           <li data-start="212" data-end="384"> <p data-start="215" data-end="240"><strong data-start="215" data-end="240">Identity Verification</strong></p> 
+            <ul data-start="244" data-end="384"> 
+             <li data-start="244" data-end="314"> <p data-start="246" data-end="314">You may be asked to display a valid photo ID before the test begins.</p> </li> 
+             <li data-start="318" data-end="384"> <p data-start="320" data-end="384">Make sure your name on the ID matches your registration details.</p> </li> 
+            </ul> </li> 
+           <li data-start="386" data-end="670"> <p data-start="389" data-end="432"><strong data-start="389" data-end="432">Camera &amp; Screen Monitoring (If Enabled)</strong></p> 
+            <ul data-start="436" data-end="670"> 
+             <li data-start="436" data-end="510"> <p data-start="438" data-end="510">Your webcam and screen may be monitored or recorded throughout the test.</p> </li> 
+             <li data-start="514" data-end="578"> <p data-start="516" data-end="578">Avoid looking away from the screen or leaving the exam window.</p> </li> 
+             <li data-start="582" data-end="670"> <p data-start="584" data-end="670">Any attempt to switch tabs, use secondary screens, or take screenshots may be flagged.</p> </li> 
+            </ul> </li> 
+           <li data-start="672" data-end="844"> <p data-start="675" data-end="685"><strong data-start="675" data-end="685">Breaks</strong></p> 
+            <ul data-start="689" data-end="844"> 
+             <li data-start="689" data-end="764"> <p data-start="691" data-end="764">No breaks are allowed during the examination unless explicitly permitted.</p> </li> 
+             <li data-start="768" data-end="844"> <p data-start="770" data-end="844">Leaving the seat during the exam may result in termination of the session.</p> </li> 
+            </ul> </li> 
+           <li data-start="846" data-end="1053"> <p data-start="849" data-end="870"><strong data-start="849" data-end="870">Answer Submission</strong></p> 
+            <ul data-start="874" data-end="1053"> 
+             <li data-start="874" data-end="918"> <p data-start="876" data-end="918">Once submitted, answers cannot be changed.</p> </li> 
+             <li data-start="922" data-end="974"> <p data-start="924" data-end="974">Double-check your answers before final submission.</p> </li> 
+             <li data-start="978" data-end="1053"> <p data-start="980" data-end="1053">Partial submissions may still be evaluated if the exam ends unexpectedly.</p> </li> 
+            </ul> </li> 
+           <li data-start="1055" data-end="1262"> <p data-start="1058" data-end="1083"><strong data-start="1058" data-end="1083">Timing and Time Zones</strong></p> 
+            <ul data-start="1087" data-end="1262"> 
+             <li data-start="1087" data-end="1189"> <p data-start="1089" data-end="1189">All timings are in [IST / UTC / your specific timezone]. Please ensure you join at the correct time.</p> </li> 
+             <li data-start="1193" data-end="1262"> <p data-start="1195" data-end="1262">Late login may result in reduced exam duration or denial of access.</p> </li> 
+            </ul> </li> 
+          </ul> 
+         </div> 
+        </div> 
+        <form id="readyToBeginForm" class="form-horizontal" action="TakeTest_1721.html" method="POST"> 
+         <input type="hidden" value="" name="dcid" id="dcid"> 
+         <input type="hidden" value="" name="b" id="b"> 
+         <input type="hidden" value="3296895" name="ceid" id="ceid"> 
+         <input type="hidden" value="1759257000000" name="se" id="se"> 
+         <input type="hidden" value="" name="isDarkModeOn" id="isDarkModeOn"> 
+         <div class="box-instructions"> 
+          <div class="bi-language"> 
+           <div class="bi-language-text me-1">
+             Choose default Language 
+           </div> <select class="form-select" name="language" id="language" aria-label="Default select example"> <option value="ec0f0fd4-dbe6-446b-be59-a6edea276479" selected>English</option> </select> 
+           <div class="bi-language-info">
+             Please note all questions will appear in your default language. This language can be changed for a particular question later on. 
+           </div> 
+          </div> 
+         </div> 
+         <div class="redText declm text-start"> 
+          <input type="checkbox" id="disclaimer"> 
+          <p data-start="95" data-end="112"><strong data-start="95" data-end="112">&nbsp;Disclaimer</strong></p> 
+          <p data-start="114" data-end="380">This result is system-generated based on the responses submitted by the candidate during the online examination. While all efforts have been made to ensure accuracy, the organization is not responsible for any technical discrepancies or errors in the result display.</p> 
+          <p data-start="382" data-end="637">The result declared here is subject to further verification and validation by the examination authorities. Any malpractice, unfair means, or violation of examination rules may lead to cancellation of the result without prior notice.</p> 
+          <p data-start="639" data-end="759">By viewing this result, the candidate agrees to the examination terms and conditions as laid out by the conducting body.</p> 
+         </div> 
+         <div class="box-instructions-action"> <button id="proceed" type="submit" class="btn btn-main btn-sm" value="Submit">I am ready to begin</button> <a href="../candidateModule/homepage?changeLocale" id="cancelTest" class="btn btn-main btn-sm">Cancel</a> <button class="btn btn-main btn-sm btn-prev" id="instPrev"> &lt;&lt; Previous </button> 
+         </div> 
+        </form> 
+       </div> 
+      </div> 
+      <div class="col-md-4 two" id="profileinfopage"> 
+       <div class="box-candidate"> 
+        <div class="bc-media"> 
+         <img src="images/defaultCandidate.jpg" alt="" width="512" height="512"> 
+        </div> 
+        <div class="bc-text"> 
+         <div class="bc-item d-flex align-items-center"> 
+          <div class="bc-label">
+           Candidate Name:
+          </div> 
+          <div class="bc-value ms-1">
+           ckeditor14&nbsp;MH&nbsp;MKCL
+          </div> 
+         </div> 
+         <div class="bc-item d-flex align-items-center"> 
+          <div class="bc-label">
+           Candidate Code:
+          </div> 
+          <div class="bc-value ms-1">
+           ckeditor14
+          </div> 
+         </div> 
+         <div class="bc-item d-flex align-items-center"> 
+          <div class="bc-label">
+           Username:
+          </div> 
+          <div class="bc-value ms-1">
+           ckeditor14
+          </div> 
+         </div> 
+        </div> 
+       </div> 
+      </div> 
+     </div> 
+    </div> 
+   </div> 
+   <div id="modal-MMplayer_1" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="myModalLabel" aria-hidden="true"> 
+    <div class="modal-dialog modal-dialog-centered"> 
+     <div class="modal-content"> 
+      <div class="modal-body"> 
+       <h4> Play Audio</h4> 
+       <div id="MMplayer_1" data-mediamode="exam" data-mediatype="audio" data-mediaurl="media/sampleaudio.mp3" data-mediaext="mp3" data-medialoadonready="false" data-mediatitle="Please listen to the sample audio. If you cannot hear the sound clearly, check your sound system connectivity, volume level and your internet connection."></div> 
+      </div> 
+      <div class="modal-footer text-center"> <button id="AudioOk" class="btn btn-success btn-sm btn-lg text-center" data-bs-dismiss="modal" aria-hidden="true" disabled>I could hear</button> <button id="AudioNotOk" class="btn btn-danger btn-sm btn-lg text-center" data-bs-dismiss="modal" aria-hidden="true" disabled>I could not hear</button> 
+      </div> 
+     </div> 
+    </div> 
+   </div> 
+   <div id="intrAlertModal" class="modal fade"> 
+    <div class="modal-dialog modal-dialog-centered"> 
+     <div class="modal-content"> 
+      <div class="modal-body"> <span id="alertSpan"></span> 
+      </div> 
+      <div class="modal-footer"> <button class="btn btn-outline btn-main" data-bs-dismiss="modal" aria-hidden="true">OK</button> 
+      </div> 
+     </div> 
+    </div> 
+   </div> 
+   <div id="modal-examclientallowed" class="modal fade" tabindex="-1" aria-labelledby="modalExamClientAllowedLabel" aria-hidden="true" data-bs-keyboard="true" data-bs-backdrop="static"> 
+    <div class="modal-dialog modal-dialog-centered"> 
+     <div class="modal-content"> 
+      <div class="modal-body"> 
+       <h4> You can give this test only in ERA Client Software.&lt;br&gt;&lt;br&gt; To open the ERA Client, please logout now and click on the ERA Client icon on the desktop. Login again and start the test. </h4> 
+      </div> 
+      <div class="modal-footer justify-content-center"> <button type="button" class="btn btn-main btn-sm" data-bs-dismiss="modal"> Ok </button> 
+      </div> 
+     </div> 
+    </div> 
+   </div> 
+   <div id="microphoneAlertModal" class="modal fade" tabindex="-1" aria-labelledby="microphoneAlertModalLabel" aria-hidden="true"> 
+    <div class="modal-dialog modal-dialog-centered"> 
+     <div class="modal-content"> 
+      <div class="modal-body"> <span id="alertSpanMicrophone"></span> 
+      </div> 
+      <div class="modal-footer"> <button type="button" class="btn btn-main btn-sm" data-bs-dismiss="modal"> OK </button> 
+      </div> 
+     </div> 
+    </div> 
+   </div> 
+   <footer id="footer"> 
+    <div class="row g-0"> 
+     <div class="col-lg">
+       Copyright ©2024 Maharashtra Knowledge Corporation Limited. All Rights Reserved. 
+     </div> 
+     <div class="col-lg-auto"> <a href="#"><button type="button" class="btn btn-up"> 
+        <svg viewbox="0 0 512 512">
+         <path d="M244.7 116.7c6.2-6.2 16.4-6.2 22.6 0l192 192c6.2 6.2 6.2 16.4 0 22.6s-16.4 6.2-22.6 0L256 150.6 75.3 331.3c-6.2 6.2-16.4 6.2-22.6 0s-6.2-16.4 0-22.6l192-192z" />
+        </svg> </button> </a> 
+     </div> 
+    </div> 
+   </footer> 
+  </div> 
+  <script type="text/javascript">
+	let db; // â Declare globally
+
+	$(document).ready(function () {
+		const request = indexedDB.open("ExamDB", 1);
+
+		request.onupgradeneeded = function (event) {
+			db = event.target.result;
+			db.createObjectStore("candidates", { keyPath: "ceid" });
+		};
+
+		request.onsuccess = function (event) {
+			db = event.target.result;
+			console.log("â IndexedDB ready");
+
+			// Optional: Auto-store candidate on load
+			storeCandidate();
+		};
+
+		request.onerror = function (event) {
+			console.error("â Failed to open DB:", event);
+		};
+	});
+
+	function storeCandidate() {
+		if (!db) {
+			console.warn("â³ DB not ready yet");
+			return;
+		}
+
+		const candidate = {
+			dcid: document.getElementById("dcid").value,
+			b: document.getElementById("b").value,
+			ceid: document.getElementById("ceid").value,
+			se: document.getElementById("se").value,
+			isDarkModeOn: document.getElementById("isDarkModeOn").value
+		};
+
+		const tx = db.transaction("candidates", "readwrite");
+		const store = tx.objectStore("candidates");
+
+		store.put(candidate);
+
+		tx.oncomplete = () => console.log("â Candidate saved:", candidate);
+		tx.onerror = (e) => console.error("â Error saving candidate:", e);
+	}
+
+	function fetchCandidate() {
+		if (!db) {
+			console.warn("â³ DB not ready yet");
+			return;
+		}
+
+		const ceid = document.getElementById("ceid").value;
+		const tx = db.transaction("candidates", "readonly");
+		const store = tx.objectStore("candidates");
+
+		const request = store.get(ceid);
+
+		request.onsuccess = function () {
+			const result = request.result;
+			if (result) {
+				console.log("Candidate Data:", result);
+				// Optional: put values back in form
+			} else {
+				console.warn("No candidate found for ceid =", ceid);
+			}
+		};
+
+		request.onerror = function (e) {
+			console.error("Error fetching candidate:", e);
+		};
+	}
+</script>  
+ </body>
+</html>

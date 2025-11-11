@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en"> 
+ <head> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- <link rel="icon" href="../resources/images/favicon.ico"> --> 
+  <link rel="icon" href="/OES-CLIENTWeb/resources/images/favicon.ico"> 
+  <link rel="stylesheet" href="css/selectFix.css" type="text/css"> 
+  <link rel="stylesheet" href="css/bootstrap.min.css"> 
+  <link rel="stylesheet" href="css/template.css" type="text/css"> 
+  <link rel="stylesheet" href="css/custom.css" type="text/css"> <!--[if lte IE 9]>
+<style>
+.side-menu li a:hover, .side-menu li a:hover a:focus {background-color: #000}
+</style>
+<![endif]--> <!--[if IE 7]>
+<style>
+.profile {max-width:180px}
+.profile .display-info .btn-orange {margin-top: -10px; padding-top: 0; padding-bottom: 5px;}
+legend {margin-left: -7px}
+.quick-nav .btn-grey {border:1px solid #ccc}
+</style>
+<![endif]--> 
+  <script src="js/jquery-3.7.1.min.js"></script> 
+  <script src="js/WIRISplugins.js"></script> 
+  <script src="js/bootstrap.bundle.js"></script> 
+  <script src="js/app.js"></script> 
+  <script>
+	$(document).ajaxStart(function() {
+	  	$('#ajaxLoading').show();
+	});
+	
+	$(document).ajaxSuccess(function() {
+		$('#ajaxLoading').hide();
+	});
+	
+	$(document).ajaxError(function(e) {
+		$('#ajaxLoading').hide();
+	  	alert('Error in fetching data.');
+	  	console.log(e);
+	});
+	
+	$(document).ready(function() {
+		/* 	$('.field-options a.btn').tooltip(); */		
+		$.ajaxSetup({
+			cache : false
+		});
+
+
+		$('#to-top').on('click', function() {
+		    $('html, body').animate({
+		        scrollTop: 0
+		    }, 600);
+		    return false;
+		});	
+		/* if (navigator.userAgent.search('MOSB') >= 0) {
+			$('select').each(function() {
+				$(this).fixCEFSelect();
+			});
+		} */
+	});
+</script> <!-- Main Page head and title --> 
+  <title>DashBoard</title> 
+  <script src="item/user.js"></script> 
+  <script src="item/history.js"></script> 
+ </head> 
+ <body> 
+  <div id="ajaxLoading" class="ajaxLoading"> 
+   <img class="centered-img" src="images/ajaxload.svg"> 
+  </div> 
+  <div class="main-holder bg-main-img"> 
+   <aside id="left-sidebar"> <button class="btn btn-sidebar-close"> 
+     <svg viewbox="0 0 448 512">
+      <path d="M420.7 36.7c6.2-6.2 16.4-6.2 22.6 0s6.2 16.4 0 22.6L246.6 256 443.3 452.7c6.2 6.2 6.2 16.4 0 22.6s-16.4 6.2-22.6 0L224 278.6 27.3 475.3c-6.2 6.2-16.4 6.2-22.6 0s-6.2-16.4 0-22.6L201.4 256 4.7 59.3c-6.2-6.2-6.2-16.4 0-22.6s16.4-6.2 22.6 0L224 233.4 420.7 36.7z" />
+     </svg> </button> 
+    <div class="navbar-brand"> 
+     <img src="images/261_inner-mkcloeslogo.png" alt="OES"> 
+    </div>  <!-- <a class="brand" href="#">Main Menu</a> --> 
+    <div class="menu-main-holder"> 
+     <ul class="menu-main" id="menu-main"> <!-- Menus for Admin Login Section --> <!-- Menus for Solo Login --> 
+      <li class="mm-item"><a class="mm-link" href="../candidateModule/homepage">
+        <svg class="mm-icon" viewbox="0 0 512 512">
+         <path d="M261.5 35.1c-3.6-1.3-7.5-1.3-11 0L44.1 110.7 256 194l211.9-83.2L261.5 35.1zM32 385.7c0 6.7 4.2 12.7 10.5 15L240 473.1V222L32 140.3V385.7zm240 87.4l197.5-72.4c6.3-2.3 10.5-8.3 10.5-15V140.3L272 222v251zM239.5 5c10.7-3.9 22.4-3.9 33 0l208 76.3c18.9 6.9 31.5 24.9 31.5 45.1V385.7c0 20.1-12.6 38.1-31.5 45.1L272.5 507c-10.7 3.9-22.4 3.9-33 0l-208-76.3C12.6 423.8 0 405.8 0 385.7V126.4c0-20.1 12.6-38.1 31.5-45.1L239.5 5z" />
+        </svg> Dashboard</a></li> 
+      <li class="admin-examActivityLogSearch mm-item"><a class="mm-link" href="../offlineHtmlGen/downloadWeb">
+        <svg class="mm-icon" viewbox="0 0 512 512">
+         <path d="M243.5 37.3c8-3.4 17-3.4 25 0l176.7 75c11.3 4.8 18.9 15.5 18.8 27.6c-.5 94-39.4 259.8-195.5 334.5c-7.9 3.8-17.2 3.8-25.1 0C87.3 399.6 48.5 233.8 48 139.8c-.1-12.1 7.5-22.8 18.8-27.6l176.7-75zM281 7.8c-16-6.8-34-6.8-50 0L54.3 82.8c-22 9.3-38.4 31-38.3 57.2c.5 99.2 41.3 280.7 213.6 363.2c16.7 8 36.1 8 52.8 0C454.7 420.7 495.5 239.2 496 140c.1-26.2-16.3-47.9-38.3-57.2L281 7.8zm82.3 195.5c6.2-6.2 6.2-16.4 0-22.6s-16.4-6.2-22.6 0L224 297.4l-52.7-52.7c-6.2-6.2-16.4-6.2-22.6 0s-6.2 16.4 0 22.6l64 64c6.2 6.2 16.4 6.2 22.6 0l128-128z" />
+        </svg> <span class="mm-text">HTML Generate</span></a></li> <!-- Menus for Group Login --> <!-- Menu for change and reset supervisor password --> <!-- Added one more role i.e. Call Center(4) for that added condition Yograj 24-Jun-2016 --> <!-- notification icon --> 
+     </ul> 
+     <input type="hidden" id="moduleName" value=""> 
+    </div> 
+   </aside> 
+   <div class="main-content"> 
+    <header id="header"> <button class="btn btn-sidebar-open"> 
+      <svg viewbox="0 0 448 512">
+       <path d="M0 80c0-8.8 7.2-16 16-16H432c8.8 0 16 7.2 16 16s-7.2 16-16 16H16C7.2 96 0 88.8 0 80zM0 240c0-8.8 7.2-16 16-16H432c8.8 0 16 7.2 16 16s-7.2 16-16 16H16c-8.8 0-16-7.2-16-16zM448 400c0 8.8-7.2 16-16 16H16c-8.8 0-16-7.2-16-16s7.2-16 16-16H432c8.8 0 16 7.2 16 16z" />
+      </svg> </button> 
+     <div class="box-actions"> 
+     </div> 
+     <div class="box-user"> 
+      <div class="bu-text"> 
+       <div class="bu-title">
+         ckeditor14 MKCL 
+       </div> 
+       <div class="bu-action"> <!-- Following condition comments as per requirement:: Ticket ID: 144489 : 19-Jan-2018 --> <a href="../login/logout" class="btn btn-danger">Logout</a> 
+       </div> 
+      </div> 
+      <div class="bu-media"> 
+       <div class="dp"> 
+        <img class="w-149 h-47" src="images/defaultCandidate.jpg"> 
+       </div> 
+      </div> 
+     </div> 
+    </header> 
+    <div class="content-holder"> 
+    </div> 
+    <div class="main-content1"> <!-- <script type="text/javascript">
+	$(document).ready(function(){
+ 		$('.close').click(function(){
+			$('#system-message').css('display','none');
+		});
+	});
+</script>	 --> <!-- Main Page Body --> 
+     <div class="page-header"> 
+      <h1><img src="images/dashboard.png" alt=""> Dashboard</h1> 
+     </div> 
+     <div class="main-content-area "> 
+      <div class="holder candidate-dashboard"> 
+       <div class="panel-color-border panel-primary"> 
+        <div class="panel-heading"> 
+         <h4 class="panel-title"> Candidate Information</h4> 
+        </div> 
+        <div class="table-responsive-sm "> <!--  <button onclick="myFunction()">Toggle dark mode</button> --> 
+         <table class="table table-bordered table-complex table-responsive"> 
+          <tbody> 
+           <tr> 
+            <td rowspan="2" width="" class="text-center"> <img class="img-15" src="images/defaultCandidate.jpg"> </td> 
+            <td class="highlight fw-bold cand-info-color">Candidate Name</td> 
+            <td class="cand-word-wrap"><font size="2">ckeditor14&nbsp;MH&nbsp;MKCL</font></td> 
+            <td class="highlight fw-bold cand-info-color">Candidate Code</td> 
+            <td width=""><font size="2">ckeditor14</font></td> 
+           </tr> 
+           <tr> <!-- <td></td> --> 
+            <td class="highlight fw-bold cand-info-color">Exam Venue</td> 
+            <td><font size="2">Apex Computer Education (oesv11) </font></td> 
+            <td class="highlight fw-bold cand-info-color">Username</td> 
+            <td><font size="2">ckeditor14</font></td> 
+           </tr> 
+          </tbody> 
+         </table> 
+        </div> 
+       </div> 
+       <div id="tabbable" class="mt-4"> 
+        <ul class="nav nav-tabs" id="myTab"> 
+         <li class="active"><a href="#" data-toggle="tab" class="tab_text active-tab-title">Active Tests</a></li> 
+        </ul> 
+       </div> 
+       <div id="showScheduledPapers"> 
+        <div class="box"> <!-- <div class="box-header">
+								<h4>
+									
+								</h4>
+								<br> <br>
+							</div> --> 
+         <div class="box-body table-responsive-sm"> 
+          <table id="paperTable" class="table table-bordered table-complex table table-striped table-responsive"> <!-- get exam event map --> 
+           <thead> 
+            <tr> 
+             <th colspan="3" class="text-left">Offline_Exam_Server_Restricted</th> 
+            </tr> 
+           </thead> 
+           <tbody> <!-- relate exam-display Category --> 
+            <tr> 
+             <td class="text-left">SECTION 1</td> 
+             <td class="text-center">&nbsp;&nbsp;&nbsp;Closes On&nbsp;&nbsp;&nbsp; </td> 
+            </tr> <!-- get paper from corresponding exam And display Category --> 
+            <tr data-paper-id="1721"> 
+             <td class="text-left" valign="middle"> <!-- <i class="icon-user "></i> --> 
+              <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 448 512">
+               <path d="M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3C0 498.7 13.3 512 29.7 512H418.3c16.4 0 29.7-13.3 29.7-29.7C448 383.8 368.2 304 269.7 304H178.3z" />
+              </svg> &nbsp;&nbsp;AK_Testing_0107004&nbsp;&nbsp;<!-- show attempt number --> <!-- show paper status : new,not complete or complete --> <span class="badge text-bg-success">New</span> </td> 
+             <td class="text-center"> 
+              <div class="showOnMobile">
+               Closes On: <strong> 01-Oct-2025</strong> 
+              </div> 
+              <form id="command" class="dashboardform examform" action="instruction_1721.html" method="POST"> 
+               <input type="hidden" name="ceid" value="3296895"> 
+               <input type="hidden" name="se" value="1759257000000"> <a id="lnkTakeTest" data-eid="12084" data-pid="1721" data-mode="FullScreen" class="m-1 btn btn-sm btn-4 btn-main lnkTakeTestbtn" data-lnk="../exam/Authentication?ceid=3296895&amp;se=1759257000000">Take A Test</a> 
+              </form> </td> 
+            </tr> <!-- get paper from corresponding exam And display Category --> 
+            <tr data-paper-id="1718"> 
+             <td class="text-left" valign="middle"> <!-- <i class="icon-user "></i> --> 
+              <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 448 512">
+               <path d="M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3C0 498.7 13.3 512 29.7 512H418.3c16.4 0 29.7-13.3 29.7-29.7C448 383.8 368.2 304 269.7 304H178.3z" />
+              </svg> &nbsp;&nbsp;AK_Testing_0107001&nbsp;&nbsp;<!-- show attempt number --> <!-- show paper status : new,not complete or complete --> <span class="badge text-bg-success">New</span> </td> 
+             <td class="text-center"> 
+              <div class="showOnMobile">
+               Closes On: <strong> 01-Oct-2025</strong> 
+              </div> 
+              <form id="command" class="dashboardform examform" action="instruction_1718.html" method="POST"> 
+               <input type="hidden" name="ceid" value="3296835"> 
+               <input type="hidden" name="se" value="1759257000000"> <a id="lnkTakeTest" data-eid="12084" data-pid="1718" data-mode="FullScreen" class="m-1 btn btn-sm btn-4 btn-main lnkTakeTestbtn" data-lnk="../exam/Authentication?ceid=3296835&amp;se=1759257000000">Take A Test</a> 
+              </form> </td> 
+            </tr> <!-- get paper from corresponding exam And display Category --> 
+            <tr data-paper-id="1741"> 
+             <td class="text-left" valign="middle"> <!-- <i class="icon-user "></i> --> 
+              <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 448 512">
+               <path d="M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3C0 498.7 13.3 512 29.7 512H418.3c16.4 0 29.7-13.3 29.7-29.7C448 383.8 368.2 304 269.7 304H178.3z" />
+              </svg> &nbsp;&nbsp;MixQues&nbsp;&nbsp;<!-- show attempt number --> <!-- show paper status : new,not complete or complete --> <span class="badge text-bg-success">New</span> </td> 
+             <td class="text-center"> 
+              <div class="showOnMobile">
+               Closes On: <strong> 01-Oct-2025</strong> 
+              </div> 
+              <form id="command" class="dashboardform examform" action="instruction_1741.html" method="POST"> 
+               <input type="hidden" name="ceid" value="3297383"> 
+               <input type="hidden" name="se" value="1759257000000"> <a id="lnkTakeTest" data-eid="12084" data-pid="1741" data-mode="FullScreen" class="m-1 btn btn-sm btn-4 btn-main lnkTakeTestbtn" data-lnk="../exam/Authentication?ceid=3297383&amp;se=1759257000000">Take A Test</a> 
+              </form> </td> 
+            </tr> <!-- get paper from corresponding exam And display Category --> 
+            <tr data-paper-id="1729"> 
+             <td class="text-left" valign="middle"> <!-- <i class="icon-user "></i> --> 
+              <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 448 512">
+               <path d="M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3C0 498.7 13.3 512 29.7 512H418.3c16.4 0 29.7-13.3 29.7-29.7C448 383.8 368.2 304 269.7 304H178.3z" />
+              </svg> &nbsp;&nbsp;Section_Paper&nbsp;&nbsp;<!-- show attempt number --> <!-- show paper status : new,not complete or complete --> <span class="badge text-bg-success">New</span> </td> 
+             <td class="text-center"> 
+              <div class="showOnMobile">
+               Closes On: <strong> 01-Oct-2025</strong> 
+              </div> 
+              <form id="command" class="dashboardform examform" action="instruction_1729.html" method="POST"> 
+               <input type="hidden" name="ceid" value="3297265"> 
+               <input type="hidden" name="se" value="1759257000000"> <a id="lnkTakeTest" data-eid="12084" data-pid="1729" data-mode="FullScreen" class="m-1 btn btn-sm btn-4 btn-main lnkTakeTestbtn" data-lnk="../exam/Authentication?ceid=3297265&amp;se=1759257000000">Take A Test</a> 
+              </form> </td> 
+            </tr> <!-- get paper from corresponding exam And display Category --> 
+            <tr data-paper-id="1753"> 
+             <td class="text-left" valign="middle"> <!-- <i class="icon-user "></i> --> 
+              <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 448 512">
+               <path d="M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3C0 498.7 13.3 512 29.7 512H418.3c16.4 0 29.7-13.3 29.7-29.7C448 383.8 368.2 304 269.7 304H178.3z" />
+              </svg> &nbsp;&nbsp;Items_With_Images&nbsp;&nbsp;<!-- show attempt number --> <!-- show paper status : new,not complete or complete --> <span class="badge text-bg-success">New</span> </td> 
+             <td class="text-center"> 
+              <div class="showOnMobile">
+               Closes On: <strong> 01-Oct-2025</strong> 
+              </div> 
+              <form id="command" class="dashboardform examform" action="instruction_1753.html" method="POST"> 
+               <input type="hidden" name="ceid" value="3297676"> 
+               <input type="hidden" name="se" value="1759257000000"> <a id="lnkTakeTest" data-eid="12084" data-pid="1753" data-mode="FullScreen" class="m-1 btn btn-sm btn-4 btn-main lnkTakeTestbtn" data-lnk="../exam/Authentication?ceid=3297676&amp;se=1759257000000">Take A Test</a> 
+              </form> </td> 
+            </tr> <!-- get paper from corresponding exam And display Category --> 
+            <tr data-paper-id="1757"> 
+             <td class="text-left" valign="middle"> <!-- <i class="icon-user "></i> --> 
+              <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 448 512">
+               <path d="M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3C0 498.7 13.3 512 29.7 512H418.3c16.4 0 29.7-13.3 29.7-29.7C448 383.8 368.2 304 269.7 304H178.3z" />
+              </svg> &nbsp;&nbsp;MultiItemPaper&nbsp;&nbsp;<!-- show attempt number --> <!-- show paper status : new,not complete or complete --> <span class="badge text-bg-success">New</span> </td> 
+             <td class="text-center"> 
+              <div class="showOnMobile">
+               Closes On: <strong> 01-Oct-2025</strong> 
+              </div> 
+              <form id="command" class="dashboardform examform" action="instruction_1757.html" method="POST"> 
+               <input type="hidden" name="ceid" value="3297747"> 
+               <input type="hidden" name="se" value="1759257000000"> <a id="lnkTakeTest" data-eid="12084" data-pid="1757" data-mode="FullScreen" class="m-1 btn btn-sm btn-4 btn-main lnkTakeTestbtn" data-lnk="../exam/Authentication?ceid=3297747&amp;se=1759257000000">Take A Test</a> 
+              </form> </td> 
+            </tr> <!-- get paper from corresponding exam And display Category --> 
+            <tr data-paper-id="1765"> 
+             <td class="text-left" valign="middle"> <!-- <i class="icon-user "></i> --> 
+              <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 448 512">
+               <path d="M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3C0 498.7 13.3 512 29.7 512H418.3c16.4 0 29.7-13.3 29.7-29.7C448 383.8 368.2 304 269.7 304H178.3z" />
+              </svg> &nbsp;&nbsp;TypedTextItemPaper&nbsp;&nbsp;<!-- show attempt number --> <!-- show paper status : new,not complete or complete --> <span class="badge text-bg-success">New</span> </td> 
+             <td class="text-center"> 
+              <div class="showOnMobile">
+               Closes On: <strong> 01-Oct-2025</strong> 
+              </div> 
+              <form id="command" class="dashboardform examform" action="instruction_1765.html" method="POST"> 
+               <input type="hidden" name="ceid" value="3298103"> 
+               <input type="hidden" name="se" value="1759257000000"> <a id="lnkTakeTest" data-eid="12084" data-pid="1765" data-mode="FullScreen" class="m-1 btn btn-sm btn-4 btn-main lnkTakeTestbtn" data-lnk="../exam/Authentication?ceid=3298103&amp;se=1759257000000">Take A Test</a> 
+              </form> </td> 
+            </tr> 
+           </tbody> 
+          </table> 
+         </div> 
+        </div> <!-- common history page --> 
+       </div> 
+      </div> 
+     </div> <!-- common home  page --> 
+     <input type="hidden" value="0" name="noOfBonusWeek" id="noOfBonusWeek"> 
+     <input type="hidden" value="0" name="maxPapersForBonusWeek" id="maxPapersForBonusWeek"> 
+     <input type="hidden" value="0" name="maxPapersScheduleByCandidate" id="maxPapersScheduleByCandidate"> 
+     <input type="hidden" value="" name="availableNumberOfBonusWeek" id="availableNumberOfBonusWeek"> 
+     <input type="hidden" value="" name="isBonusWeek" id="isBonusWeek"> 
+     <script type="text/javascript">
+	$(document).ready(function() {
+		
+		//schedule paper
+		$('.lnkTakeTestbtn').on("click",function(e) {
+			
+			if(e.which!=2)
+			{
+				e.preventDefault();
+				proceed(this);
+			}
+			else
+			{
+				e.preventDefault();
+			}
+		});
+		
+		
+		
+	});
+	
+	function checkForExamClient(obj){
+		//if paper is typing and browser is Secured
+		//then allow for test
+		//otherwise prevent for test
+		if(($(obj).hasClass("typingTest") || $(obj).hasClass("practicalTest")) && navigator.userAgent.search('MOSB') < 0){
+			$('#modal-examclientallowed').modal('show');
+			return false;
+		}
+		return true;
+	}
+
+	function proceed123(object) {		
+		 if(checkForExamClient(object)){
+			//This is no more need because freamwork itself start in popup window from homepage.;changedBy amoghs; 
+			
+			 /*if ($(object).data('mode') === 'FullScreen') {
+				window.open($(object).data('lnk'), "ExamPage", "fullscreen=yes,scrollbars=yes,location=no");
+			} else if ($(object).data('mode') === 'NormalScreen') {
+				window.location.href = $(object).data('lnk');
+			}*/
+			
+			//window.location.href = $(object).data('lnk');		
+			if($(object).hasClass("typingTest"))
+			{
+				js.startTypeingTest($(object).data('lnk'));
+			}
+			else
+				$(object).parent(".examform").trigger( "submit" );//submit();
+			
+		} 
+		
+	}
+	
+	//refresh page
+	function refreshPage(){
+		//this method is called only from EXAM Client	
+		setInterval(function(){$.ajax({ cache : false , url : "../examClient/keepAlive" });},600000);
+	}
+	
+</script> 
+     <script type="text/javascript">
+	$(document).ready(function() {
+
+		//free paper
+		$('.lnkFreeTakeTest').on("click",function(e) {
+
+			var dcidcnt = parseInt($(this).data('dcidcnt')) || 0;
+			var noOfBonusWeek = parseInt($("#noOfBonusWeek").val()) || 0;
+			var maxPapersScheduleByCandidate = parseInt($("#maxPapersScheduleByCandidate").val()) || 0;
+			var maxPapersForBonusWeek = parseInt($("#maxPapersForBonusWeek").val()) || 0;
+			var availableNumberOfBonusWeek = parseInt($("#availableNumberOfBonusWeek").val()) || 0;
+			var isBonusWeek = $("#isBonusWeek").val();
+
+			//set values to modal
+			$(".mxPaperByWeek").text(maxPapersForBonusWeek);
+			$(".mxPaperByCand").text(maxPapersScheduleByCandidate);
+			$(".mxBonusWeeks").text(noOfBonusWeek);
+
+			//set if empty
+			if (!dcidcnt) {
+				dcidcnt = 0;
+			}
+
+			//set if empty
+			if (!noOfBonusWeek) {
+				noOfBonusWeek = 0;
+			}
+
+			//if display category count is less than allocated
+			//display category allocated count
+			if (dcidcnt < maxPapersScheduleByCandidate) {
+				proceed(this);
+				return true;
+			}
+
+			//check whether bonus weeks present
+			if (noOfBonusWeek == 0) {
+				$('#modal-noBonusallowed').modal('show');
+				return false;
+			}
+
+			//check all papers for bonus week are utilised or not
+			if (dcidcnt < maxPapersForBonusWeek && isBonusWeek === "true") {				
+				proceed(this);
+				return true;
+			} else if (isBonusWeek === "true") {
+				$('#modal-allBonusPapersUsed').modal('show');
+				return false;
+			}
+
+			//check whether all bonus weeks used or not
+			if (availableNumberOfBonusWeek == noOfBonusWeek && dcidcnt == maxPapersForBonusWeek) {
+				$('#modal-allBonusUsed').modal('show');
+				return false;
+			}
+
+			//check allowed for bonus week and show dialog
+			if (dcidcnt == maxPapersScheduleByCandidate && isBonusWeek === "false") {
+				$('#replicateAnchore').data('lnk', $(this).data('lnk'));
+				$('#replicateAnchore').data('mode', $(this).data('mode'));
+				$('#modal-bonusallowed').modal('show');
+				return false;
+			}
+			return false;
+		});
+
+		//close modal
+		$("#replicateAnchore").on("click",function(e) {
+			$('#modal-bonusallowed').modal('hide');
+		});
+		
+		//view syllabus
+		
+		$(".viewSyllabusBtn").on("click",function(e) {
+			//$("#hiddenIframe").hide();
+			$("#hiddenIframe").addClass('d-none');			
+			 $("#loadingsyllabus").show();
+			$('#modal-viewSyllabus').modal('show');
+			 var paperID = $(this).data("value");
+			 var url =$("#syllabusIframeURL").val();
+			 $("#hiddenIframe").prop("src","").prop("src",url+"?paperID="+paperID);
+			 $('#hiddenIframe').on("load",function() {
+				 $("#loadingsyllabus").hide();
+				// $("#hiddenIframe").show();
+				 $('#hiddenIframe').removeClass('d-none');
+					
+			 });
+		});
+
+	});
+
+	function post_to_url(param1, param2) {
+		var params = {
+			examEventID : param1,
+			inCollapse : param2,
+		};
+		var method = "post"; // Set method to post by default, if not specified.
+		var path = "viewActivityCalendar";
+		var form = $(document.createElement("form")).attr({
+			"method" : method,
+			"action" : path
+		});
+		$.each(params, function(key, value) {
+			$.each(value instanceof Array ? value : [ value ], function(i, val) {
+				$(document.createElement("input")).attr({
+					"type" : "hidden",
+					"name" : key,
+					"value" : val
+				}).appendTo(form);
+			});
+		});
+		form.appendTo(document.body).submit();
+	}
+</script> 
+     <input type="hidden" id="reqUserAgent" value=""> <!-- all papers syllabus Modal --> 
+     <input id="syllabusIframeURL" type="hidden" value="/OES-CLIENTWeb/candidateModule/viewPaperSyllabus"> 
+     <div class="modal fade" id="modal-viewSyllabus" tabindex="-1" aria-labelledby="myModalLabel" aria-hidden="true"> 
+      <div class="modal-dialog modal-dialog-centered"> 
+       <div class="modal-content"> 
+        <div class="modal-header"> 
+         <h5 class="modal-title" id="syllabusHeaderPart"></h5> <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button> 
+        </div> 
+        <div class="modal-body" style="padding: 10px;"> 
+         <h4 class="text-decoration-underline"> Syllabus </h4> <label id="loadingsyllabus"> Loading syllabus... </label> <!-- iframe --> <iframe src="" class="custom-hiddenIframe" id="hiddenIframe"></iframe> 
+        </div> 
+        <div class="modal-footer"> <button type="button" class="btn btn-dark" data-bs-dismiss="modal" aria-label="Close"> Close </button> 
+        </div> 
+       </div> 
+      </div> 
+     </div> <!-- Modal for group Login Message --> 
+     <div id="modalGroup-group" class="modal hide fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="false" data-keyboard="true" data-backdrop="static"> 
+      <div class="modal-header Group alert-error text-center"> 
+       <h5> Group Login Required For Selected Test </h5> 
+      </div> 
+      <div class="modal-body"> 
+       <h4> You have not yet done a group login today. </h4> 
+      </div> 
+      <div class="modal-footer"> <button class="btn" data-bs-dismiss="modal" aria-hidden="true"> Close </button> 
+      </div> 
+     </div> 
+     <div class="modal fade" id="modal-noBonusallowed" tabindex="-1" aria-labelledby="myModalLabel" aria-hidden="true"> 
+      <div class="modal-dialog modal-dialog-centered"> 
+       <div class="modal-content"> <!-- Modal header --> <!-- <div class="modal-header">
+                <h5 class="modal-title" id="myModalLabel">Modal Title</h5>
+                <button type="button" class="btn-close" data-dismiss="modal" aria-label="Close"></button>
+            </div> --> <!-- Modal body --> 
+        <div class="modal-body"> 
+         <h4>You can give only &lt;span class="mxPaperByCand"&gt;&lt;/span&gt; test(s) per subject per week.</h4> 
+        </div> <!-- Modal footer --> 
+        <div class="modal-footer text-center"> <button type="button" class="btn btn-dark" data-bs-dismiss="modal" aria-hidden="true"> Ok </button> 
+        </div> 
+       </div> 
+      </div> 
+     </div> 
+     <div class="modal fade" id="modal-allBonusUsed" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" data-keyboard="true" data-backdrop="static"> 
+      <div class="modal-dialog" role="document"> 
+       <div class="modal-content"> <!-- Modal body --> 
+        <div class="modal-body"> 
+         <h4>You have utilized all the allowed Special Weeks. Now you can give only &lt;span class="mxPaperByCand"&gt;&lt;/span&gt; test(s) per subject per week.</h4> 
+        </div> <!-- Modal footer --> 
+        <div class="modal-footer"> <button type="button" class="btn btn-primary" data-bs-dismiss="modal" aria-label="Close">Ok</button> 
+        </div> 
+       </div> 
+      </div> 
+     </div> 
+     <div class="modal fade" id="modal-allBonusPapersUsed" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="false" data-keyboard="true" data-backdrop="static"> 
+      <div class="modal-dialog" role="document"> 
+       <div class="modal-content"> <!-- Modal body --> 
+        <div class="modal-body"> 
+         <h4>You have already given &lt;span class="mxPaperByWeek"&gt;&lt;/span&gt; test(s) for this subject in your special week. As a special week you can give maximum &lt;span class="mxPaperByWeek"&gt;&lt;/span&gt; test(s) per subject.</h4> 
+        </div> <!-- Modal footer --> 
+        <div class="modal-footer"> <button type="button" class="btn btn-primary" data-bs-dismiss="modal" aria-label="Close">Ok</button> 
+        </div> 
+       </div> 
+      </div> 
+     </div> 
+     <div class="modal fade" id="modal-bonusallowed" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="false" data-keyboard="true" data-backdrop="static"> 
+      <div class="modal-dialog" role="document"> 
+       <div class="modal-content"> <!-- Modal header --> 
+        <div class="modal-header alert alert-danger text-center"> 
+         <h5 class="modal-title"> &lt;p&gt;Are you sure you want to continue as a Special Week?&lt;/p&gt; </h5> <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button> 
+        </div> <!-- Modal body --> 
+        <div class="modal-body">
+          &lt;p&gt;You have already attempted &lt;b&gt;&lt;span class="mxPaperByCand"&gt;&lt;/span&gt; test(s)&lt;/b&gt; of selected subject in this week.&lt;/p&gt;&lt;p&gt;You are allowed to give &lt;b&gt;&lt;span class="mxPaperByCand"&gt;&lt;/span&gt; test(s)&lt;/b&gt; per subject per week. If you give more than &lt;b&gt;&lt;span class="mxPaperByCand"&gt;&lt;/span&gt; test(s)&lt;/b&gt; upto a maximum of &lt;b&gt;&lt;span class="mxPaperByWeek"&gt;&lt;/span&gt; test(s)&lt;/b&gt; per subject in any week, it will be your Special Week.&lt;/p&gt;&lt;p&gt;Are you sure you want to continue as a Special Week?&lt;/p&gt; 
+        </div> <!-- Modal footer --> 
+        <div class="modal-footer"> <a href="#" data-mode="" class="btn lnkTakeTestbtn" data-lnk="" id="replicateAnchore"> Yes </a> <button type="button" class="btn" data-bs-dismiss="modal" aria-label="Close"> No </button> 
+        </div> 
+       </div> 
+      </div> 
+     </div> 
+     <div class="modal fade" id="modal-examclientallowed" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="false" data-keyboard="true" data-backdrop="static"> 
+      <div class="modal-dialog" role="document"> 
+       <div class="modal-content"> <!-- Modal body --> 
+        <div class="modal-body"> 
+         <h4>You can give this test only in ExamClient Software.&lt;br&gt;&lt;br&gt; To open the ExamClient software, please logout now and click on the ExamClient icon on the desktop. Login again and start the test.</h4> 
+        </div> <!-- Modal footer --> 
+        <div class="modal-footer text-center"> <button type="button" class="btn btn-primary" data-bs-dismiss="modal" aria-label="Close">Ok</button> 
+        </div> 
+       </div> 
+      </div> 
+     </div> 
+    </div> 
+    <footer id="footer"> 
+     <div class="row g-0"> 
+      <div class="col-lg">
+        Copyright © &nbsp;&nbsp; 2024 Maharashtra Knowledge Corporation Limited. All Rights Reserved. &nbsp;&nbsp;0.1 
+      </div> 
+      <div class="col-lg-auto"> <a href="#"><button type="button" id="to-top" class="btn btn-up"> 
+         <svg viewbox="0 0 512 512">
+          <path d="M244.7 116.7c6.2-6.2 16.4-6.2 22.6 0l192 192c6.2 6.2 6.2 16.4 0 22.6s-16.4 6.2-22.6 0L256 150.6 75.3 331.3c-6.2 6.2-16.4 6.2-22.6 0s-6.2-16.4 0-22.6l192-192z" />
+         </svg> </button> </a> 
+      </div> 
+     </div> 
+    </footer> 
+   </div> 
+   <input type="hidden" id="clientid" value="261"> 
+   <input type="hidden" id="eventId" value="12084"> 
+   <script>
+$(document).ready(function() {
+	var moduleName = document.getElementById("moduleName").value;
+	
+	var melement;
+		if(moduleName!=null && moduleName!=""){melement = document.querySelector("." + moduleName);}
+	 if (melement) {
+	        melement.classList.add('mm-active');
+	 } else {
+	     console.log("Active menu not found");
+	}
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const allowedPaperIds = JSON.parse(sessionStorage.getItem("examsAllocated")) || [];
+
+  document.querySelectorAll("#paperTable tbody tr[data-paper-id]").forEach(tr => {
+    const paperId = tr.getAttribute("data-paper-id");
+    
+    if (allowedPaperIds.includes(paperId)) {
+      tr.style.display = "";
+    } else {
+      tr.style.display = "none";
+    }
+  });
+
+});
+
+
+/*document.addEventListener("DOMContentLoaded", function () {
+
+  const allocated = JSON.parse(sessionStorage.getItem("examsAllocated")) || [];
+
+  // ✅ Extract actual paper IDs from structure
+  const allowedPaperIds = allocated.map(e => String(e.pid));
+
+  console.log("✅ Allowed PIDs:", allowedPaperIds);
+
+  // ✅ Show only those TR rows whose data-paper-id matches allowed PID
+  document.querySelectorAll("#paperTable tbody tr[data-paper-id]").forEach(tr => {
+    const paperId = tr.getAttribute("data-paper-id");
+
+    if (allowedPaperIds.includes(paperId)) {
+      tr.style.display = ""; // show assigned paper
+    } else {
+      tr.style.display = "none"; // hide unassigned paper
+    }
+  });
+
+});*/
+
+
+
+
+</script>  
+  </div>
+ </body>
+</html>

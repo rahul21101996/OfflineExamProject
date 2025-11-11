@@ -1,0 +1,103 @@
+<!doctype html>
+<html> 
+ <head> 
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <meta charset="utf-8"> 
+  <title>Assessment</title> 
+  <link href="css/bootstrap.min.css" rel="stylesheet"> 
+  <link rel="stylesheet" href="css/template.css" type="text/css"> 
+  <link rel="stylesheet" href="css/font-awesome.css" type="text/css"> 
+  <link rel="stylesheet" href="css/sequencing.css" type="text/css"> 
+  <link rel="stylesheet" href="css/selectFix.css" type="text/css"> 
+  <script src="js/jquery-3.7.1.min.js"></script> 
+  <script src="js/bootstrap.bundle.js"></script> 
+  <script src="js/RestrictActions.js"></script> 
+  <script src="js/Legends.js"></script> 
+  <script src="js/QuestionRender.js"></script> 
+  <script src="js/sq.js"></script> 
+  <script src="js/darkModeTheme.js"></script> 
+  <script>
+darkModeCheck();
+</script> 
+  <style>
+.action-div-position-wc{
+	position:fixed;
+	background-color: #ffffff; 
+	width: 90%;
+}
+</style> 
+ </head> 
+ <body class="exampage exampage-hgt"> <!-- BEGIN PAGE CONTAINER--> 
+  <div class="main container-fluid bg1" style=" background-image: none;"> 
+   <input type="hidden" id="dbanscnt" name="dbanscnt" value="0"> <!-- BEGIN SAMPLE PORTLET CONFIGURATION MODAL FORM--> 
+   <form id="frmQues" action="ProcessQuestion" method="POST"> 
+    <div class="inner-questions-area"> 
+     <input type="hidden" id="hidExt" name="hidExt" value="-1"> 
+     <input type="hidden" id="mode" name="mode" value="off"> 
+     <input type="hidden" id="itemStatus" name="itemStatus" value="NotAnswered"> 
+     <input type="hidden" id="curitemID" name="curitemID" value="1565040"> 
+     <input type="hidden" id="selectedLang" name="selectedLang" value="ec0f0fd4-dbe6-446b-be59-a6edea276479"> 
+     <input type="hidden" id="itemBankGroupID" name="itemBankGroupID" value="1"> 
+     <input type="hidden" id="difficultyLevel" name="difficultyLevel" value="High"> 
+     <input id="candidateExamItemID" name="candidateExamItemID" type="hidden" value="44799"> 
+     <input id="itype" name="item.Itemtype" value="SQ" type="hidden" value=""> 
+     <input id="fkItemID" name="fkItemID" type="hidden" value="1565040"> 
+     <input id="candidateExam.candidatePaperLanguage" name="candidateExam.candidatePaperLanguage" value="ec0f0fd4-dbe6-446b-be59-a6edea276479" type="hidden" value=""> 
+     <input type="hidden" id="sectionID" name="sectionID" value="0"> 
+     <input type="hidden" id="isLastItem" value="false"> 
+     <div class="question"> 
+      <div class="row"> 
+       <div class="col-md-10"> 
+        <div class="fw-medium"> <strong id="quesnoText">Question No. </strong> 
+        </div> 
+       </div> 
+       <div class="col-md-2 d-flex justify-content-end"> 
+        <div class="pull-right"> <a id="btn-decrease" class="btn btn-mini btn-info btn-default2" href="#">A<sup>-</sup></a> <a id="btn-orig" class="btn btn-mini btn-info btn-default2" href="#">A</a> <a id="btn-increase" class="btn btn-mini btn-info btn-default2" href="#">A<sup>+</sup></a> 
+        </div> 
+       </div> 
+      </div> <!--           <div class="pull-left"> --> <!--           </div> --> <!--           <div class="pull-right"> --> <!--           	<a id="btn-decrease" class="btn btn-mini btn-info btn-default2" href="#">A<sup>-</sup></a> --> <!-- 		    <a id="btn-orig" class="btn btn-mini btn-info btn-default2" href="#">A</a> --> <!-- 		    <a id="btn-increase" class="btn btn-mini btn-info btn-default2" href="#">A<sup>+</sup></a> --> <!--           </div> --> 
+      <div class="pull-right" style="display: none">
+        View In <select id="viewLang"> <option selected value="ec0f0fd4-dbe6-446b-be59-a6edea276479">English</option> </select> 
+      </div> 
+     </div> 
+     <div class="questiondiv scrollbar-outer"> 
+      <div id="ec0f0fd4-dbe6-446b-be59-a6edea276479" class="qdiv"> 
+       <p class="question-wrap"></p>
+       <p>Arrange the following sequence of images.</p>
+       <p></p> 
+       <div id="ans" class="ansCircle"> 
+        <input type="hidden" id="noOfColumn" value="4"> 
+        <div id="div0" ondrop="drop(event)" ondragover="allowDrop(event)" class="border"></div> 
+        <div id="div1" ondrop="drop(event)" ondragover="allowDrop(event)" class="border"></div> 
+        <div id="div2" ondrop="drop(event)" ondragover="allowDrop(event)" class="border"></div> 
+        <div id="div3" ondrop="drop(event)" ondragover="allowDrop(event)" class="border"></div> 
+        <br> <!-- <button type="button" class="btn reset btn-primary btn-cons m-l-10" onclick="resetOptions()" id="btnReset">Reset</button> --> 
+       </div> 
+       <br> <!--end --> 
+       <input type="hidden" id="celldata" name="item.cellData" value="[{&quot;rno&quot;:0,&quot;column&quot;:[{&quot;cno&quot;:0,&quot;cvalue&quot;:&quot;78767639-4b1b-4b75-9cdb-c4ef84c4016a&quot;},{&quot;cno&quot;:1,&quot;cvalue&quot;:&quot;ef076005-a1a2-4426-aeab-43d8fd3d2597&quot;},{&quot;cno&quot;:2,&quot;cvalue&quot;:&quot;6affe5bd-2002-4d4c-b61f-c975756d7b5e&quot;},{&quot;cno&quot;:3,&quot;cvalue&quot;:&quot;64387599-6186-4c76-9729-daf64ad2580d&quot;}]}]"> 
+       <input type="hidden" id="sequencingType" name="item.sequencingType" value="IMAGE"> 
+       <input id="answerdata" name="candidateAnswers[0].typedText" name="answerdata" type="hidden" value=""> 
+       <input id="candidateAnswers0.candidateExamItemID" name="candidateAnswers[0].candidateExamItemID" type="hidden" value="44799"> 
+       <input id="candidateAnswers0.fkcandidateID" name="candidateAnswers[0].fkcandidateID" type="hidden" value="4207615"> 
+       <input id="candidateAnswers0.fkItemID" name="candidateAnswers[0].fkItemID" type="hidden" value="1565040"> 
+       <input id="candidateAnswers0.candidateAnswerID" name="candidateAnswers[0].candidateAnswerID" type="hidden" value="0"> 
+       <input id="candidateAnswers0.fkCandidateExamID" name="candidateAnswers[0].fkCandidateExamID" type="hidden" value="3297747"> 
+       <input id="candidateAnswers0.fkExamEventID" name="candidateAnswers[0].fkExamEventID" type="hidden" value="12084"> 
+       <div id="matrixDiv" name="matrixDiv"> 
+       </div> 
+      </div> 
+     </div> 
+     <div class="action action-div-position-wc"> 
+      <div class="row"> 
+       <div class="col"> <button class="btn btn-lblue" name="Save" id="Save" type="submit">Save &amp; Next</button> 
+       </div> 
+       <div class="col d-flex justify-content-end mx-4"> 
+       </div> 
+      </div> 
+     </div>  
+    </div>
+   </form> <!-- END CONTAINER -->  
+  </div>
+ </body>
+</html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"> 
+ <head> 
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>Exam Page</title> 
+  <link href="css/bootstrap.min.css" rel="stylesheet"> 
+  <link rel="stylesheet" href="css/template.css" type="text/css"> 
+  <link rel="stylesheet" href="css/selectFix.css" type="text/css"> <!--[if IE 7]>
+<style>
+.exam-info .exam-ins .span5 {margin-left:0}
+.exam-info .exam-ins .span7 .btn {margin-top: 4px; padding-top: 0; height:5px}
+.quick-ques > .btn {border:1px solid #ccc}
+</style>
+<![endif]--> 
+  <script src="js/jquery-3.7.1.min.js"></script> 
+  <script src="js/bootstrap.bundle.js"></script> 
+  <script src="js/RestrictActions.js"></script> 
+  <script src="js/Legends.js"></script> 
+  <script src="js/QuestionRender.js"></script> 
+  <script src="js/darkModeTheme.js"></script> 
+  <script>
+darkModeCheck();
+</script> 
+  <style>
+body {
+  -webkit-user-select: none;  /* Chrome all / Safari all */
+  -moz-user-select: none;     /* Firefox all */
+  -ms-user-select: none;      /* IE 10+ */
+ 
+  /* No support for these yet, use at own risk */
+  -o-user-select: none;
+  user-select: none;
+}
+
+.action-div-position-yn{
+	position:fixed;
+	width: 90%;
+}
+</style> 
+ </head> 
+ <body class="exampage exampage-hgt"> 
+  <div class="main container-fluid bg1" style=" background-image: none;"> 
+   <input type="hidden" id="dbanscnt" name="dbanscnt" value="0"> 
+   <form id="frmQues" action="ProcessQuestion" method="POST"> 
+    <div class="inner-questions-area"> 
+     <input type="hidden" id="hidExt" name="hidExt" value="-1"> 
+     <input type="hidden" id="mode" name="mode" value="off"> 
+     <input type="hidden" id="itemStatus" name="itemStatus" value="NotAnswered"> 
+     <input type="hidden" id="curitemID" name="curitemID" value="1564816"> 
+     <input type="hidden" id="selectedLang" name="selectedLang" value="ec0f0fd4-dbe6-446b-be59-a6edea276479"> 
+     <input type="hidden" id="itemBankGroupID" name="itemBankGroupID" value="4"> 
+     <input type="hidden" id="difficultyLevel" name="difficultyLevel" value="Medium"> 
+     <input id="candidateExamItemID" name="candidateExamItemID" type="hidden" value="44790"> 
+     <input id="itype" name="item.Itemtype" value="YN" type="hidden" value=""> 
+     <input id="fkItemID" name="fkItemID" type="hidden" value="1564816"> 
+     <input type="hidden" id="sectionID" name="sectionID" value="0"> 
+     <input type="hidden" id="isLastItem" value="false"> 
+     <div class="question"> 
+      <div class="row"> 
+       <div class="col"> 
+        <div class="fw-medium"> <strong id="quesnoText">Question No. </strong> 
+        </div> 
+       </div> 
+       <div class="col d-flex justify-content-end"> 
+        <div class="pull-right"> <a id="btn-decrease" class="btn btn-mini btn-info btn-default2" href="#">A<sup>-</sup></a> <a id="btn-orig" class="btn btn-mini btn-info btn-default2" href="#">A</a> <a id="btn-increase" class="btn btn-mini btn-info btn-default2" href="#">A<sup>+</sup></a> 
+        </div> 
+       </div> 
+      </div> <!-- 	          <div class="pull-left"> --> <!-- 	          </div> --> <!-- 	          <div class="pull-right"> --> <!-- 	          	<a id="btn-decrease" class="btn btn-mini btn-info btn-default2" href="#">A<sup>-</sup></a> --> <!-- 			    <a id="btn-orig" class="btn btn-mini btn-info btn-default2" href="#">A</a> --> <!-- 			    <a id="btn-increase" class="btn btn-mini btn-info btn-default2" href="#">A<sup>+</sup></a> --> <!-- 	          </div> --> 
+     </div> 
+     <div class="questiondiv scrollbar-outer"> 
+      <div id="ec0f0fd4-dbe6-446b-be59-a6edea276479" class="qdiv"> 
+       <p class="question-wrap"></p>
+       <p>Can two classes in Java be declared public in the same .java file?</p>
+       <p></p> 
+       <div class="controls mt-2"> 
+        <input id="candidateAnswers0.candidateExamItemID" name="candidateAnswers[0].candidateExamItemID" type="hidden" value="44790"> 
+        <input id="candidateAnswers0.fkcandidateID" name="candidateAnswers[0].fkcandidateID" type="hidden" value="4207615"> 
+        <input id="candidateAnswers0.fkItemID" name="candidateAnswers[0].fkItemID" type="hidden" value="1564816"> 
+        <input id="candidateAnswers0.candidateAnswerID" name="candidateAnswers[0].candidateAnswerID" type="hidden" value="0"> 
+        <input id="candidateAnswers0.fkCandidateExamID" name="candidateAnswers[0].fkCandidateExamID" type="hidden" value="3297265"> 
+        <input id="candidateAnswers0.fkExamEventID" name="candidateAnswers[0].fkExamEventID" type="hidden" value="12084"> <label class="radio"> <input id="optionsAns2" name="candidateAnswers[0].optionID" class="2" type="radio" value="72130"> 
+         <div class="question-wrap">
+          <p>No</p>
+         </div> </label> 
+       </div> 
+       <div class="controls mt-2"> 
+        <input id="candidateAnswers1.candidateExamItemID" name="candidateAnswers[1].candidateExamItemID" type="hidden" value="44790"> 
+        <input id="candidateAnswers1.fkcandidateID" name="candidateAnswers[1].fkcandidateID" type="hidden" value="4207615"> 
+        <input id="candidateAnswers1.fkItemID" name="candidateAnswers[1].fkItemID" type="hidden" value="1564816"> 
+        <input id="candidateAnswers1.candidateAnswerID" name="candidateAnswers[1].candidateAnswerID" type="hidden" value="0"> 
+        <input id="candidateAnswers1.fkCandidateExamID" name="candidateAnswers[1].fkCandidateExamID" type="hidden" value="3297265"> 
+        <input id="candidateAnswers1.fkExamEventID" name="candidateAnswers[1].fkExamEventID" type="hidden" value="12084"> <label class="radio"> <input id="optionsAns1" name="candidateAnswers[0].optionID" class="1" type="radio" value="72129"> 
+         <div class="question-wrap">
+          <p>Yes</p>
+         </div> </label> 
+       </div> 
+      </div> 
+     </div> 
+     <div class="action action-div-position-yn"> 
+      <div class="row"> 
+       <div class="col"> <button class="btn btn-lblue pull-left" name="Save" id="Save" type="submit">Save &amp; Next</button> <button id="markr" class="markr-sp" type="button"> <span class="btn markreview-btn "> <input id="cbReview" name="isMarkedForReview" type="checkbox" value="true"><input type="hidden" name="_isMarkedForReview" value="on"> <label for="cbReview">Mark for Review</label> </span> </button> 
+       </div> 
+       <div class="col d-flex justify-content-end mx-4"> 
+       </div> 
+      </div> <!-- 	     		<div id="markr"> --> <!-- 	     			<span class="btn markreview-btn "> --> <!-- 	       			</span> --> <!-- 	       		</div> --> 
+     </div> 
+    </div> 
+   </form> 
+  </div>  
+ </body>
+</html>

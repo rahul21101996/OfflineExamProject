@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"> 
+ <head> 
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>Exam Page</title> 
+  <link href="css/bootstrap.min.css" rel="stylesheet"> 
+  <link rel="stylesheet" href="css/template.css" type="text/css"> 
+  <link rel="stylesheet" href="css/selectFix.css" type="text/css"> <!--[if IE 7]>
+<style>
+.exam-info .exam-ins .span5 {margin-left:0}
+.exam-info .exam-ins .span7 .btn {margin-top: 4px; padding-top: 0; height:5px}
+.quick-ques > .btn {border:1px solid #ccc}
+</style>
+<![endif]--> 
+  <script src="js/jquery-3.7.1.min.js"></script> 
+  <script src="js/bootstrap.bundle.js"></script> 
+  <script src="js/RestrictActions.js"></script> 
+  <script src="js/Legends.js"></script> 
+  <script src="js/QuestionRender.js"></script> 
+  <script src="js/darkModeTheme.js"></script> 
+  <script>
+darkModeCheck();
+</script> 
+  <style>
+.action-div-position-yn{
+	position:fixed;
+	width: 90%;
+}
+</style> 
+ </head> 
+ <body class="exampage exampage-hgt"> 
+  <div class="main container-fluid bg1" style=" background-image: none;"> 
+   <input type="hidden" id="dbanscnt" name="dbanscnt" value="0"> 
+   <form id="frmQues" action="ProcessQuestion" method="POST"> 
+    <div class="inner-questions-area"> 
+     <input type="hidden" id="hidExt" name="hidExt" value="-1"> 
+     <input type="hidden" id="mode" name="mode" value="off"> 
+     <input type="hidden" id="itemStatus" name="itemStatus" value="NotAnswered"> 
+     <input type="hidden" id="curitemID" name="curitemID" value="1565001"> 
+     <input type="hidden" id="selectedLang" name="selectedLang" value="ec0f0fd4-dbe6-446b-be59-a6edea276479"> 
+     <input type="hidden" id="itemBankGroupID" name="itemBankGroupID" value="1"> 
+     <input type="hidden" id="difficultyLevel" name="difficultyLevel" value="Medium"> 
+     <input id="candidateExamItemID" name="candidateExamItemID" type="hidden" value="44794"> 
+     <input id="itype" name="item.Itemtype" value="MCMC" type="hidden" value=""> 
+     <input id="fkItemID" name="fkItemID" type="hidden" value="1565001"> 
+     <input type="hidden" id="sectionID" name="sectionID" value="0"> 
+     <input type="hidden" id="isLastItem" value="false"> 
+     <div class="question"> 
+      <div class="row"> 
+       <div class="col"> 
+        <div class="fw-medium"> <strong id="quesnoText">Question No. </strong> 
+        </div> 
+       </div> 
+       <div class="col d-flex justify-content-end"> 
+        <div class="pull-right"> <a id="btn-decrease" class="btn btn-mini btn-info btn-default2" href="#">A<sup>-</sup></a> <a id="btn-orig" class="btn btn-mini btn-info btn-default2" href="#">A</a> <a id="btn-increase" class="btn btn-mini btn-info btn-default2" href="#">A<sup>+</sup></a> 
+        </div> 
+       </div> 
+      </div> <!-- 		         <div class="pull-left"> --> <!-- 		       </div> --> <!-- 		       <div class="pull-right"> --> <!-- 				   <a id="btn-decrease" class="btn btn-mini btn-info btn-default2" href="#">A<sup>-</sup></a> --> <!-- 				   <a id="btn-orig" class="btn btn-mini btn-info btn-default2" href="#">A</a> --> <!-- 				   <a id="btn-increase" class="btn btn-mini btn-info btn-default2" href="#">A<sup>+</sup></a> --> <!-- 		       </div> --> 
+     </div> 
+     <div class="questiondiv scrollbar-outer"> 
+      <div id="ec0f0fd4-dbe6-446b-be59-a6edea276479" class="qdiv"> 
+       <p class="question-wrap"></p>
+       <p>Select all the images that represent renewable sources of energy.</p>
+       <p></p> 
+       <div class="controls mt-2"> 
+        <input id="candidateAnswers0.candidateExamItemID" name="candidateAnswers[0].candidateExamItemID" type="hidden" value="44794"> 
+        <input id="candidateAnswers0.fkcandidateID" name="candidateAnswers[0].fkcandidateID" type="hidden" value="4207615"> 
+        <input id="candidateAnswers0.fkItemID" name="candidateAnswers[0].fkItemID" type="hidden" value="1565001"> 
+        <input id="candidateAnswers0.candidateAnswerID" name="candidateAnswers[0].candidateAnswerID" type="hidden" value="0"> 
+        <input id="candidateAnswers0.fkCandidateExamID" name="candidateAnswers[0].fkCandidateExamID" type="hidden" value="3297676"> 
+        <input id="candidateAnswers0.fkExamEventID" name="candidateAnswers[0].fkExamEventID" type="hidden" value="12084"> <label class="checkbox"> <input id="optionsAns1" name="candidateAnswers[0].optionID" class="1" type="checkbox" value="72418"><input type="hidden" name="_candidateAnswers[0].optionID" value="on"> 
+         <div class="question-wrap">
+          <p>solar panel</p>
+         </div> <br> <img src="images/3bbd7e38-2cdf-4b67-a57b-e65d1f4850e7"> </label> 
+       </div> 
+       <div class="controls mt-2"> 
+        <input id="candidateAnswers1.candidateExamItemID" name="candidateAnswers[1].candidateExamItemID" type="hidden" value="44794"> 
+        <input id="candidateAnswers1.fkcandidateID" name="candidateAnswers[1].fkcandidateID" type="hidden" value="4207615"> 
+        <input id="candidateAnswers1.fkItemID" name="candidateAnswers[1].fkItemID" type="hidden" value="1565001"> 
+        <input id="candidateAnswers1.candidateAnswerID" name="candidateAnswers[1].candidateAnswerID" type="hidden" value="0"> 
+        <input id="candidateAnswers1.fkCandidateExamID" name="candidateAnswers[1].fkCandidateExamID" type="hidden" value="3297676"> 
+        <input id="candidateAnswers1.fkExamEventID" name="candidateAnswers[1].fkExamEventID" type="hidden" value="12084"> <label class="checkbox"> <input id="optionsAns3" name="candidateAnswers[1].optionID" class="3" type="checkbox" value="72420"><input type="hidden" name="_candidateAnswers[1].optionID" value="on"> 
+         <div class="question-wrap">
+          <p>hydroelectric dam</p>
+         </div> <br> <img src="images/c0c5099d-383b-46ad-aac7-79aa77e0706e"> </label> 
+       </div> 
+       <div class="controls mt-2"> 
+        <input id="candidateAnswers2.candidateExamItemID" name="candidateAnswers[2].candidateExamItemID" type="hidden" value="44794"> 
+        <input id="candidateAnswers2.fkcandidateID" name="candidateAnswers[2].fkcandidateID" type="hidden" value="4207615"> 
+        <input id="candidateAnswers2.fkItemID" name="candidateAnswers[2].fkItemID" type="hidden" value="1565001"> 
+        <input id="candidateAnswers2.candidateAnswerID" name="candidateAnswers[2].candidateAnswerID" type="hidden" value="0"> 
+        <input id="candidateAnswers2.fkCandidateExamID" name="candidateAnswers[2].fkCandidateExamID" type="hidden" value="3297676"> 
+        <input id="candidateAnswers2.fkExamEventID" name="candidateAnswers[2].fkExamEventID" type="hidden" value="12084"> <label class="checkbox"> <input id="optionsAns4" name="candidateAnswers[2].optionID" class="4" type="checkbox" value="72421"><input type="hidden" name="_candidateAnswers[2].optionID" value="on"> 
+         <div class="question-wrap">
+          <p>diesel generator</p>
+         </div> <br> <img src="images/28fa24bf-4c96-4d1f-b78d-0e27548d3a0f"> </label> 
+       </div> 
+       <div class="controls mt-2"> 
+        <input id="candidateAnswers3.candidateExamItemID" name="candidateAnswers[3].candidateExamItemID" type="hidden" value="44794"> 
+        <input id="candidateAnswers3.fkcandidateID" name="candidateAnswers[3].fkcandidateID" type="hidden" value="4207615"> 
+        <input id="candidateAnswers3.fkItemID" name="candidateAnswers[3].fkItemID" type="hidden" value="1565001"> 
+        <input id="candidateAnswers3.candidateAnswerID" name="candidateAnswers[3].candidateAnswerID" type="hidden" value="0"> 
+        <input id="candidateAnswers3.fkCandidateExamID" name="candidateAnswers[3].fkCandidateExamID" type="hidden" value="3297676"> 
+        <input id="candidateAnswers3.fkExamEventID" name="candidateAnswers[3].fkExamEventID" type="hidden" value="12084"> <label class="checkbox"> <input id="optionsAns2" name="candidateAnswers[3].optionID" class="2" type="checkbox" value="72419"><input type="hidden" name="_candidateAnswers[3].optionID" value="on"> 
+         <div class="question-wrap">
+          <p>windmill renewable energy</p>
+         </div> <br> <img src="images/d6ed6006-832f-4ca0-b781-3286f2d67ccc"> </label> 
+       </div> 
+      </div> 
+     </div> 
+     <div class="action action-div-position-yn"> 
+      <div class="row"> 
+       <div class="col"> <button class="btn btn-lblue pull-left" name="Save" id="Save" type="submit">Save &amp; Next</button> <button id="markr" class="markr-sp" type="button"> <span class="btn markreview-btn "> <input id="cbReview" name="isMarkedForReview" type="checkbox" value="true"><input type="hidden" name="_isMarkedForReview" value="on"> <label for="cbReview">Mark for Review</label> </span> </button> 
+       </div> 
+       <div class="col d-flex justify-content-end mx-4"> 
+       </div> 
+      </div> <!-- 		  		<div id="markr"> --> <!-- 		  			<span class="btn markreview-btn "> --> <!-- 		    			</span> --> <!-- 		    		</div> --> 
+     </div> 
+    </div> 
+   </form> 
+  </div>  
+ </body>
+</html>

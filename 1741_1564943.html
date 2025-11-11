@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en"> 
+ <head> 
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>Exam Page</title> 
+  <link href="css/bootstrap.min.css" rel="stylesheet"> 
+  <link rel="stylesheet" href="css/template.css" type="text/css"> 
+  <link rel="stylesheet" href="css/video-js.min.css" type="text/css"> 
+  <link rel="stylesheet" href="css/selectFix.css" type="text/css"> <!--[if IE 7]>
+<style>
+.exam-info .exam-ins .span5 {margin-left:0}
+.exam-info .exam-ins .span7 .btn {margin-top: 4px; padding-top: 0; height:5px}
+.quick-ques > .btn {border:1px solid #ccc}
+</style>
+<![endif]--> 
+  <script src="js/jquery-3.7.1.min.js"></script> 
+  <script src="js/bootstrap.bundle.js"></script> 
+  <script src="js/video.min.js"></script> 
+  <script src="js/oesplayer.js"></script> 
+  <script src="js/ckeditor.js"></script> 
+  <script src="js/RestrictActions.js"></script> 
+  <script src="js/Legends.js"></script> 
+  <script src="js/QuestionRender.js"></script> 
+  <script src="js/darkModeTheme.js"></script> 
+  <script>
+darkModeCheck();
+const isOfflineMode = true;
+function loadSubQuestion(fileName, button, callback) {
+    fetch(fileName)
+        .then(response => response.text())
+        .then(html => {
+            document.getElementById('subQuestionContainer').innerHTML = html;
+
+            // ✅ Set the question number dynamically
+            if (button) {
+                const qNumber = $(button).text().trim();
+                $('#spanQNo').text(qNumber);
+            }
+
+            // Clear previous selections (optional - only if needed)
+            $('#subQuestionContainer').find('input[type=radio], input[type=checkbox]').prop('checked', false);
+
+            // Highlight current sub-question link
+            if (button) {
+                $('a[id^=Sublnk]').removeClass('current');
+                $(button).addClass('current');
+            }
+
+            // ✅ Restore answer after loading HTML
+            if (typeof restorePreviousAnswerFromDB === 'function') {
+                restorePreviousAnswerFromDB();
+            }
+
+            // Call custom callback if passed
+            if (typeof callback === 'function') {
+                callback();
+            }
+        })
+        .catch(() => {
+            document.getElementById('subQuestionContainer').innerHTML = "Unable to load sub-question.";
+        });
+}
+
+/*document.addEventListener('DOMContentLoaded', function () {
+    const firstFileInput = document.getElementById('firstSubQuestionFile');
+    if (firstFileInput) {
+        const firstFile = firstFileInput.value;
+        if (firstFile) {
+            // Find the first sub-question link (assumed to be 'a' tag with id starting with Sublnk)
+            const firstSubLink = document.querySelector('a[id^="Sublnk"]');
+
+            // Call loadSubQuestion with the first link element as `button`
+            loadSubQuestion(firstFile, firstSubLink, function () {
+                getsetStatusCount();  // Optional: update status after loading
+            });
+        }
+    }
+});*/
+document.addEventListener('DOMContentLoaded', function () {
+    const subItemId = sessionStorage.getItem("reloadSubItemId");
+
+    if (subItemId) {
+        // we want SAME sub-question
+        sessionStorage.removeItem("reloadSubItemId");
+
+        const subLink = document.getElementById("Sublnk" + subItemId);
+        if (subLink) {
+            const fileName = subLink.getAttribute("data-offlinefile");
+            loadSubQuestion(fileName, subLink, function () {
+                 
+                getsetStatusCount();
+            });
+            return; //  stop here, don’t load first subQ
+        }
+    }
+
+    // 🔹 fallback: normal first sub-question
+    const firstFileInput = document.getElementById('firstSubQuestionFile');
+    if (firstFileInput) {
+        const firstFile = firstFileInput.value;
+        if (firstFile) {
+            const firstSubLink = document.querySelector('a[id^="Sublnk"]');
+            loadSubQuestion(firstFile, firstSubLink, function () {
+                getsetStatusCount();
+            });
+        }
+    }
+});
+
+
+</script> 
+  <style>
+body {
+  -webkit-user-select: none;  /* Chrome all / Safari all */
+  -moz-user-select: none;     /* Firefox all */
+  -ms-user-select: none;      /* IE 10+ */
+ 
+  /* No support for these yet, use at own risk */
+  -o-user-select: none;
+  user-select: none;
+}
+
+/* .oes_MMplayer_1-dimensions {
+    width: 100%;
+    height: 80px;
+}
+/*
+.video-js .vjs-big-play-button { 
+    font-size: 1.5em;
+    line-height: 1.5em;
+    height: 1.5em;
+    width: 2.5em;
+    top: 60px;
+    left: 30px;
+}
+*/
+/* .video-js .custom-title-component{
+	width: 100%;
+    background-color: #ddd;
+	cursor: default;
+    text-align: left;
+	font-weight: bold;
+	border-top: none;
+	color: #666;
+	font-family: Verdana, Arial, sans-serif;
+	line-height: 1.6;
+}	
+
+ .video-js {
+    border: 1px solid #009be3;
+    background-color: #eee;
+}
+.custom-title-component .title-text {
+    font-weight: bold;
+    margin: 0;
+    padding: 2px;
+    
+}
+.jp-audio, .jp-audio-stream, .jp-video {
+    font-size: 16px;
+    font-family: Verdana, Arial, sans-serif;
+    line-height: 1.6;
+    color: #666;
+    border: 1px solid #009be3;
+    background-color: #eee;
+}
+
+.always-visible-controls .vjs-control-bar {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transition: none !important;
+}
+
+.always-visible-controls .vjs-control-bar:hover {
+    opacity: 1 !important;
+}  */
+
+.video-js .custom-title-component{
+    background-color: #ddd;
+	color: #666;
+	font-family: Verdana, Arial, sans-serif;
+	line-height: 1.6;
+}	
+
+.custom-title-component .title-text {
+    font-weight: bold;
+    padding: 2px;
+}
+
+.mediapAudiolayer .video-js {
+  position: relative;
+  width: 100%;
+  height: 0;
+  min-height: 88px;
+  border: 1px solid #009be3;
+  background-color: #eee;
+}
+
+.mediapAudiolayer .video-js .vjs-control-bar {
+	display: flex;
+}
+
+.mediapAudiolayer .video-js .vjs-control-bar:active {
+    display: flex;
+}
+
+.mediapAudiolayer .video-js .vjs-big-play-button {
+	display: none;
+}
+
+.always-visible-controls .vjs-control-bar {
+    opacity: 1 !important;
+    visibility: visible !important;
+   	transition: none !important;
+}
+  
+
+</style> 
+ </head> 
+ <body class="exampage exampage-hgt"> 
+  <div class="main qt-sub-question-scroll-area container-fluid bg1" style=" background-image: none;"> 
+   <input type="hidden" id="dbanscnt" name="dbanscnt" value="0"> 
+   <form id="frmQues" action="ProcessQuestion" method="POST"> 
+    <div class="inner-questions-area"> 
+     <input type="hidden" id="hidExt" name="hidExt" value="-1"> 
+     <input type="hidden" id="itemStatus" name="itemStatus" value="NotAnswered"> 
+     <input type="hidden" id="curitemID" name="curitemID" value="1564943"> 
+     <input type="hidden" id="selectedLang" name="selectedLang" value="ec0f0fd4-dbe6-446b-be59-a6edea276479"> 
+     <input type="hidden" id="itemBankGroupID" name="itemBankGroupID" value="1"> 
+     <input type="hidden" id="difficultyLevel" name="difficultyLevel" value="Medium"> 
+     <input id="candidateExamItemID" name="candidateExamItemID" type="hidden" value="44759"> 
+     <input id="fkCandidateExamID" name="fkCandidateExamID" type="hidden" value="3297383"> 
+     <input id="fkCandidateID" name="fkCandidateID" type="hidden" value="4207615"> 
+     <input id="fkItemID" name="fkItemID" type="hidden" value="1564943"> 
+     <input id="fkParentItemID" name="fkParentItemID" type="hidden" value=""> 
+     <input id="itype" name="item.Itemtype" value="CMPSMQT" type="hidden" value=""> 
+     <input type="hidden" id="sectionID" name="sectionID" value="0"> 
+     <input type="hidden" id="isLastItem" value="false"> 
+     <div class="question"> 
+      <div class="row"> 
+       <div class="col"> 
+        <div class="fw-medium"> <strong id="quesnoText">Question No. </strong> 
+        </div> 
+       </div> 
+       <div class="col d-flex justify-content-end"> 
+        <div class="pull-right"> <a id="btn-decrease" class="btn btn-mini btn-info btn-default2" href="#">A<sup>-</sup></a> <a id="btn-orig" class="btn btn-mini btn-info btn-default2" href="#">A</a> <a id="btn-increase" class="btn btn-mini btn-info btn-default2" href="#">A<sup>+</sup></a> 
+        </div> 
+       </div> 
+      </div> 
+     </div> 
+     <div class="questiondiv"> 
+      <div class="palette1"> 
+       <div class="quick-ques1 cmpsmqtsubpallet" style="padding: 4px">
+         Sub-Questions: <a href="javascript:void(0);" data-offlinefile="1741_1564943_sub_1564944.html" id="Sublnk1564944" class="btn btn-mini btn-red"> 1 </a> <a href="javascript:void(0);" data-offlinefile="1741_1564943_sub_1564945.html" id="Sublnk1564945" class="btn btn-mini btn-red"> 2 </a> <a href="javascript:void(0);" data-offlinefile="1741_1564943_sub_1564946.html" id="Sublnk1564946" class="btn btn-mini btn-red"> 3 </a> <a href="javascript:void(0);" data-offlinefile="1741_1564943_sub_1564947.html" id="Sublnk1564947" class="btn btn-mini btn-red"> 4 </a> 
+       </div> 
+      </div> 
+      <div id="ec0f0fd4-dbe6-446b-be59-a6edea276479" class="qdiv"> 
+       <div class="cq-holder cmpsmqtnopad clearfix"> 
+        <div class="row"> 
+         <div class="col-sm-6"> 
+          <div class="comprehension scrollbar-outer"> 
+           <p class="question-wrap"></p>
+           <p>Audio communication remains a vital form of interaction, particularly in situations where visual contact is not possible or required. It is widely used in podcasts, voice messages, customer support calls, and audio books. One of the major advantages of audio is its convenience—it allows multitasking and does not require the listener’s full visual attention. Many educational platforms also offer audio lectures for flexible learning. However, audio-only communication can sometimes lead to misunderstandings due to the lack of visual cues like facial expressions and gestures. Despite this, it continues to be a powerful tool in information dissemination.</p>
+           <p></p> 
+           <div id="MMplayer_1" class="mediapAudiolayer" data-mediamode="exam" data-mediatype="audio" data-mediaurl="media/3a3ae405-6085-4960-9491-8abebd6384f3.mp3" data-mediaext="mp3" data-medialoadonready="true" data-mediatitle="Read the questions below. Once you have read the questions, press PLAY to listen to the recording. You may listen to each recording 10 times only. Once you have heard the recording 10 times, you will not be able to listen to it again."></div> 
+          </div> 
+         </div> 
+         <input type="hidden" id="firstSubQuestionFile" value="1741_1564943_sub_1564944.html"> 
+         <div class="col-sm-6"> 
+          <div id="subQuestionContainer"> 
+          </div> 
+         </div> 
+        </div> 
+       </div> 
+      </div> 
+     </div> 
+     <div class="action"> 
+      <div class="row"> 
+       <div class="col"> <button class="btn btn-lblue pull-left" name="SaveLoadNextSub" id="Save" type="submit">Save &amp; Next</button> <button id="markr" class="markr-sp" type="button"> <span class="btn markreview-btn "> <input id="cbReview" name="candidateSubItemAssociation.isMarkedForReview" type="checkbox" value="true"><input type="hidden" name="_candidateSubItemAssociation.isMarkedForReview" value="on"> <label for="cbReview">Mark for Review</label> </span> </button> 
+       </div> 
+       <div class="col d-flex justify-content-end mx-4"> <button class="btn btn-lblue pull-right" name="Reset" id="Reset" type="submit">Reset</button> <button class="ms-2 btn btn-lblue pull-right" name="SkipLoadNextSub" id="Skip" type="button" onclick="window.parent.skipThis()">Skip</button> 
+       </div> 
+      </div> 
+     </div> 
+    </div> 
+   </form> 
+  </div>  
+ </body>
+</html>

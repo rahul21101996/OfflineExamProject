@@ -1,0 +1,124 @@
+<!doctype html>
+<html dir="ltr" lang="en"> <!--<![endif]-->
+ <head>
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/OES-CLIENTWeb/resources/images/favicon.ico">
+  <link rel="stylesheet" href="css/custom.css" type="text/css">
+  <link rel="stylesheet" href="css/selectFix.css" type="text/css"> <!-- Added By Apoorv -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/template.css" type="text/css">
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/equalize.min.js"></script>
+  <script src="js/bootstrap.bundle.js"></script>
+  <script>
+$(document).ajaxStart(function() {
+    $('#ajaxLoading').show();
+});
+ 
+$(document).ajaxSuccess(function() {
+  $('#ajaxLoading').hide();
+});
+ 
+$(document).ajaxError(function() {
+  $('#ajaxLoading').hide();
+    alert('Error in fetching data.');
+});
+  $(document).ready(function() {  
+    /* if(navigator.userAgent.search('MOSB') >= 0){
+        $('select').each(function(){
+          $(this).fixCEFSelect();
+        });
+    } */
+  });
+/*  function playaudio(){
+    $('#oes_MMplayer_1').jPlayer("play");
+  } */
+</script>
+  <title>Login</title>
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script type="text/javascript">
+$(document).ready(function(){  
+    if(window != window.parent && window.parent.opener && !window.parent.opener.closed)
+    {
+      window.parent.opener.location.href = window.location.href;
+      window.parent.close();
+    }
+    else if(window != window.parent && window.parent.opener==null)
+    {
+      window.parent.location.href = window.location.href;
+    }
+    else if(window == window.parent && window.parent.opener && !window.parent.opener.closed)
+    {
+      window.opener.location.href = window.location.href;
+      window.close();
+    }
+   
+    var eraParamsClient = $("#eraParamsClient").val();
+    if (eraParamsClient === "true") {  
+        if (navigator.userAgent.search('MOSB') >= 0 && typeof js != "undefined") {          
+            js.callForCloseERALoginBrowser(); // call this function when logout btn click
+        }
+    }
+   
+    fetch('/logout', {
+      method: 'POST',
+      credentials: 'include'
+    }).then(res => res.json())
+      .then(data => {
+      if (data.success) {
+        // Redirect to login or show a message
+       console.log("logged out");
+      }
+      });
+ 
+});
+</script>
+ </head>
+ <body>
+  <div class="main-holder">
+   <div id="header-top"></div>
+   <div id="ajaxLoading" class="ajaxLoading">
+    <img class="centered-img" src="images/ajaxload.svg">
+   </div>
+   <div class="container">
+    <div class="row">
+     <div class="col-md-12">
+      <div class="card-login">
+       <div class="cl-media border-bottom m-2">
+        <img src="images/261_mkcloeslogo.png" alt="ExamLive" width="149" height="47">
+       </div> <!-- <script type="text/javascript">
+  $(document).ready(function(){
+    $('.close').click(function(){
+      $('#system-message').css('display','none');
+    });
+  });
+</script>  --> <!-- Main content Include -->
+       <input type="hidden" name="eraParamsClient" id="eraParamsClient" value="">
+       <div class="text-center h-260">
+        <h4 class="pt-95">You have been logged out successfully.</h4>
+       </div>
+       <hr>
+       <p class="version text-center h-260"> <b> <a class="float-start" href="../login/eventSelection">Candidate Login</a> <span class="float-end"> Version : 11.1 </span> </b> </p>
+      </div>
+     </div>
+    </div>
+   </div>
+   <footer id="footer-simple">
+    <div class="container">
+     <div class="row">
+      <div class="col">
+        Copyright © &nbsp;&nbsp; 2024 Maharashtra Knowledge Corporation Limited. All Rights Reserved. 0.1
+      </div>
+      <div class="col-auto"> <a class="" href="#"> <button id="to-top" type="button" class="btn btn-dark btn-up">
+         <svg viewbox="0 0 512 512">
+          <path d="M244.7 116.7c6.2-6.2 16.4-6.2 22.6 0l192 192c6.2 6.2 6.2 16.4 0 22.6s-16.4 6.2-22.6 0L256 150.6 75.3 331.3c-6.2 6.2-16.4 6.2-22.6 0s-6.2-16.4 0-22.6l192-192z" />
+         </svg> </button> </a> <a class="" href="../adminLogin/loginpage">Administrator</a>
+      </div>
+     </div>
+    </div>
+   </footer>
+  </div>
+ </body>
+</html>

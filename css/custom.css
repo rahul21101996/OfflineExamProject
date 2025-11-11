@@ -1,0 +1,1788 @@
+
+/*Candidate dashboard css*/
+.cand-info-color{
+	color: #297DBC !important;
+}
+
+.cand-word-wrap{
+	word-wrap: break-word !important;
+}
+
+.tab_text {
+	text-transform: uppercase;
+	font-weight: normal;
+	text-shadow: 1px 1px 0 #ffffff;
+	font-size: 1.071em;
+}
+
+.label-attempt {
+	background-color: #fff;
+	padding: 1px 2px;
+	color: #666;
+	border: solid 1px;
+	border-color: #666;
+	text-shadow: 0 0px 0 rgba(0, 0, 0, 0);
+	font-weight: normal;
+}
+
+.dashboardform{
+	display: inline-block;
+	margin:0px;
+}
+/*Candidate dashboard css end*/
+
+/*instructions css start*/
+.imgDevice:hover {
+	cursor: pointer;
+	background: #ff4d4d;
+	border-radius: 10px;
+	-webkit-border-radius: 10px;
+	-moz-border-radius: 10px;
+	-webkit-transition: 500ms linear 0s;
+	-moz-transition: 500ms linear 0s;
+	-o-transition: 500ms linear 0s;
+	transition: 500ms linear 0s;
+}
+
+.redText {
+    color: red;
+    padding: 10px 10px;
+}
+/*instructions css end*/
+
+/*eventPage and candidate login page*/
+.eventheight{
+	height:150px !important;
+}
+
+/* .eventcolor{
+	color:#ec3a0f !important;
+} */
+
+
+
+/* Changes done by Apoorv */
+
+/* candidateSync.jsp */
+
+.form-horizontal .control-group:nth-child(2n) {
+    background-color: transparent;
+}
+.form-horizontal .control-group {
+    background-color: transparent;
+}
+/* .nav-tabs > li > a {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  line-height: 20px;
+  border: 1px solid #ddd;
+  -webkit-border-radius: 4px 4px 0 0;
+  -moz-border-radius: 4px 4px 0 0;
+  border-radius: 4px 4px 0 0;
+  background-color: #eeeeee;
+} */
+.disabled {
+   pointer-events: none;
+   cursor: default;
+}
+
+.dropdown-width{
+	width:47%;
+}
+
+/* SyncExamData.jsp */
+
+
+
+.nav-tabs > li > a {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  line-height: 20px;
+  border: 1px solid #ddd;
+  -webkit-border-radius: 4px 4px 0 0;
+  -moz-border-radius: 4px 4px 0 0;
+  border-radius: 4px 4px 0 0;
+  background-color: #eeeeee;
+}
+.disabled {
+   pointer-events: none;
+   cursor: default;
+}
+
+/* ExamActivity.jsp  */
+.input-mini {
+  width: 50px;
+}
+
+/*newSupervisorPasswordChange.jsp*/
+
+.notfound{
+  display: none;
+}
+
+
+/* resetSupervisorPwd.jsp */
+.error {
+	color: red;
+}
+
+.popover {
+	font-size: 14px;
+}
+
+/* resetExamStatus.jsp */
+.input-mini {
+  width: 50px;
+}
+
+/* dbBackuplist.jsp*/
+.imageSize{
+height: 40px;
+width: 40px;
+}
+.imageSizeRes{
+height: 32px;
+width: 32px;
+}
+
+/* presentAbsentReport */
+.top-buffer {
+	margin-top: 0px;
+}
+
+
+/*Added By Apoorv  */
+
+/*allTestsAnalysis.jsp*/
+
+.widget-content-highlight {
+	background: #a3d48e;
+}
+
+.activemonth {
+	background: #a3d48e;
+}
+
+.activemonth h4 {
+	color: #345b23;
+}
+
+.widget-content {
+	height: 85px;
+}
+
+/* questionByquestion.jsp */
+ /*img.resize {
+ 	height: auto;
+ 	width: 50px;
+ }
+
+ img.resize {
+ 	height: 50px;
+ 	width: auto;
+ }*/
+
+  a.disablelink:hover {
+    color: #333;
+    background-color: #E6E6E6;
+}
+ .roundAnalysis {border-radius:50%; border:1px solid #A8A8A8  ;
+  background-color: #A8A8A8  ;
+    }
+ .lineColor
+{
+border-color: #3A87AD;
+}
+/* .tab-content {
+    overflow: inherit;
+} */
+
+.quick-ques-class{
+	height:auto;
+	overflow:hidden;
+}
+
+.w-40{
+	width:40px;
+}
+
+
+
+.w-150{
+	width:150px;
+}
+
+/* Added by Apoorv */
+.w-60{
+	width:60px;
+}
+
+.w-5-percent{
+	width:5%;
+}
+
+.w-10-percent{
+	width:10%;
+}
+
+.w-15-percent{
+	width:15%;
+}
+
+.w-60-percent{
+	width:60%;
+}
+
+.w-22-percent{
+	width:22%;
+}
+
+
+.w-15-percent {
+	width:15%;
+}
+
+.h-150{
+	max-height:150px;
+}
+
+.h-800{
+	max-height:800px;
+}
+.h-600{
+	max-height: 600px;
+}
+
+/* Candidate Profiling Test Report */
+.
+/*****/
+
+
+/*templateCandidateSummaryReport css end*/
+#tblCsr{
+	page-break-before : always;
+}
+
+.titles{
+	background-color: #CCCCCC;
+}
+
+.tcsr-tbl-tr-td-th {
+    border: 0.5px solid #707070;
+    border-collapse: collapse;
+    padding: 5px;
+}
+
+.tcsr-tbl {
+   margin-top: 20px;
+}
+
+.normaltext
+{
+	margin: 5px;
+	font-size: 14px;
+	line-height: 20px;
+	display:block;
+}
+/*templateCandidateSummaryReport css end*/
+
+/*homepage.jsp in candidateModule page start*/
+.homepage-a {
+	cursor: pointer;
+}
+
+
+
+.label-attempt {
+	background-color: #fff;
+	padding: 1px 2px;
+	color: #666;
+	border: solid 1px;
+	border-color: #666;
+	text-shadow: 0 0px 0 rgba(0, 0, 0, 0);
+	font-weight: normal;
+}
+
+.dashboardform{
+	display: inline-block;
+	margin:0px;
+}
+/*homepage.jsp in candidateModule page end*/
+
+/*logout.jsp in common/login start*/
+.pt-95 {
+    padding-top: 95px;
+}
+
+.pt-45 {
+    padding-top: 95px;
+}
+
+.h-260 {
+    height: 260px;
+}
+/*logout.jsp in common/login end*/
+
+/*aaiTestReport En/Mr start*/
+  @media print {
+  #printbtn {
+    display: none;
+  }
+  #backbtn{
+  display: none;
+  }
+}
+.m-b-10{
+	margin-bottom:10px;
+}
+.m-t-10{
+	margin-top:10px;
+}
+
+.m-l-10{
+	margin-left: 10px;
+}
+
+/*aaiTestReport En/Mr end*/
+
+/*viewScore solo/exam start*/
+
+.th-bg-c1{
+	background-color: #E6E6E6;
+}
+.tr-bg-c2{
+	background-color: #FBFBFB;
+}
+
+#modal-LogCandidate {
+    top: 10%;
+}
+
+#modal-LogCandidate{
+    position: fixed;
+    top: 10%;
+    left: 35%;
+    z-index: 1050;
+    width: 920px;
+    margin-left: -280px;
+    background-color: #ffffff;
+    border: 1px solid #999;
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    *border: 1px solid #999;
+    -webkit-border-radius: 6px;
+    -moz-border-radius: 6px;
+    border-radius: 6px;
+    -webkit-box-shadow: 0 3px 7px rgba(0, 0, 0, 0.3);
+    -moz-box-shadow: 0 3px 7px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 3px 7px rgba(0, 0, 0, 0.3);
+    -webkit-background-clip: padding-box;
+    -moz-background-clip: padding-box;
+    background-clip: padding-box;
+    outline: none;
+}
+
+/*viewScore solo/exam end*/
+
+/*printScoreCard solo/exam end*/
+.featureList, .featureList ul {
+  margin-top: 0;
+  padding-left: 2em;
+  list-style-type: none;
+}
+.featureList li:before {
+  position: absolute;
+  margin-left: -1.3em;
+  font-weight: bold;
+}
+.featureList li:before {
+  content: "\2713";
+}
+.page {
+	width: 20cm;
+	min-height: 29.7cm;
+	padding: 2cm;
+	margin: 2cm;
+	margin-right: 2cm;
+	margin-left: 2cm;
+	/* border: 1px #D3D3D3 solid; */
+	/* border-radius: 5px; */
+	background: white;
+	/* box-shadow: 0 0 5px rgba(0, 0, 0, 0.1); */
+}
+
+.printsc-body{
+ 	background-color: white;
+ 	padding-right: 10px;
+ 	padding-left: 10px;
+}
+.printsc-bp-15{
+	border:1px solid black;
+	padding: 15px;
+}
+.printsc-div-bpm-10{
+	margin: 10px;
+	border:1px solid black;
+	padding: 1px;
+}
+.printsc-div-hwbcp{
+	height: 35px;
+	width: 100%;
+	background-color: #ED7D31;
+	padding-top: 12px;
+}
+.w-50percent{
+	width: 50%;
+}
+.printsc-tbl-mw{
+	width: 100%;
+	margin-bottom: 5px;
+}
+
+.printsc-tbl-hw{
+	width: 100%;
+	height: 25%;
+}
+
+.verify-span{
+	padding-left: 6px;
+	font-weight: bold;
+}
+/*printScoreCard solo/exam end*/
+
+
+.bodyChatWindow {
+	-webkit-user-select: none; /* Chrome all / Safari all */
+	-moz-user-select: none; /* Firefox all */
+	-ms-user-select: none; /* IE 10+ */
+	/* No support for these yet, use at own risk */
+	-o-user-select: none;
+	user-select: none;
+}
+
+
+/* .imageSize{
+height: 40px;
+width: 40px;
+}
+.imageSizeRes{
+height: 32px;
+width: 32px;
+} */
+#search {
+ position: relative;
+margin-top: 0px;
+padding-left: 12px;
+float: none;
+margin-bottom: 0px;
+margin-right: 5px;
+}
+
+/* .error {
+	color: red;
+} */
+
+a:hover {
+	text-decoration: none;
+}
+.colorCode1{
+color: #007251;
+}
+.colorCode3{
+"color: #297dbc;
+}
+.lineHeight10{
+line-height: 10px;
+}
+.lineHeight20{
+line-height: 20px;
+}
+
+/* .panel-primary {
+border-color: #4e9ea3;
+} */
+.table-mb-12 {
+margin-bottom: 12px;
+}
+/*
+.panel {
+padding-bottom:0.6px;
+padding-top:5px;
+padding-left:10px;
+padding-right:10px;
+margin-bottom: 20px;
+background-color: white;
+border: 1px solid #DDD;
+border-radius: 10px;
+border-color: #4e9ea3;
+-webkit-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+}
+.panel-title {
+margin-top: 0;
+margin-bottom: 0;
+font-size: 17.5px;
+font-weight: 500;
+}
+.panel-primary .panel-heading {
+color: white;
+background-color: #4e9ea3;
+border-color: #4e9ea3;
+}
+.panel-heading {
+padding: 10px 15px;
+margin: -15px -11px 15px;
+background-color: whiteSmoke;
+border-bottom: 1px solid #DDD;
+border-top-right-radius: 12px;
+border-top-left-radius: 12px;
+}*/
+.resize-cr {
+	height: 105px;
+	width: auto;
+}
+
+.panel-cr {
+	padding-bottom: 5px;
+	padding-top: 5px;
+	padding-left: 10px;
+	padding-right: 10px;
+	margin-bottom: 10px;
+	background-color: white;
+	border: 1px solid #DDD;
+	border-radius: 13px;
+	border-color: #428BCA;
+	-webkit-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+}
+.panel-primary-cr{
+	border-color: #428BCA;
+	border: 2px solid #0174DF;
+}
+.outerPanel{
+	margin-left: 5%;
+	margin-right: 5%;
+	margin-top: 5%;
+	margin-bottom: 10px;
+	border: 4px solid #FFB226;
+	padding-bottom: 5px;
+	padding-top: 5px;
+	padding-left: 10px;
+	padding-right: 10px;
+	background-color: white;
+}
+.custom-fs-13pt {
+  font-size: 13pt;
+}
+.colorCode4{
+ color:#40B240;
+}
+.colorCode5{
+color:#6666FF;
+}
+.custom-lh-fs {
+  line-height: normal;
+  font-size: 9.5px;
+}
+.margin-top-9{
+margin-top:9%;
+}
+
+
+.dropdown-menu .mm-active .mm-link {
+    color: rgb(255 255 255 / 75%);
+    background-color: rgb(var(--primary-400));
+    box-shadow: 0 0 0 1px rgba(0,0,0,.1);
+    border-radius: 6px;
+}
+
+.dropdown-menu .mm-link {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+=======
+
+/*Candidate dashboard css*/
+.cand-info-color{
+	color: #297DBC !important;
+}
+
+.cand-word-wrap{
+	word-wrap: break-word !important;
+}
+
+
+
+.label-attempt {
+	background-color: #fff;
+	padding: 1px 2px;
+	color: #666;
+	border: solid 1px;
+	border-color: #666;
+	text-shadow: 0 0px 0 rgba(0, 0, 0, 0);
+	font-weight: normal;
+}
+
+.dashboardform{
+	display: inline-block;
+	margin:0px;
+}
+/*Candidate dashboard css end*/
+
+/*eventPage and candidate login page*/
+.eventheight{
+	height:150px !important;
+}
+
+/* .eventcolor{
+	color:#ec3a0f !important;
+} */
+
+
+/* Changes done by Apoorv */
+
+/* candidateSync.jsp */
+
+.form-horizontal .control-group:nth-child(2n) {
+    background-color: transparent;
+}
+.form-horizontal .control-group {
+    background-color: transparent;
+}
+/* .nav-tabs > li > a {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  line-height: 20px;
+  border: 1px solid #ddd;
+  -webkit-border-radius: 4px 4px 0 0;
+  -moz-border-radius: 4px 4px 0 0;
+  border-radius: 4px 4px 0 0;
+  background-color: #eeeeee;
+} */
+.disabled {
+   pointer-events: none;
+   cursor: default;
+}
+
+.dropdown-width{
+	width:47%;
+}
+
+/* SyncExamData.jsp */
+
+
+
+.nav-tabs > li > a {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  line-height: 20px;
+  border: 1px solid #ddd;
+  -webkit-border-radius: 4px 4px 0 0;
+  -moz-border-radius: 4px 4px 0 0;
+  border-radius: 4px 4px 0 0;
+  background-color: #eeeeee;
+}
+.disabled {
+   pointer-events: none;
+   cursor: default;
+}
+
+/* ExamActivity.jsp  */
+.input-mini {
+  width: 50px;
+}
+
+/*newSupervisorPasswordChange.jsp*/
+
+.notfound{
+  display: none;
+}
+
+
+/* resetSupervisorPwd.jsp */
+.error {
+	color: red;
+}
+
+.popover {
+	font-size: 14px;
+}
+
+/* resetExamStatus.jsp */
+.input-mini {
+  width: 50px;
+}
+
+/* dbBackuplist.jsp*/
+.imageSize{
+height: 40px;
+width: 40px;
+}
+.imageSizeRes{
+height: 32px;
+width: 32px;
+}
+
+/* presentAbsentReport */
+.top-buffer {
+	margin-top: 0px;
+}
+
+
+/*Added By Apoorv  */
+
+/*allTestsAnalysis.jsp*/
+
+.widget-content-highlight {
+	background: #a3d48e;
+}
+
+.activemonth {
+	background: #a3d48e;
+}
+
+.activemonth h4 {
+	color: #345b23;
+}
+
+.widget-content {
+	height: 85px;
+}
+
+/* questionByquestion.jsp */
+ /*img.resize {
+ 	height: auto;
+ 	width: 50px;
+ }
+
+ img.resize {
+ 	height: 50px;
+ 	width: auto;
+ }*/
+
+  a.disablelink:hover {
+    color: #333;
+    background-color: #E6E6E6;
+}
+ .roundAnalysis {border-radius:50%; border:1px solid #A8A8A8  ;
+  background-color: #A8A8A8  ;
+    }
+ .lineColor
+{
+border-color: #3A87AD;
+}
+/* .tab-content {
+    overflow: inherit;
+} */
+
+.quick-ques-class{
+	height:auto;
+	overflow:hidden;
+}
+
+.w-40{
+	width:40px;
+}
+
+
+
+.w-150{
+	width:150px;
+}
+
+/* Added by Apoorv */
+.w-60{
+	width:60px;
+}
+
+.w-5-percent{
+	width:5%;
+}
+
+.w-10-percent{
+	width:10%;
+}
+
+.w-15-percent{
+	width:15%;
+}
+
+.w-60-percent{
+	width:60%;
+}
+
+.w-22-percent{
+	width:22%;
+}
+
+
+.w-15-percent{
+	width:15%;
+}
+
+.h-150{
+	max-height:150px;
+}
+
+.h-800{
+	max-height:800px;
+}
+.h-600{
+	max-height: 600px;
+}
+
+/* Candidate Profiling Test Report */
+.
+/*****/
+
+
+/*templateCandidateSummaryReport css end*/
+#tblCsr{
+	page-break-before : always;
+}
+
+.titles{
+	background-color: #CCCCCC;
+}
+
+.tcsr-tbl-tr-td-th {
+    border: 0.5px solid #707070;
+    border-collapse: collapse;
+    padding: 5px;
+}
+
+.tcsr-tbl {
+   margin-top: 20px;
+}
+
+.normaltext
+{
+	margin: 5px;
+	/*font-family:APARAJ,ARAB;   Helvetica Neue, Helvetica, Arial, sans-serif; */
+	font-size: 14px;
+	line-height: 20px;
+	display:block;
+}
+/*templateCandidateSummaryReport css end*/
+
+/*homepage.jsp in candidateModule page start*/
+.homepage-a {
+	cursor: pointer;
+}
+
+
+
+.label-attempt {
+	background-color: #fff;
+	padding: 1px 2px;
+	color: #666;
+	border: solid 1px;
+	border-color: #666;
+	text-shadow: 0 0px 0 rgba(0, 0, 0, 0);
+	font-weight: normal;
+}
+
+.dashboardform{
+	display: inline-block;
+	margin:0px;
+}
+/*homepage.jsp in candidateModule page end*/
+
+/*logout.jsp in common/login start*/
+.pt-95 {
+    padding-top: 95px;
+}
+
+.pt-45 {
+    padding-top: 95px;
+}
+
+.h-260 {
+    height: 260px;
+}
+/*logout.jsp in common/login end*/
+
+/*aaiTestReport En/Mr start*/
+  @media print {
+  #printbtn {
+    display: none;
+  }
+  #backbtn{
+  display: none;
+  }
+}
+.m-b-10{
+	margin-bottom:10px;
+}
+.m-t-10{
+	margin-top:10px;
+}
+
+.m-l-10{
+	margin-left: 10px;
+}
+
+/*aaiTestReport En/Mr end*/
+
+/*viewScore solo/exam start*/
+
+.th-bg-c1{
+	background-color: #E6E6E6;
+}
+.tr-bg-c2{
+	background-color: #FBFBFB;
+}
+
+#modal-LogCandidate {
+    top: 10%;
+}
+
+#modal-LogCandidate{
+    position: fixed;
+    top: 10%;
+    left: 35%;
+    z-index: 1050;
+    width: 920px;
+    margin-left: -280px;
+    background-color: #ffffff;
+    border: 1px solid #999;
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    *border: 1px solid #999;
+    -webkit-border-radius: 6px;
+    -moz-border-radius: 6px;
+    border-radius: 6px;
+    -webkit-box-shadow: 0 3px 7px rgba(0, 0, 0, 0.3);
+    -moz-box-shadow: 0 3px 7px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 3px 7px rgba(0, 0, 0, 0.3);
+    -webkit-background-clip: padding-box;
+    -moz-background-clip: padding-box;
+    background-clip: padding-box;
+    outline: none;
+}
+
+/*viewScore solo/exam end*/
+
+/*printScoreCard solo/exam end*/
+.featureList, .featureList ul {
+  margin-top: 0;
+  padding-left: 2em;
+  list-style-type: none;
+}
+.featureList li:before {
+  position: absolute;
+  margin-left: -1.3em;
+  font-weight: bold;
+}
+.featureList li:before {
+  content: "\2713";
+}
+.page {
+	width: 20cm;
+	min-height: 29.7cm;
+	padding: 2cm;
+	margin: 2cm;
+	margin-right: 2cm;
+	margin-left: 2cm;
+	/* border: 1px #D3D3D3 solid; */
+	/* border-radius: 5px; */
+	background: white;
+	/* box-shadow: 0 0 5px rgba(0, 0, 0, 0.1); */
+}
+
+.printsc-body{
+ 	background-color: white;
+ 	padding-right: 10px;
+ 	padding-left: 10px;
+}
+.printsc-bp-15{
+	border:1px solid black;
+	padding: 15px;
+}
+.printsc-div-bpm-10{
+	margin: 10px;
+	border:1px solid black;
+	padding: 1px;
+}
+.printsc-div-hwbcp{
+	height: 35px;
+	width: 100%;
+	background-color: #ED7D31;
+	padding-top: 12px;
+}
+.w-50percent{
+	width: 50%;
+}
+.printsc-tbl-mw{
+	width: 100%;
+	margin-bottom: 5px;
+}
+
+.printsc-tbl-hw{
+	width: 100%;
+	height: 25%;
+}
+
+.verify-span{
+	padding-left: 6px;
+	font-weight: bold;
+}
+/*printScoreCard solo/exam end*/
+
+
+.bodyChatWindow {
+	-webkit-user-select: none; /* Chrome all / Safari all */
+	-moz-user-select: none; /* Firefox all */
+	-ms-user-select: none; /* IE 10+ */
+	/* No support for these yet, use at own risk */
+	-o-user-select: none;
+	user-select: none;
+}
+
+
+/* .imageSize{
+height: 40px;
+width: 40px;
+}
+.imageSizeRes{
+height: 32px;
+width: 32px;
+} */
+#search {
+ position: relative;
+margin-top: 0px;
+padding-left: 12px;
+float: none;
+margin-bottom: 0px;
+margin-right: 5px;
+}
+
+/* .error {
+	color: red;
+} */
+
+a:hover {
+	text-decoration: none;
+}
+.colorCode1{
+color: #007251;
+}
+.colorCode3{
+"color: #297dbc;
+}
+.lineHeight10{
+line-height: 10px;
+}
+.lineHeight20{
+line-height: 20px;
+}
+
+/* .panel-primary {
+border-color: #4e9ea3;
+} */
+.table-mb-12 {
+margin-bottom: 12px;
+}
+/*
+.panel {
+padding-bottom:0.6px;
+padding-top:5px;
+padding-left:10px;
+padding-right:10px;
+margin-bottom: 20px;
+background-color: white;
+border: 1px solid #DDD;
+border-radius: 10px;
+border-color: #4e9ea3;
+-webkit-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+}
+.panel-title {
+margin-top: 0;
+margin-bottom: 0;
+font-size: 17.5px;
+font-weight: 500;
+}
+.panel-primary .panel-heading {
+color: white;
+background-color: #4e9ea3;
+border-color: #4e9ea3;
+}
+.panel-heading {
+padding: 10px 15px;
+margin: -15px -11px 15px;
+background-color: whiteSmoke;
+border-bottom: 1px solid #DDD;
+border-top-right-radius: 12px;
+border-top-left-radius: 12px;
+}
+*/
+.resize-cr {
+	height: 105px;
+	width: auto;
+}
+
+.panel-cr {
+	padding-bottom: 5px;
+	padding-top: 5px;
+	padding-left: 10px;
+	padding-right: 10px;
+	margin-bottom: 10px;
+	background-color: white;
+	border: 1px solid #DDD;
+	border-radius: 13px;
+	border-color: #428BCA;
+	-webkit-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+}
+.panel-primary-cr{
+	border-color: #428BCA;
+	border: 2px solid #0174DF;
+}
+.outerPanel{
+	margin-left: 5%;
+	margin-right: 5%;
+	margin-top: 5%;
+	margin-bottom: 10px;
+	border: 4px solid #FFB226;
+	padding-bottom: 5px;
+	padding-top: 5px;
+	padding-left: 10px;
+	padding-right: 10px;
+	background-color: white;
+}
+.custom-fs-13pt {
+  font-size: 13pt;
+}
+.colorCode4{
+ color:#40B240;
+}
+.colorCode5{
+color:#6666FF;
+}
+.custom-lh-fs {
+  line-height: normal;
+  font-size: 9.5px;
+}
+.margin-top-9{
+margin-top:9%;
+}
+
+
+.dropdown-menu .mm-active .mm-link {
+    color: rgb(255 255 255 / 75%);
+    background-color: rgb(var(--primary-400));
+    box-shadow: 0 0 0 1px rgba(0,0,0,.1);
+    border-radius: 6px;
+}
+
+.dropdown-menu .mm-link {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.custom{
+ box-shadow: 0 2px 10px 0 rgba(0,0,0,.2);
+    background-image: linear-gradient(to left,#248de4,#0c5397);
+}
+
+.customsp{
+	width:90%;
+	height: 37px;
+	font-size:16px;
+}
+.custombadRequest {
+	color: #E47911;
+	}
+
+	.homethemez-index{
+	z-index: 100;
+	}
+
+	.customapp{
+	display: block;
+	top: 5%;
+	border: none;
+	background-color: #e6e3e1;
+
+	}
+/* detailstheme.jsp */
+.w-149{
+	 max-width: 149px;
+}
+
+.h-47{
+	max-height: 47px;
+}
+
+ul li::marker {
+  /* Define your own marker styles */
+  /* For example, make it invisible */
+  content: none;
+}
+
+.no-padding-top {
+    padding-top: 0 !important;
+}
+
+.pointer-cursor {
+        cursor: pointer;
+}
+
+/* Ajax class all pages where ever mentioned  */
+.ajaxLoading {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-color: black;
+    opacity: 0.5;
+    display: none;
+    z-index: 100;
+}
+/* img class all pages where ever mentioned  */
+.centered-img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+
+/*added by Prasadj*/
+/*view activity calender css*/
+
+.accordianColor_next { /*background-color: lavender;*/
+	color: #fff;
+	background-color: #61a1e3;
+}
+
+.accordianColor_Current { /*background-color: burlywood;*/
+	background-color: #4da04e;
+	color: #fff;
+}
+
+.accordianColor_prev { /*background-color: gainsboro;*/
+	color: #e0e0e0;
+	background-color: #a2a2a2;
+}
+
+.accordianColor_next_Title {
+	color: red;
+}
+
+.accordianColor_Current_Title {
+	color: #468847;
+}
+
+.accordianColor_prev_Title {
+	color: red;
+}
+
+.error {
+	color: red;
+}
+
+.custom-square-previous {
+    background-color: #a2a2a2;
+    width: 18px;
+    height: 18px;
+    border: 1px solid #000;
+}
+
+.custom-square-active {
+    background-color: #4da04e;
+    width: 18px;
+    height: 18px;
+    border: 1px solid #000;
+}
+
+.custom-square-next {
+    background-color: #61a1e3;
+    width: 18px;
+    height: 18px;
+    border: 1px solid #000;
+}
+/*view activity calender css end*/
+
+/*view test score report*/
+ .view-test-scoreRP {
+        text-align: center;
+        background-color: #E6E6E6;
+    }
+
+ .custom-background-vtr {
+        background-color: #FBFBFB;
+  }
+  /*view test score report end*/
+
+  /*reattempt home page*/
+  .reattempt-quick-nav{
+  	color: #007251;
+  }
+
+   .reattempt-quick-nav-two{
+  	color: #ec3a0f
+  }
+
+   .reattempt-quick-nav-three{
+  	color: #297dbc
+  }
+
+  .font-size-twelve{
+  	font-size: 12px;
+  }
+
+  /*reattempt home page end*/
+
+  /*show Syllabus*/
+  .show-body{
+  	margin: 0;
+	/* font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; */
+	font-size: 14px;
+	line-height: 20px;
+	color: #333333;
+	background-color: #ffffff;
+  }
+
+   .border-right-white {
+        border-right-color: white !important;
+    }
+
+    .border-left-white {
+        border-left-color: white !important;
+    }
+
+    .custom-background {
+        background-color: #f9f9f9;
+    }
+
+     .custom-style {
+        padding: 0 5px;
+        color: #ccc;
+    }
+      /*show Syllabus end*/
+
+ /*topic wise report jsp*/
+ .font-size-twenty{
+  	font-size: 20px;
+  }
+
+   /*topic wise report jsp end*/
+
+    /*home page jsp*/
+
+     .custom-text-color-hp {
+        color: #ec3a0f;
+    }
+       .custom-text-color-hp-one {
+        color: #297dbc;
+    }
+
+    /*WC.jsp*/
+       .custom-styles-wc {
+        width: 700px;
+        background-color: #fff;
+    }
+
+    /* solo exam theme_DS jsp*/
+
+ .overlayS {
+    opacity:0.7;
+    filter: alpha(opacity=20);
+    background-color:#000;
+    width:100%;
+    height:100%;
+    z-index:10;
+    top:0;
+    left:0;
+    position:fixed;
+}
+.overlayS-content{
+	position:fixed;
+	top:1%;
+	left:0.5%;
+    z-index:21;
+}
+    /* solo exam theme_DS jsp end*/
+
+    .accordion-heading .accordion-toggle {
+    display: block;
+    padding: 8px 15px;
+}
+
+/*common home page jsp*/
+
+.custom-hiddenIframe {
+    margin: 2px 0 0 0;
+    width: 100%;
+    border: none;
+    height: 10% !important;
+}
+/*common home page jsp end*/
+
+/*view text score jsp*/
+.view-text-score{
+    padding-left: 30px;
+    padding-right: 30px;
+}
+/*view text score jsp end*/
+
+/*dbrestoredlist jsp end*/
+
+.table-bordered-dbrestoredlist tr:FIRST-CHILD th {
+    background-color: #297176;
+    color: #fff;
+}
+.fieldset-border {
+    border: 1px groove #ddd !important;
+    padding: 0 1.4em 1.4em 1.4em !important;
+    margin: 0 0 1.5em 0 !important;
+    border-radius: 6px;
+}
+
+.table-bordered-new {
+   /*  border: 1px solid #dddddd; */
+    border-collapse: separate;
+   /*  border-left: 0; */
+    -webkit-border-radius: 2px;
+    -moz-border-radius: 2px;
+    border-radius: 2px;
+}
+
+.custom-border-dbrestoredlist {
+    border: 1px solid #297176;
+}
+
+.custom-scroll-dbrestored {
+    white-space: pre-line;
+    height: 250px;
+    overflow-y: scroll;
+}
+/*dbrestoredlist jsp end*/
+
+/*template candidate summary report jsp*/
+
+.custom-table-template {
+    font-size: 14px;
+    padding: 5px;
+}
+
+.w-27-percent{
+	width:27%;
+}
+
+.w-8-percent{
+	width:8%;
+}
+
+
+.w-25-percent{
+	width:25%;
+}
+/*template candidate summary report jsp end*/
+/*end by Prasadj*/
+
+/* Candidate Profiling Test */
+@media print {
+    .candidate-profilelingTest {margin: 0; padding: 0;}
+    .candidate-profilelingTest.table {margin-bottom: 10px;}
+    .candidate-profilelingTest.table tr td {padding-top: 5px; padding-bottom: 5px;}
+    .candidate-profilelingTest.print {display: none;}
+}
+
+/* Candidate Profiling Test MFS */
+.candidate-profilelingTestMFS.table {margin-bottom: 10px;}
+.candidate-profilelingTestMFS.table tr td {padding-top: 5px; padding-bottom: 5px;}
+.candidate-profilelingTestMFS.print {display: none;}
+
+
+.candidate-profilelingTestMFS.table th,
+.candidate-profilelingTestMFS.table td {
+  padding: 8px;
+  /* line-height: 20px; */
+  text-align: left;
+  vertical-align: top;
+  border-top: 1px solid #a9a9a9;
+}
+
+.candidate-profilelingTestMFS.table-bordered {
+  border: 1px solid #a9a9a9;
+  border-collapse: separate;
+  *border-collapse: collapse;
+  border-left: 0;
+  -webkit-border-radius: 2px;
+  -moz-border-radius: 2px;
+  border-radius: 2px;
+}
+.candidate-profilelingTestMFS.table-bordered th,
+.candidate-profilelingTestMFS.table-bordered td {
+  border-left: 1px solid #a9a9a9;
+}
+
+
+
+/* CareerInclinationTestReport.jsp */
+
+.career-inclination-test-report{
+	/* font-family: Arial; */
+}
+.career-inclination-test-report.info {
+  padding: 8px 35px 8px 14px;
+  margin-bottom: 20px;
+/*text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);*/
+  background-color: #ffffff ;
+  border: 2px solid #0174DF ;
+  -webkit-border-radius: 2px;
+  -moz-border-radius: 2px;
+  border-radius: 2px;
+}
+.career-inclination-test-report.imageSize{
+height: 60px;
+width: 70px;
+}
+
+.career-inclination-test-report img.resize {
+	height: auto;
+	width: 60px;
+}
+
+.career-inclination-test-report img.resize {
+	height: 105px;
+	width: auto;
+}
+
+.career-inclination-test-report.panel {
+	padding-bottom: 5px;
+	padding-top: 5px;
+	padding-left: 10px;
+	padding-right: 10px;
+	margin-bottom: 10px;
+	background-color: white;
+	border: 1px solid #DDD;
+	border-radius: 13px;
+	border-color: #428BCA;
+	-webkit-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+}
+.career-inclination-test-report.panel-primary{
+	border-color: #428BCA;
+	border: 2px solid #0174DF;
+}
+.career-inclination-test-report.outerPanel{
+	margin-left: 5%;
+	margin-right: 5%;
+	margin-top: 3%;
+	margin-bottom: 10px;
+	border: 4px solid #FFB226;
+	padding-bottom: 5px;
+	padding-top: 5px;
+	padding-left: 10px;
+	padding-right: 10px;
+	background-color: white;
+}
+@media print {
+    html, .career-inclination-test-report {
+        height: auto;
+    }
+}
+
+/* Sync Message */
+[class^="icon-"], [class*=" icon-"] {
+	display: inline-block;
+	width: 14px;
+	height: 14px;
+	*
+	margin-right: .3em;
+	line-height: 14px;
+	vertical-align: text-top;
+	background-image: url("../../images/glyphicons-halflings.png");
+	background-position: -288px 0;
+	background-repeat: no-repeat;
+	margin-top: 1px;
+}
+
+#passwordStrength {
+
+    width: 100%; /* or any specific width you desire */
+    height: auto; /* or specify a fixed height */
+}
+/* video Player classes*/
+.always-visible-controls .vjs-control-bar  {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transition: none !important;
+}
+
+.always-visible-controls .vjs-control-bar:hover {
+    opacity: 1 !important;
+}
+
+.oes_MMplayer_1-dimensions {
+    width: 100%;
+    height: 80px;
+}
+
+.video-js .vjs-big-play-button { 
+    font-size: 1.5em;
+    line-height: 1.5em;
+    height: 1.5em;
+    width: 2.5em;
+    top: 60px;
+    left: 30px;
+}
+
+.video-js .custom-title-component{
+	width: 100%;
+    background-color: #ddd;
+	cursor: default;
+    text-align: left;
+	font-weight: bold;
+	border-top: none;
+	color: #666;
+	font-family: Verdana, Arial, sans-serif;
+	line-height: 1.6;
+}	
+
+ .video-js {
+    border: 1px solid #009be3;
+    background-color: #eee;
+}
+.custom-title-component .title-text {
+    font-weight: bold;
+    margin: 0;
+    padding: 2px;
+    
+}
+.jp-audio, .jp-audio-stream, .jp-video {
+    font-size: 16px;
+    font-family: Verdana, Arial, sans-serif;
+    line-height: 1.6;
+    color: #666;
+    border: 1px solid #009be3;
+    background-color: #eee;
+}
+
+.palleteOverflow {
+    overflow: auto;
+    scrollbar-width: thin;
+}
+
+.report-pdf-table-bordered {
+	border: 1px solid #dddddd;
+	border-collapse: collapse;
+	border-left: 0;
+	-webkit-border-radius: 2px;
+	-moz-border-radius: 2px;
+	border-radius: 2px;
+}
+
+.report-pdf-table-bordered th, .report-pdf-table-bordered td {
+	border: 1px solid #dddddd;	 
+	 padding: 4px;
+}
+
+.report-pdf-table-bordered tr {
+    border: 1px solid #dddddd;     
+}
+.report-pdf-table-bordered caption+thead tr:first-child th, .report-pdf-table-bordered caption+tbody tr:first-child th,
+	.report-pdf-table-bordered caption+tbody tr:first-child td, .report-pdf-table-bordered colgroup+thead tr:first-child th,
+	.report-pdf-table-bordered colgroup+tbody tr:first-child th, .report-pdf-table-bordered colgroup+tbody tr:first-child td,
+	.report-pdf-table-bordered thead:first-child tr:first-child th, .report-pdf-table-bordered tbody:first-child tr:first-child th,
+	.report-pdf-table-bordered tbody:first-child tr:first-child td {
+	border-top: 0;
+}
+
+.report-pdf-table-bordered thead:first-child tr:first-child>th:first-child,
+	.report-pdf-table-bordered tbody:first-child tr:first-child>td:first-child,
+	.report-pdf-table-bordered tbody:first-child tr:first-child>th:first-child {
+	-webkit-border-top-left-radius: 2px;
+	-moz-border-radius-topleft: 2px;
+	border-top-left-radius: 2px;
+}
+
+.report-pdf-table-bordered thead:first-child tr:first-child>th:last-child,
+	.report-pdf-table-bordered tbody:first-child tr:first-child>td:last-child,
+	.report-pdf-table-bordered tbody:first-child tr:first-child>th:last-child {
+	-webkit-border-top-right-radius: 2px;
+	-moz-border-radius-topright: 2px;
+	border-top-right-radius: 2px;
+}
+
+.report-pdf-table-bordered thead:last-child tr:last-child>th:first-child,
+	.report-pdf-table-bordered tbody:last-child tr:last-child>td:first-child,
+	.report-pdf-table-bordered tbody:last-child tr:last-child>th:first-child,
+	.report-pdf-table-bordered tfoot:last-child tr:last-child>td:first-child,
+	.report-pdf-table-bordered tfoot:last-child tr:last-child>th:first-child {
+	-webkit-border-bottom-left-radius: 2px;
+	-moz-border-radius-bottomleft: 2px;
+	border-bottom-left-radius: 2px;
+}
+
+.report-pdf-table-bordered thead:last-child tr:last-child>th:last-child,
+	.report-pdf-table-bordered tbody:last-child tr:last-child>td:last-child,
+	.report-pdf-table-bordered tbody:last-child tr:last-child>th:last-child,
+	.report-pdf-table-bordered tfoot:last-child tr:last-child>td:last-child,
+	.report-pdf-table-bordered tfoot:last-child tr:last-child>th:last-child {
+	-webkit-border-bottom-right-radius: 2px;
+	-moz-border-radius-bottomright: 2px;
+	border-bottom-right-radius: 2px;
+}
+
+.report-pdf-table-bordered tfoot+tbody:last-child tr:last-child td:first-child {
+	-webkit-border-bottom-left-radius: 0;
+	-moz-border-radius-bottomleft: 0;
+	border-bottom-left-radius: 0;
+}
+
+.report-pdf-table-bordered tfoot+tbody:last-child tr:last-child td:last-child {
+	-webkit-border-bottom-right-radius: 0;
+	-moz-border-radius-bottomright: 0;
+	border-bottom-right-radius: 0;
+}
+
+.report-pdf-table-bordered caption+thead tr:first-child th:first-child,
+	.report-pdf-table-bordered caption+tbody tr:first-child td:first-child,
+	.report-pdf-table-bordered colgroup+thead tr:first-child th:first-child,
+	.report-pdf-table-bordered colgroup+tbody tr:first-child td:first-child {
+	-webkit-border-top-left-radius: 2px;
+	-moz-border-radius-topleft: 2px;
+	border-top-left-radius: 2px;
+}
+
+.report-pdf-table-bordered caption+thead tr:first-child th:last-child,
+	.report-pdf-table-bordered caption+tbody tr:first-child td:last-child,
+	.report-pdf-table-bordered colgroup+thead tr:first-child th:last-child,
+	.report-pdf-table-bordered colgroup+tbody tr:first-child td:last-child {
+	-webkit-border-top-right-radius: 2px;
+	-moz-border-radius-topright: 2px;
+	border-top-right-radius: 2px;
+}
+
+.report-pdf-table-striped tbody>tr:nth-child(odd)>td, .report-pdf-table-striped tbody>tr:nth-child(odd)>th
+	{
+	background-color: #f9f9f9;
+}
+
+.cap-ic-area {
+margin:-3px; 
+display:inline-block;
+border: 1px solid #039d8f52;
+text-align: right;
+float: right;
+background-color: #ffc10794;
+}
+
+.cap-ic-area img {
+width:24px;
+}
+
+.cap-ic-area span {
+background-color: ##fffdf694; 
+padding:5px;
+}

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exam Page</title>
+
+
+
+<link href="bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="template.css" type="text/css">
+<link rel="stylesheet" href="selectFix.css" type="text/css">
+
+<!--[if IE 7]>
+<style>
+.exam-info .exam-ins .span5 {margin-left:0}
+.exam-info .exam-ins .span7 .btn {margin-top: 4px; padding-top: 0; height:5px}
+.quick-ques > .btn {border:1px solid #ccc}
+</style>
+<![endif]-->
+
+<script src="jquery-3.7.1.min.js"></script>
+<script src="QuestionContainer_data/bootstrap.bundle.js"></script>
+
+<script src="RestrictActions.js"></script>
+<script src="QuestionContainer_data/Legends.js"></script>
+<script src="QuestionContainer_data/QuestionRender.js"></script>
+<script src="darkModeTheme.js"></script>
+
+<script>
+darkModeCheck();
+</script>
+<style>
+body {
+  -webkit-user-select: none;  /* Chrome all / Safari all */
+  -moz-user-select: none;     /* Firefox all */
+  -ms-user-select: none;      /* IE 10+ */
+ 
+  /* No support for these yet, use at own risk */
+  -o-user-select: none;
+  user-select: none;
+}
+/* .modal-backdrop {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1040;
+  background-color: #000000;
+}
+
+.modal-backdrop, .modal-backdrop.fade.in {
+  opacity: 0.8;
+  filter: alpha(opacity=80);
+} */
+
+.p-l1 {
+margin-top:4px;
+}
+
+.dropdown-item1 {
+    display: block;                                                                                                                                                                                                                                                                   ;
+    padding:6px 0px 6px 0px !important;                                                                            
+    clear: both;
+    font-weight: 400;
+    color: #212529;
+    text-align: inherit;
+    white-space: nowrap;
+    background-color: transparent;
+    border: 0;
+}
+
+.action .dropdown-menu {
+	top: -115px !important;
+}
+.action-div-position-yn{
+	position:fixed;
+	width: 90%;
+}
+
+</style>
+</head>
+<body class="exampage exampage-hgt" style="background-image: url(&quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAD0AAAA4CAYAAABOr/BaAAAEt0lEQVRoQ+1ajS4jURjVdrSlXdaqVf8akc0+hghCeAhP5iEIQcRjbDYiG12qtXa7oei/PUfmk5ubO/1bqjMqkY6ZO+Oe75zvd+rreYc/vneIuacL+r2w3mW6y7SHLVBX3ltbW+Hx8fGRYDB4ubCwUPaCLeqC3t/fn/L7/dF8Pv9rY2Pj2vOgd3d3B3p7eyeq1Wp+ZWXlhxcAE0NNpsFyAiyHS6XSxdra2o0KmgbJZDLFzc3NvNuM4Qh6e3s7Fg6HR8ByDiz/VIEdHx9bkPscz62urn73BGiCAruJSqXiT6fTZzqbuB4vl8tDlmVlEdzSXgHtCIrRfHJyMvH4+FheXl4+IWAaqVgsfuJxKpW66XTJG+V9dHQ0BxAW5H2qpylcm4Hk+wuFQnp9fT1LI8Tj8RmwDvf3F3EtSJfo5BRnBL23t/eFAPSIbYrmInXVCMjrY7YRzjoxtxtBI4hNgOUBMJYE8DuRMP3c5/NZ2vknV9Aj/MHBwXwgECguLi6edZrPO0ZvFiWUMRi/56Z5TPb0aC7yhpzLWPvMLBUAF+nrxPxeL09HAOYDNg+s1SGCN/n5zs7OUCgUitMlNOCWa+StyxGsRwB6EoCyYO6K7MZisahalkpe14HLs8g8nsHnBO01dJvrtzBK3dpb2fQzazQCNj4twUvWOBU0UtkxzaGsvbXdJcJPVRnt8v2GQRvYT5gi9OHh4VeuXVpa+sZPCYomBTA1IghW2+33LYNmQQKpzrBqA+PZaDT6lwUKwA1LgyKFDMGjbL3BmowqZ1HG+fn5j3YWNC2DVn0VgAbJOs9RwvhNMdVJDidgBLp+XodhrlnU2Cp4qu/VdMegGIlEQq9Z3v43aAFPP+ex5HUeiy/DICdkGH9/Zhag1HH5Cr9URlRlmvmd6oHhLpHnK+rzXsrnXwy0aUMygBD/5hq6RS6XG2XxI8pQavinQscOcBBF0ULKzMMwFy8Z5V8VtPisqR+3x1BjAHbL1CftKt1EpjRcMz09PZFMJi/o81QTVBCgUfAJewT7qBTT82up4lVBi8QJBAymbT+3cD5mb+o5T4sqIP/frAX0TauNjXpN7fYalf+rg9bTFiUrHZnkaMn79HXU6qemzUtBhAxgPTw83OMZo+wDmmWZz24LaP4jW84DkKT/7u6uIBFcDXiNAlDK3vtWGpq2gXaSngAwjaWc7mGEJ8tO+Z0Gnp2d/cj7dQO3lWkTgHpjKYd7ao6qJHjyXhZJrPXZAUpM6QjQ8PExbKrUSDGiDiRN3R4BcdCB/D6oTm6kTZZ73lzejUZc2/dbevFAY4HpeckMrgHdSISvZUA2QtITuAm044sHHSyZVSs4fWTtCtC1XjyY2GU7izweZd63R1yMZFVX+bQEItOLBydJM6AhrTFI5gH4AZ9/hH1XMG0HsYip46JBnKK/MK5HeteAdmKU7SslbCpfxZf1Ss8LoKcg47C0p6pxpInxIuinIaX+pQEpb9UAJgZxPdN2FxeDxIftgUMBVV4v+2xe0ye2b16GNlON1Vsr340B+CDHTXylxIGl/mUCT4GuZxT1uifk3QzgLtPNWsvN67vydjN7zey9y3Qz1nLz2i7Tbmavmb13mW7GWm5e+w+1JGdmmLIh0QAAAABJRU5ErkJggg==&quot;);" data-new-gr-c-s-check-loaded="8.931.0" data-gr-ext-installed="">
+<div class="main container-fluid bg1" style=" background-image: none;">	
+<input type="hidden" id="dbanscnt" name="dbanscnt" value="0">
+	<form id="frmQues" action="ProcessQuestion" method="POST">
+		<div class="inner-questions-area">	
+		<input type="hidden" id="hidExt" name="hidExt" value="-1">
+		
+			
+			
+				<input type="hidden" id="mode" name="mode" value="off">
+			
+			
+		<input type="hidden" id="itemStatus" name="itemStatus" value="NotAnswered">
+		<input type="hidden" id="curitemID" name="curitemID" value="2412">
+		<input type="hidden" id="selectedLang" name="selectedLang" value="ec0f0fd4-dbe6-446b-be59-a6edea276479">
+		<input type="hidden" id="itemBankGroupID" name="itemBankGroupID" value="1">
+		<input type="hidden" id="difficultyLevel" name="difficultyLevel" value="Medium">
+		<input id="candidateExamItemID" name="candidateExamItemID" type="hidden" value="34683">	
+		<input id="itype" name="item.Itemtype" value="MCSC" type="hidden">
+		<input id="fkItemID" name="fkItemID" type="hidden" value="2412">
+		<input type="hidden" id="sectionID" name="sectionID" value="1775">
+		<input type="hidden" id="isLastItem" value="false">
+	      
+	      <div class="question">
+	      
+	      	<div class="row">
+			 	<div class="col"> 
+	         		<div class="fw-medium">
+	              		<strong id="quesnoText">Question No. 1</strong>
+	              		
+
+	              		
+	          		</div>
+			   	</div>
+         		<div class="col d-flex justify-content-end"> 
+         			<div class="pull-right">
+			          	<a id="btn-decrease" class="btn btn-mini btn-info btn-default2" href="#">A<sup>-</sup></a>
+					    <a id="btn-orig" class="btn btn-mini btn-info btn-default2" href="#">A</a>
+					    <a id="btn-increase" class="btn btn-mini btn-info btn-default2" href="#">A<sup>+</sup></a>
+		          	</div>
+		        </div>
+			  </div>
+	      
+<!-- 	          <div class="pull-left"> -->
+
+<!-- 	          </div> -->
+
+
+<!-- 	          <div class="pull-right"> -->
+<!-- 	          	<a id="btn-decrease" class="btn btn-mini btn-info btn-default2" href="#">A<sup>-</sup></a> -->
+<!-- 			    <a id="btn-orig" class="btn btn-mini btn-info btn-default2" href="#">A</a> -->
+<!-- 			    <a id="btn-increase" class="btn btn-mini btn-info btn-default2" href="#">A<sup>+</sup></a> -->
+<!-- 	          </div> -->
+	      </div>
+	      
+	      <div class="questiondiv scrollbar-outer">
+	         <div id="ec0f0fd4-dbe6-446b-be59-a6edea276479" class="qdiv">
+	    	<div class="question-wrap"><p class="question-wrap">Who is related to care and helps through the client attains total self-care?</p></div>
+	    	 
+	    	 
+	    	 
+	    	               	
+		          <div class="controls mt-2">
+		          <input id="candidateAnswers0.candidateExamItemID" name="candidateAnswers[0].candidateExamItemID" type="hidden" value="34683">
+		          <input id="candidateAnswers0.fkcandidateID" name="candidateAnswers[0].fkcandidateID" type="hidden" value="4212375">
+		          <input id="candidateAnswers0.fkItemID" name="candidateAnswers[0].fkItemID" type="hidden" value="2412">
+		          <input id="candidateAnswers0.candidateAnswerID" name="candidateAnswers[0].candidateAnswerID" type="hidden" value="0">
+		          <input id="candidateAnswers0.fkCandidateExamID" name="candidateAnswers[0].fkCandidateExamID" type="hidden" value="3296452">
+		          <input id="candidateAnswers0.fkExamEventID" name="candidateAnswers[0].fkExamEventID" type="hidden" value="12060">
+		          <label class="radio" style="display:flex; align-items:flex-start; gap:0.5rem">
+		          
+		          	
+		          	
+		          		<input id="optionsAns1" name="candidateAnswers[0].optionID" class="1" type="radio" value="8029">
+		          	
+		          		                    
+		         		
+		         		<div style="white-space: pre-line;display: inline-block;" class="question-wrap">Nightingale theory</div>	                   		
+		         			
+		         		 
+		          </label>
+		          </div>
+	    	               	
+		          <div class="controls mt-2">
+		          <input id="candidateAnswers1.candidateExamItemID" name="candidateAnswers[1].candidateExamItemID" type="hidden" value="34683">
+		          <input id="candidateAnswers1.fkcandidateID" name="candidateAnswers[1].fkcandidateID" type="hidden" value="4212375">
+		          <input id="candidateAnswers1.fkItemID" name="candidateAnswers[1].fkItemID" type="hidden" value="2412">
+		          <input id="candidateAnswers1.candidateAnswerID" name="candidateAnswers[1].candidateAnswerID" type="hidden" value="0">
+		          <input id="candidateAnswers1.fkCandidateExamID" name="candidateAnswers[1].fkCandidateExamID" type="hidden" value="3296452">
+		          <input id="candidateAnswers1.fkExamEventID" name="candidateAnswers[1].fkExamEventID" type="hidden" value="12060">
+		          <label class="radio" style="display:flex; align-items:flex-start; gap:0.5rem">
+		          
+		          	
+		          	
+		          		<input id="optionsAns3" name="candidateAnswers[0].optionID" class="3" type="radio" value="8031">
+		          	
+		          		                    
+		         		
+		         		<div style="white-space: pre-line;display: inline-block;" class="question-wrap">Peplau’s theory</div>	                   		
+		         			
+		         		 
+		          </label>
+		          </div>
+	    	               	
+		          <div class="controls mt-2">
+		          <input id="candidateAnswers2.candidateExamItemID" name="candidateAnswers[2].candidateExamItemID" type="hidden" value="34683">
+		          <input id="candidateAnswers2.fkcandidateID" name="candidateAnswers[2].fkcandidateID" type="hidden" value="4212375">
+		          <input id="candidateAnswers2.fkItemID" name="candidateAnswers[2].fkItemID" type="hidden" value="2412">
+		          <input id="candidateAnswers2.candidateAnswerID" name="candidateAnswers[2].candidateAnswerID" type="hidden" value="0">
+		          <input id="candidateAnswers2.fkCandidateExamID" name="candidateAnswers[2].fkCandidateExamID" type="hidden" value="3296452">
+		          <input id="candidateAnswers2.fkExamEventID" name="candidateAnswers[2].fkExamEventID" type="hidden" value="12060">
+		          <label class="radio" style="display:flex; align-items:flex-start; gap:0.5rem">
+		          
+		          	
+		          	
+		          		<input id="optionsAns4" name="candidateAnswers[0].optionID" class="4" type="radio" value="8032">
+		          	
+		          		                    
+		         		
+		         		<div style="white-space: pre-line;display: inline-block;" class="question-wrap">Roy’s theory</div>	                   		
+		         			
+		         		 
+		          </label>
+		          </div>
+	    	               	
+		          <div class="controls mt-2">
+		          <input id="candidateAnswers3.candidateExamItemID" name="candidateAnswers[3].candidateExamItemID" type="hidden" value="34683">
+		          <input id="candidateAnswers3.fkcandidateID" name="candidateAnswers[3].fkcandidateID" type="hidden" value="4212375">
+		          <input id="candidateAnswers3.fkItemID" name="candidateAnswers[3].fkItemID" type="hidden" value="2412">
+		          <input id="candidateAnswers3.candidateAnswerID" name="candidateAnswers[3].candidateAnswerID" type="hidden" value="0">
+		          <input id="candidateAnswers3.fkCandidateExamID" name="candidateAnswers[3].fkCandidateExamID" type="hidden" value="3296452">
+		          <input id="candidateAnswers3.fkExamEventID" name="candidateAnswers[3].fkExamEventID" type="hidden" value="12060">
+		          <label class="radio" style="display:flex; align-items:flex-start; gap:0.5rem">
+		          
+		          	
+		          	
+		          		<input id="optionsAns2" name="candidateAnswers[0].optionID" class="2" type="radio" value="8030">
+		          	
+		          		                    
+		         		
+		         		<div style="white-space: pre-line;display: inline-block;" class="question-wrap">Orem’s theory</div>	                   		
+		         			
+		         		 
+		          </label>
+		          </div>
+	    	 
+	  		</div>
+	     </div> 
+	     <div class="action action-div-position-yn">  
+	     
+	     <div class="row">
+			  <div class="col">  	
+			      <button class="btn btn-lblue pull-left" name="Save" id="Save" type="submit">Save &amp; Next</button>
+			     	
+			     		<button id="markr" class="markr-sp" type="button">
+			     			<span class="btn markreview-btn ">
+				          		<input id="cbReview" name="isMarkedForReview" type="checkbox" value="true"><input type="hidden" name="_isMarkedForReview" value="on">
+				          		<label for="cbReview">Mark for Review</label>
+			       			</span>
+			       		</button>
+			     	  
+			    </div>
+			    <div class="col d-flex justify-content-end mx-4">
+		     	  	
+			     	
+			    </div>
+			</div>
+	     
+
+
+
+
+
+
+	     	
+
+	     						      
+
+<!-- 	     		<div id="markr"> -->
+<!-- 	     			<span class="btn markreview-btn "> -->
+
+
+<!-- 	       			</span> -->
+<!-- 	       		</div> -->
+
+	     </div>
+	     </div>
+	    
+     </form> 
+     </div>
+
+                       </body><grammarly-desktop-integration data-grammarly-shadow-root="true"></grammarly-desktop-integration></html>
